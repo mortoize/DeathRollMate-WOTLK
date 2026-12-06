@@ -1,34 +1,11 @@
---[[
-DeathRollMate
-A compact Death Roll helper addon for World of Warcraft 3.3.5a / WotLK.
-
-Implemented rules and features:
-- Manual UI only: the panel is shown with /dr or /deathroll.
-- The first valid roll arms/starts the game after New Game.
-- The next expected max is always the previous valid roll.
-- Valid rollers auto-join when they match scope/range rules; addon join requests are optional host-approved entry requests.
-- Optional strict range validation.
-- Optional per-turn timeout with DBM-style countdown popup.
-- Countdown does not start on invite acceptance; it starts only after the first valid roll.
-- Timed-out player is eliminated and treated as a loser.
-- Optional bet tracking in gold/silver/copper.
-- Report target can be auto/say/party/raid/me.
-- Watch scope controls which manual /roll system messages are accepted: visible/party/raid/nearby.
-- Invite scope is explicit and simple: target/party/raid. Only players with the addon receive popup invites.
-- Players without the addon can still join by making a valid manual /roll, which is detected from CHAT_MSG_SYSTEM.
-- Addon communication synchronizes offers, join requests, turn updates and results.
-- Invite is sent via addon communication only; normal chat announcements remain separate.
-- Incoming addon invites show a confirmation popup with bet/rule/scope details; remote timers start only after the player accepts/joins.
-- Game and config UI use a compact dark ElvUI-inspired visual style.
-- 1.6 adds game presets, host-authoritative roll sync, rejection reasons, settlement tracking, version checks, sounds, session restore, minimap button, admin and test commands.
-
-Important WotLK limitation:
-- /roll results arrive as CHAT_MSG_SYSTEM. There is no reliable original say/party/raid channel metadata.
-- 30-yard filtering is only reliable for known party/raid unit tokens and is used only for optional roll watch filtering, not for invite broadcast.
-]]
-
 local ADDON_NAME = "DeathRollMate"
-local VERSION = "1.6.3"
+local VERSION = "2.0.0-beta1"
+local E = ElvUI and ElvUI[1]
+if not E then return end
+local M = E:NewModule("DeathRollMate")
+local DISPLAY_NAME = "Mortoize's |cffd7b56dDeathroll|r|cff76b8e7Mate|r"
+M.displayName, M.version = DISPLAY_NAME, VERSION
+E.DeathRollMate = M
 local COMM_PREFIX = "DRMATE"
 local MINIMAP_ICON = "Interface\\AddOns\\DeathRollMate\\Media\\DiceMinimap"
 local MINIMAP_FALLBACK_ICON = "Interface\\Icons\\INV_Misc_Dice_01"
@@ -57,6 +34,8 @@ local DEFAULTS = {
     showCountdown = true,
     soundEnabled = true,
     minimapEnabled = true,
+    minimapAngle = 225,
+    language = "enUS",
     betGold = 0,
     betSilver = 0,
     betCopper = 0,
@@ -93,6 +72,13 @@ local remoteHost = nil
 local gameId = nil
 local pendingOffer = nil
 local pendingJoinRequest = nil
+local requestedGameId, requestedHost
+local lastRemoteRoll
+local LIMIT_PLAYERS = 50
+local peerCount = 0
+local peerHelloTimes = {}
+local gameSerial = 0
+local settlementPage, SETTLEMENT_PAGE_SIZE = 1, 8
 
 local participants = {}
 local participantOrder = {}
@@ -201,9 +187,9 @@ local function DB()
 
     local seconds = tonumber(DeathRollMateDB.timeoutSeconds) or DEFAULTS.timeoutSeconds
     if seconds < 0 then seconds = DEFAULTS.timeoutSeconds end
-    DeathRollMateDB.timeoutSeconds = math.floor(seconds)
+    DeathRollMateDB.timeoutSeconds = math.min(300, math.floor(seconds))
 
-    DeathRollMateDB.startRoll = math.max(2, math.floor(tonumber(DeathRollMateDB.startRoll) or DEFAULTS.startRoll))
+    DeathRollMateDB.startRoll = math.min(1000000, math.max(2, math.floor(tonumber(DeathRollMateDB.startRoll) or DEFAULTS.startRoll)))
     DeathRollMateDB.minRoll = math.max(1, math.floor(tonumber(DeathRollMateDB.minRoll) or DEFAULTS.minRoll))
     if DeathRollMateDB.minRoll >= DeathRollMateDB.startRoll then
         DeathRollMateDB.minRoll = DEFAULTS.minRoll
@@ -214,7 +200,7 @@ local function DB()
 end
 
 local function Print(message)
-    DEFAULT_CHAT_FRAME:AddMessage("|cffd6b35aDeathRollMate:|r " .. tostring(message))
+    DEFAULT_CHAT_FRAME:AddMessage("|cff1784d1" .. DISPLAY_NAME .. ":|r " .. tostring(message))
 end
 
 local function SetWarning(message)
@@ -267,7 +253,14 @@ end
 
 NormalizeName = function(name)
     if not name then return nil end
-    return string.match(tostring(name), "^([^%-]+)") or tostring(name)
+    name = tostring(name)
+    local short, realm = name:match("^([^%-]+)%-(.+)$")
+    if short and realm then
+        local localRealm = (GetRealmName() or ""):gsub("%s+", ""):lower()
+        if realm:gsub("%s+", ""):lower() == localRealm then name = short end
+    end
+    if name == "" then return nil end
+    return name:gsub("^%l", string.upper)
 end
 
 local function OwnName()
@@ -524,6 +517,7 @@ local function ApplyRemoteGameSettings(startRoll, minRoll, oneMeans, timeoutSeco
     db.minRoll = minRoll or db.minRoll
     db.oneMeans = oneMeans or db.oneMeans
     db.timeoutSeconds = timeoutSeconds or db.timeoutSeconds
+    if timeoutSeconds then db.timeoutEnabled = timeoutSeconds > 0 end
     if betCopper then
         local remaining = math.max(0, math.floor(tonumber(betCopper) or 0))
         db.betGold = math.floor(remaining / 10000)
@@ -582,13 +576,14 @@ end
 
 local function ClearSettlementEntries()
     ClearTable(settlementEntries)
+    settlementPage = 1
 end
 
 local function AddSettlementEntry(fromPlayer, toPlayer, amountCopper, reason)
     fromPlayer = NormalizeName(fromPlayer)
     toPlayer = NormalizeName(toPlayer)
     amountCopper = math.max(0, math.floor(tonumber(amountCopper) or 0))
-    if not fromPlayer or not toPlayer or amountCopper <= 0 then return end
+    if not fromPlayer or not toPlayer or amountCopper <= 0 or #settlementEntries >= 1250 then return end
     table.insert(settlementEntries, {
         from = fromPlayer,
         to = toPlayer,
@@ -601,6 +596,10 @@ end
 local function BuildSettlementEntryText(prefix)
     if #settlementEntries == 0 then return "No settlement." end
     local total = 0
+    if #settlementEntries > 8 then
+        for _, entry in ipairs(settlementEntries) do total = total + entry.amount end
+        return (prefix or "Settlement") .. ": " .. #settlementEntries .. " payments; total " .. FormatMoney(total) .. ". /dr settlement"
+    end
     local lines = {}
     for i = 1, #settlementEntries do
         local e = settlementEntries[i]
@@ -632,7 +631,7 @@ local function BuildWinnerSettlement(winner)
 end
 
 local function BuildLoserSettlement(loser)
-    ClearSettlementEntries()
+    if DB().gameMode ~= "ELIMINATION" then ClearSettlementEntries() end
     local bet = GetBetCopperValue()
     if bet <= 0 then return "No bet configured." end
 
@@ -652,6 +651,7 @@ local function AddParticipant(player, status)
 
     player = NormalizeName(player)
     if not participants[player] then
+        if #participantOrder >= LIMIT_PLAYERS then return nil end
         participants[player] = {
             name = player,
             rolls = 0,
@@ -715,6 +715,8 @@ SaveSessionSnapshot = function()
     local auditCopy = {}
     for i = 1, #auditLog do auditCopy[i] = auditLog[i] end
 
+    local savedSettings = {}
+    for key in pairs(DEFAULTS) do savedSettings[key] = db[key] end
     db.lastSession = {
         version = VERSION,
         savedAt = time and time() or 0,
@@ -733,6 +735,8 @@ SaveSessionSnapshot = function()
         participantOrder = orderCopy,
         history = historyCopy,
         auditLog = auditCopy,
+        settings = savedSettings,
+        settlement = CopyTableShallow(settlementEntries),
     }
 end
 
@@ -743,6 +747,17 @@ local function RestoreSessionSnapshot()
         return false
     end
 
+    if type(snapshot.settings) == "table" then
+        for key in pairs(DEFAULTS) do
+            if snapshot.settings[key] ~= nil then DB()[key] = snapshot.settings[key] end
+        end
+    end
+    DB()
+    ClearTable(settlementEntries)
+    for i, entry in ipairs(type(snapshot.settlement) == "table" and snapshot.settlement or {}) do
+        if i > 1250 then break end
+        settlementEntries[i] = CopyTableShallow(entry)
+    end
     state = snapshot.state or "IDLE"
     currentMax = snapshot.currentMax
     lastPlayer = snapshot.lastPlayer
@@ -764,15 +779,16 @@ local function RestoreSessionSnapshot()
         for name, data in pairs(snapshot.participants) do participants[name] = CopyTableShallow(data) end
     end
     if type(snapshot.participantOrder) == "table" then
-        for i = 1, #snapshot.participantOrder do participantOrder[i] = snapshot.participantOrder[i] end
+        for i = 1, math.min(LIMIT_PLAYERS, #snapshot.participantOrder) do participantOrder[i] = snapshot.participantOrder[i] end
     end
     if type(snapshot.history) == "table" then
-        for i = 1, #snapshot.history do history[i] = CopyTableShallow(snapshot.history[i]) end
+        for i = 1, math.min(50, #snapshot.history) do history[i] = CopyTableShallow(snapshot.history[i]) end
     end
     if type(snapshot.auditLog) == "table" then
-        for i = 1, #snapshot.auditLog do auditLog[i] = snapshot.auditLog[i] end
+        for i = 1, math.min(120, #snapshot.auditLog) do auditLog[i] = snapshot.auditLog[i] end
     end
 
+    if state == "ACTIVE" and IsLocalHost() then StartTimeout(nextPlayer, "TURN") end
     Audit("Session restored from SavedVariables")
     RefreshUI()
     Print("Previous Death Roll session restored.")
@@ -840,8 +856,23 @@ local function ResolveReportChannel()
     return configured, nil
 end
 
+local function TruncateText(text, limit)
+    text = tostring(text or "")
+    if #text <= limit then return text end
+    local i, last = 1, 0
+    while i <= #text do
+        local b = text:byte(i)
+        local length = b < 128 and 1 or (b < 224 and 2 or (b < 240 and 3 or 4))
+        if i + length - 1 > limit - 3 then break end
+        last = i + length - 1
+        i = i + length
+    end
+    return text:sub(1, last) .. "..."
+end
+
 local function SafeSendChat(message)
     if not message or message == "" then return end
+    message = TruncateText(message, 255)
 
     local channel, errorMessage = ResolveReportChannel()
     if errorMessage then
@@ -881,7 +912,17 @@ local function SendComm(message, target)
         return true, dist
     end
 
-    return false, "No PARTY or RAID addon communication channel is available. Join a group/raid or target a player for whisper-based addon invite."
+    local sent = 0
+    if IsLocalHost() then
+        for _, name in ipairs(participantOrder) do
+            if not IsCurrentPlayer(name) and participants[name] and participants[name].accepted then
+                SendAddonMessage(COMM_PREFIX, message, "WHISPER", name)
+                sent = sent + 1
+            end
+        end
+    end
+    if sent > 0 then return true, "WHISPER" end
+    return false, "No group or accepted whisper recipients are available."
 end
 
 local function SendCommDirect(message, distribution, target)
@@ -904,7 +945,8 @@ end
 local function GetOrCreateGameId()
     if not gameId then
         local stamp = time and time() or math.floor(GetTime() * 1000)
-        gameId = NormalizeName(OwnName()) .. "-" .. tostring(stamp)
+        gameSerial = gameSerial + 1
+        gameId = NormalizeName(OwnName()) .. "-" .. tostring(stamp) .. "-" .. tostring(gameSerial)
     end
     return gameId
 end
@@ -920,7 +962,7 @@ local function SendStartComm()
     local db = DB()
     local gid = GetOrCreateGameId()
     local bet = tostring(GetBetCopperValue())
-    SendComm("START|" .. gid .. "|" .. NormalizeName(OwnName()) .. "|" .. tostring(db.startRoll) .. "|" .. tostring(db.minRoll) .. "|" .. tostring(db.oneMeans) .. "|" .. tostring(db.timeoutSeconds) .. "|" .. bet .. "|" .. tostring(db.inviteScope))
+    SendComm("START|" .. gid .. "|" .. NormalizeName(OwnName()) .. "|" .. tostring(db.startRoll) .. "|" .. tostring(db.minRoll) .. "|" .. tostring(db.oneMeans) .. "|" .. tostring(db.timeoutEnabled and db.timeoutSeconds or 0) .. "|" .. bet .. "|" .. tostring(db.inviteScope))
 end
 
 local function GetTargetPlayerName()
@@ -994,7 +1036,7 @@ local function SendOfferComm(target)
     local nextName = nextPlayer or ""
     local locked = db.lockParticipants and 1 or 0
     local scope = db.inviteScope or "PARTY"
-    local payload = "OFFER|" .. gid .. "|" .. NormalizeName(OwnName()) .. "|" .. tostring(db.startRoll) .. "|" .. tostring(db.minRoll) .. "|" .. tostring(db.oneMeans) .. "|" .. tostring(db.timeoutSeconds) .. "|" .. bet .. "|" .. tostring(scope) .. "|" .. tostring(offerState) .. "|" .. tostring(expectedMax or 0) .. "|" .. tostring(nextName) .. "|" .. tostring(locked) .. "|" .. tostring(db.gameMode or "REVERSE") .. "|" .. tostring(db.betMode or "POT")
+    local payload = "OFFER|" .. gid .. "|" .. NormalizeName(OwnName()) .. "|" .. tostring(db.startRoll) .. "|" .. tostring(db.minRoll) .. "|" .. tostring(db.oneMeans) .. "|" .. tostring(db.timeoutEnabled and db.timeoutSeconds or 0) .. "|" .. bet .. "|" .. tostring(scope) .. "|" .. tostring(offerState) .. "|" .. tostring(expectedMax or 0) .. "|" .. tostring(nextName) .. "|" .. tostring(locked) .. "|" .. tostring(db.gameMode or "REVERSE") .. "|" .. tostring(db.betMode or "POT")
 
     local sent = false
     local channels = ""
@@ -1056,7 +1098,7 @@ end
 
 local function SendResultComm(text)
     local gid = GetOrCreateGameId()
-    SendComm("RESULT|" .. gid .. "|" .. EncodeText(text))
+    SendComm("RESULT|" .. gid .. "|" .. TruncateText(EncodeText(text), 246 - #gid))
 end
 
 SendPlayerJoinedComm = function(player, status)
@@ -1146,6 +1188,7 @@ local function HideCountdown()
 end
 
 StopTimeout = function()
+    DR:SetScript("OnUpdate", nil)
     timeoutDeadline = nil
     timeoutStartTime = nil
     timeoutTarget = nil
@@ -1170,6 +1213,7 @@ local function StartTimeout(target, kind)
     if state == "DONE" or state == "IDLE" then StopTimeout(); return end
     if not IsLocalTimerAllowed() then StopTimeout(); return end
 
+    DR:SetScript("OnUpdate", M.tick)
     timeoutStartTime = GetTime()
     timeoutDeadline = timeoutStartTime + seconds
     timeoutTarget = target
@@ -1208,6 +1252,9 @@ local function BuildTimeoutLabel()
 end
 
 local function ResetSession(keepArmed)
+    if IsLocalHost() and gameId and (state == "ACTIVE" or state == "ARMED") then
+        SendComm("CANCEL|" .. gameId)
+    end
     state = keepArmed and "ARMED" or "IDLE"
     currentMax = keepArmed and DB().startRoll or nil
     lastPlayer = nil
@@ -1222,6 +1269,9 @@ local function ResetSession(keepArmed)
     ClearTable(participants)
     ClearTable(participantOrder)
     ClearTable(history)
+    ClearSettlementEntries()
+    lastRemoteRoll = nil
+    requestedGameId, requestedHost = nil, nil
 end
 
 local function EndGame(message, settlement)
@@ -1248,12 +1298,18 @@ local function EliminatePlayer(player, reason)
     if not player or not participants[player] then return end
     participants[player].eliminated = true
     participants[player].status = reason or "Eliminated"
+    if IsLocalHost() then SendComm("OUT|" .. GetOrCreateGameId() .. "|" .. player) end
     AddHistory(player, "TIMEOUT", "-", "-", reason or "Eliminated")
 end
 
 local function HandleTimeoutExpired()
     local expiredTarget = timeoutTarget
     StopTimeout()
+    if HasRemoteHost() then
+        SetWarning("Waiting for host confirmation; local countdown has expired.")
+        RefreshUI()
+        return
+    end
     PlayFeedbackSound("timeout")
 
     if state == "ARMED" then
@@ -1312,7 +1368,7 @@ local function HandleTimeoutExpired()
         else
             resultText = loser .. " timed out and is eliminated. " .. settlement
             Print(resultText)
-            SendResultComm(resultText)
+            -- Elimination is intermediate state, not a final RESULT packet.
             if DB().autoReportResult then SafeSendChat("[DeathRoll] " .. resultText) end
             nextPlayer = FindNextActivePlayerAfter(loser)
             StartTimeout(nextPlayer, "TURN")
@@ -1328,18 +1384,22 @@ local function HandleTimeoutExpired()
 end
 
 local STYLE = {
-    bg = { 0.035, 0.035, 0.035, 0.94 },
+    bg = { 0.06, 0.065, 0.075, 0.97 },
     bg2 = { 0.075, 0.075, 0.075, 0.88 },
     border = { 0.20, 0.20, 0.20, 1.00 },
-    borderLight = { 0.42, 0.34, 0.18, 1.00 },
+    borderLight = { 0.463, 0.722, 0.906, 1.00 },
     text = { 0.88, 0.88, 0.84, 1.00 },
     muted = { 0.62, 0.62, 0.58, 1.00 },
-    accent = { 0.92, 0.72, 0.32, 1.00 },
+    accent = { 0.843, 0.710, 0.427, 1.00 },
     danger = { 0.80, 0.22, 0.18, 1.00 },
 }
 
 local function ApplyBackdrop(frame, variant)
     if not frame or not frame.SetBackdrop then return end
+    if frame.SetTemplate then
+        frame:SetTemplate(variant == "panel" and "Default" or "Transparent")
+        return
+    end
     frame:SetBackdrop({
         bgFile = "Interface\\Buttons\\WHITE8X8",
         edgeFile = "Interface\\Buttons\\WHITE8X8",
@@ -1361,6 +1421,11 @@ end
 local function SetFontColor(fontString, color)
     if not fontString then return end
     color = color or STYLE.text
+    if E.media and E.media.normFont and fontString.SetFont and not fontString.drFontApplied then
+        local _, size, flags = fontString:GetFont()
+        fontString:SetFont(E.media.normFont, size or 12, flags or "")
+        fontString.drFontApplied = true
+    end
     fontString:SetTextColor(color[1], color[2], color[3], color[4])
 end
 
@@ -1444,7 +1509,7 @@ local function CreateCountdownUI()
     bar:SetPoint("TOPLEFT", barBg, "TOPLEFT", 2, -2)
     bar:SetWidth(336)
     bar:SetHeight(18)
-    bar:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
+    bar:SetStatusBarTexture(E.media and E.media.normTex or "Interface\\TargetingFrame\\UI-StatusBar")
     bar:SetMinMaxValues(0, 1)
     bar:SetValue(1)
     bar:SetStatusBarColor(STYLE.accent[1], STYLE.accent[2], STYLE.accent[3])
@@ -1511,7 +1576,7 @@ local function BuildHostLabel()
 end
 
 RefreshUI = function()
-    if ui.frame then
+    if ui.frame and ui.frame:IsShown() then
         local db = DB()
         local expected = GetExpectedMax()
         local expectedText = expected and ("/roll " .. tostring(db.minRoll) .. "-" .. tostring(expected)) or "-"
@@ -1521,7 +1586,7 @@ RefreshUI = function()
         elseif state == "ACTIVE" then statusText = "Game active"
         elseif state == "DONE" then statusText = "Finished" end
 
-        ui.title:SetText("DeathRollMate " .. VERSION)
+        ui.title:SetText(DISPLAY_NAME .. "  |cff999999" .. VERSION .. "|r")
         ui.status:SetText(statusText)
         ui.expected:SetText("Roll: " .. expectedText)
         ui.next:SetText("Next: " .. tostring(nextText))
@@ -1533,33 +1598,7 @@ RefreshUI = function()
         elseif warningText then ui.result:SetText(warningText)
         else ui.result:SetText("Ready.") end
 
-        if not ui.startBox:HasFocus() then ui.startBox:SetText(tostring(db.startRoll or 1000)) end
-        if not ui.minBox:HasFocus() then ui.minBox:SetText(tostring(db.minRoll or 1)) end
-        if not ui.timeoutBox:HasFocus() then ui.timeoutBox:SetText(tostring(db.timeoutSeconds or 10)) end
-        if not ui.betGoldBox:HasFocus() then ui.betGoldBox:SetText(tostring(db.betGold or 0)) end
-        if not ui.betSilverBox:HasFocus() then ui.betSilverBox:SetText(tostring(db.betSilver or 0)) end
-        if not ui.betCopperBox:HasFocus() then ui.betCopperBox:SetText(tostring(db.betCopper or 0)) end
-
-        ui.autoJoin:SetChecked(db.autoJoin and true or false)
-        ui.validateRange:SetChecked(db.validateRange and true or false)
-        ui.lockPlayers:SetChecked(db.lockParticipants and true or false)
-        ui.lockFrame:SetChecked(db.lockFrame and true or false)
-        ui.timeoutEnabled:SetChecked(db.timeoutEnabled and true or false)
-        ui.showCountdown:SetChecked(db.showCountdown and true or false)
-        ui.autoReportResult:SetChecked(db.autoReportResult and true or false)
-        ui.commEnabled:SetChecked(db.commEnabled and true or false)
-        ui.acceptRemoteSync:SetChecked(db.acceptRemoteSync and true or false)
-        ui.requireJoinRequest:SetChecked(db.requireJoinRequest and true or false)
-        if ui.soundEnabled then ui.soundEnabled:SetChecked(db.soundEnabled and true or false) end
-        if ui.minimapEnabled then ui.minimapEnabled:SetChecked(db.minimapEnabled and true or false) end
-
-        ui.ruleButton:SetText(db.oneMeans == "WIN" and "1 wins" or "1 loses")
-        if ui.modeButton then ui.modeButton:SetText("Mode: " .. BuildGameModeLabel()) end
-        if ui.betModeButton then ui.betModeButton:SetText("Bet mode: " .. BuildBetModeLabel()) end
-        if ui.versionSummary then ui.versionSummary:SetText("Addon peers: " .. tostring((function() local c=0; for _ in pairs(versionPeers) do c=c+1 end; return c end)())) end
-        ui.reportButton:SetText("Report: " .. BuildReportLabel())
-        ui.watchButton:SetText("Watch: " .. BuildScopeLabel(db.watchScope))
-        ui.inviteButton:SetText("Invite: " .. BuildScopeLabel(db.inviteScope))
+        if ui.lockButton then ui.lockButton:SetText(db.lockParticipants and "Unlock" or "Lock") end
         if ui.gameJoinButton then
             if HasRemoteHost() or (pendingOffer and pendingOffer.host) then
                 ui.gameJoinButton:SetText("Request")
@@ -1591,11 +1630,11 @@ RefreshUI = function()
         end
 
         local historyCount = #history
-        local historyContentHeight = math.max(80, (math.max(historyCount, 1) * 16) + 6)
+        local historyContentHeight = math.max(90, (math.max(historyCount, 1) * 16) + 6)
         ui.historyContent:SetHeight(historyContentHeight)
 
         for i = 1, #ui.historyLines do
-            local row = history[i]
+            local row = history[historyCount - i + 1]
             local line = ui.historyLines[i]
             if row then
                 if row.note then
@@ -1626,65 +1665,7 @@ local function SavePosition()
 end
 
 local function ApplySettingsFromUI()
-    if not ui.frame then return end
-
-    local db = DB()
-    local startRoll = tonumber(ui.startBox:GetText()) or 1000
-    local minRoll = tonumber(ui.minBox:GetText()) or 1
-    local timeoutSeconds = tonumber(ui.timeoutBox:GetText()) or 10
-    local betGold = tonumber(ui.betGoldBox:GetText()) or 0
-    local betSilver = tonumber(ui.betSilverBox:GetText()) or 0
-    local betCopper = tonumber(ui.betCopperBox:GetText()) or 0
-
-    if startRoll < 2 then startRoll = 1000 end
-    if minRoll < 1 then minRoll = 1 end
-    if minRoll >= startRoll then minRoll = 1 end
-    if timeoutSeconds < 0 then timeoutSeconds = 10 end
-    if betGold < 0 then betGold = 0 end
-    if betSilver < 0 then betSilver = 0 end
-    if betCopper < 0 then betCopper = 0 end
-
-    db.startRoll = math.floor(startRoll)
-    db.minRoll = math.floor(minRoll)
-    db.timeoutSeconds = math.floor(timeoutSeconds)
-    db.betGold = math.floor(betGold)
-    db.betSilver = math.floor(betSilver)
-    db.betCopper = math.floor(betCopper)
-    NormalizeMoney()
-
-    db.autoJoin = ui.autoJoin:GetChecked() and true or false
-    db.validateRange = ui.validateRange:GetChecked() and true or false
-    db.lockParticipants = ui.lockPlayers:GetChecked() and true or false
-    db.lockFrame = ui.lockFrame:GetChecked() and true or false
-    db.timeoutEnabled = ui.timeoutEnabled:GetChecked() and true or false
-    db.showCountdown = ui.showCountdown:GetChecked() and true or false
-    db.autoReportResult = ui.autoReportResult:GetChecked() and true or false
-    db.commEnabled = ui.commEnabled:GetChecked() and true or false
-    db.acceptRemoteSync = ui.acceptRemoteSync:GetChecked() and true or false
-    db.requireJoinRequest = ui.requireJoinRequest:GetChecked() and true or false
-    if ui.soundEnabled then db.soundEnabled = ui.soundEnabled:GetChecked() and true or false end
-    if ui.minimapEnabled then db.minimapEnabled = ui.minimapEnabled:GetChecked() and true or false end
-
-    if not db.timeoutEnabled or (db.timeoutSeconds or 0) <= 0 then
-        StopTimeout()
-    end
-
-    if state == "ACTIVE" then
-        if db.lockParticipants then
-            if not nextPlayer and CountActiveParticipants() > 0 then
-                nextPlayer = FindNextActivePlayerAfter(lastPlayer or participantOrder[1])
-            end
-            if timeoutDeadline then StartTimeout(nextPlayer, "TURN") end
-        else
-            if CountActiveParticipants() >= 2 then
-                if not nextPlayer then nextPlayer = FindNextActivePlayerAfter(lastPlayer or participantOrder[1]) end
-                if timeoutDeadline then StartTimeout(nextPlayer, "TURN") end
-            else
-                nextPlayer = nil
-                if timeoutDeadline then StartTimeout(nil, "JOIN") end
-            end
-        end
-    end
+    DB() -- Options write validated settings directly; no stale hidden edit boxes.
 end
 
 local function NewGame()
@@ -1777,6 +1758,7 @@ end
 
 local function Invite()
     ApplySettingsFromUI()
+    if HasRemoteHost() then Print("Only the host can invite players."); return end
     PrepareGameForInvite()
 
     local target = GetTargetPlayerName()
@@ -1914,6 +1896,11 @@ local function HandleRoll(player, roll, low, high)
 
     local db = DB()
     local expectedMax = GetExpectedMax()
+    if not player or not roll or not low or not high or roll ~= math.floor(roll)
+        or low ~= math.floor(low) or high ~= math.floor(high) or low < 1
+        or high > 1000000 or low > high or roll < low or roll > high then return end
+    -- Even relaxed-range rolls must decrease the game, never raise its maximum.
+    if expectedMax and roll > expectedMax then return end
 
     if db.validateRange then
         if low ~= db.minRoll or high ~= expectedMax then
@@ -1924,6 +1911,11 @@ local function HandleRoll(player, roll, low, high)
 
     if participants[player] and participants[player].eliminated then
         RejectRoll(player, "player is eliminated", roll, low, high)
+        return
+    end
+
+    if nextPlayer and CountActiveParticipants() >= 2 and (participants[player] or db.lockParticipants) and player ~= NormalizeName(nextPlayer) then
+        RejectRoll(player, "not your turn; expected " .. tostring(nextPlayer), roll, low, high)
         return
     end
 
@@ -1953,6 +1945,7 @@ local function HandleRoll(player, roll, low, high)
     end
 
     local p = AddParticipant(player, "Active")
+    if not p then return end
     p.rolls = p.rolls + 1
     p.last = roll
     p.status = "Active"
@@ -1977,6 +1970,15 @@ local function HandleRoll(player, roll, low, high)
             if remaining == 1 then
                 local winner = GetActiveParticipantNames(nil)[1]
                 EndGame(player .. " loses by rolling " .. tostring(roll) .. ". " .. tostring(winner) .. " wins.", settlement)
+            elseif db.gameMode == "ELIMINATION" and remaining > 1 then
+                currentMax = db.startRoll
+                state = "ACTIVE"
+                db.lockParticipants = true
+                nextPlayer = FindNextActivePlayerAfter(player)
+                StartTimeout(nextPlayer, "TURN")
+                SendRollAcceptedComm(player, roll, low, high)
+                SendTurnComm()
+                SaveSessionSnapshot()
             else
                 EndGame(player .. " loses by rolling " .. tostring(roll) .. ".", settlement)
             end
@@ -2072,6 +2074,7 @@ local function SendJoinRequest()
         local gid = pendingOffer and pendingOffer.gameId or gameId or "-"
         local ok, channelOrError = SendComm("JOINREQ|" .. tostring(gid) .. "|" .. NormalizeName(OwnName()), target)
         if ok then
+            requestedGameId, requestedHost = gid, NormalizeName(target)
             AddParticipant(OwnName(), "Requested")
             Print("Join request sent to " .. tostring(target) .. " (" .. tostring(channelOrError) .. ").")
         else
@@ -2099,8 +2102,19 @@ local function SplitPipe(text)
     return result
 end
 
+local function SyncRoster(target)
+    if not IsLocalHost() then return end
+    for _, name in ipairs(participantOrder) do
+        local p = participants[name]
+        if p then
+            SendComm("JOINED|" .. GetOrCreateGameId() .. "|" .. name .. "|" .. EncodeText(p.status or "Active"), target)
+            if p.eliminated then SendComm("OUT|" .. GetOrCreateGameId() .. "|" .. name, target) end
+        end
+    end
+end
+
 local function AcceptJoinRequest(data)
-    if not data or not data.requester then return end
+    if not data or not data.requester or data.gameId ~= gameId then return end
     local requester = NormalizeName(data.requester)
     local gid = data.gameId or gameId or "-"
 
@@ -2121,9 +2135,12 @@ local function AcceptJoinRequest(data)
         return
     end
 
-    AddParticipant(requester, "Accepted")
+    if not AddParticipant(requester, "Accepted") then
+        SendComm("JOINACK|" .. tostring(gid) .. "|" .. requester .. "|DENY", requester); return
+    end
     SendComm("JOINACK|" .. tostring(gid) .. "|" .. requester .. "|OK", requester)
     SendPlayerJoinedComm(requester, "Accepted")
+    SyncRoster(requester)
     Audit(requester .. " joined by host approval")
     Print(requester .. " joined by host approval.")
 
@@ -2141,7 +2158,7 @@ local function AcceptJoinRequest(data)
 end
 
 local function DenyJoinRequest(data)
-    if not data or not data.requester then return end
+    if not data or not data.requester or data.gameId ~= gameId then return end
     local requester = NormalizeName(data.requester)
     local gid = data.gameId or gameId or "-"
     SendComm("JOINACK|" .. tostring(gid) .. "|" .. requester .. "|DENY", requester)
@@ -2155,12 +2172,28 @@ local function HandleAddonMessage(prefix, message, distribution, sender)
 
     sender = NormalizeName(sender)
     if sender == NormalizeName(OwnName()) then return end
-    if not message or message == "" then return end
+    if not message or message == "" or #message > 255 or not sender then return end
 
     local parts = SplitPipe(message)
 
     local kind = parts[1]
+    local hostPacket = kind == "TURN" or kind == "JOINED" or kind == "ROLL" or kind == "REJECT" or kind == "RESULT" or kind == "OUT" or kind == "REMOVED" or kind == "CANCEL"
+    if hostPacket and (not DB().acceptRemoteSync or not remoteHost or sender ~= remoteHost or parts[2] ~= gameId) then return end
+    if kind == "JOINACK" and (sender ~= requestedHost or parts[2] ~= requestedGameId) then return end
+    if kind == "JOINREQ" and NormalizeName(parts[3]) ~= sender then return end
     if kind == "OFFER" then
+        if not DB().acceptRemoteSync or requestedHost then return end
+        if state == "ACTIVE" or state == "ARMED" then return end
+        if NormalizeName(parts[3]) ~= sender then return end
+        local sr, mr, seconds, bet = tonumber(parts[4]), tonumber(parts[5]), tonumber(parts[7]), tonumber(parts[8])
+        if not parts[2] or #parts[2] > 80 or not sr or not mr or sr < 2 or sr > 1000000 or mr < 1 or mr >= sr
+            or sr ~= math.floor(sr) or mr ~= math.floor(mr)
+            or not seconds or seconds < 0 or seconds > 300 or not bet or bet < 0 or bet > 1000000000
+            or (parts[6] ~= "WIN" and parts[6] ~= "LOSE") then return end
+        if parts[14] ~= "REVERSE" and parts[14] ~= "CLASSIC" and parts[14] ~= "ELIMINATION" and parts[14] ~= "FREE" then return end
+        if parts[15] ~= "POT" and parts[15] ~= "WINNER_TAKES" and parts[15] ~= "LOSER_PAYS" then return end
+        if parts[10] ~= "ARMED" and parts[10] ~= "ACTIVE" then return end
+        if not tonumber(parts[11]) or tonumber(parts[11]) < mr or tonumber(parts[11]) > sr then return end
         local gid, host, startRoll, minRoll, oneMeans, timeoutSeconds, betCopper, inviteScope = parts[2], NormalizeName(parts[3]), tonumber(parts[4]), tonumber(parts[5]), parts[6], tonumber(parts[7]), tonumber(parts[8]), parts[9]
         local offerState, expectedMax, offerNextPlayer, locked = parts[10], tonumber(parts[11]), NormalizeName(parts[12]), tonumber(parts[13])
         local gameMode, betMode = parts[14], parts[15]
@@ -2185,40 +2218,12 @@ local function HandleAddonMessage(prefix, message, distribution, sender)
             gameMode = gameMode,
             betMode = betMode,
         }
-        remoteHost = host
-        hostName = nil
-        gameId = gid
-        ApplyRemoteGameSettings(startRoll, minRoll, oneMeans, timeoutSeconds, betCopper, inviteScope)
-        if gameMode and gameMode ~= "" then DB().gameMode = gameMode end
-        if betMode and betMode ~= "" then DB().betMode = betMode end
-        if state == "IDLE" or state == "DONE" or remoteHost == host then
-            state = offerState
-            currentMax = expectedMax or startRoll or DB().startRoll
-            nextPlayer = offerNextPlayer ~= "" and offerNextPlayer or nil
-            DB().lockParticipants = locked == 1
-            StopTimeout()
-        end
         ShowInvitePopup(pendingOffer)
         RefreshUI()
         return
     end
 
-    if kind == "START" and DB().acceptRemoteSync then
-        local gid, host, startRoll, minRoll, oneMeans, timeoutSeconds, betCopper, inviteScope = parts[2], NormalizeName(parts[3]), tonumber(parts[4]), tonumber(parts[5]), parts[6], tonumber(parts[7]), tonumber(parts[8]), parts[9]
-        if state == "IDLE" or remoteHost == host or hostName == nil then
-            remoteHost = host
-            hostName = nil
-            gameId = gid
-            ApplyRemoteGameSettings(startRoll, minRoll, oneMeans, timeoutSeconds, betCopper, inviteScope)
-            state = "ARMED"
-            currentMax = DB().startRoll
-            resultText = nil
-            SetWarning("Remote DeathRoll started by " .. tostring(host) .. ". Countdown starts after the first valid roll.")
-            StopTimeout()
-            RefreshUI()
-        end
-        return
-    end
+    if kind == "START" then return end
 
     if kind == "JOINREQ" then
         local gid, requester = parts[2], NormalizeName(parts[3] or sender)
@@ -2234,9 +2239,12 @@ local function HandleAddonMessage(prefix, message, distribution, sender)
                 Print("Join request from " .. tostring(requester) .. ".")
                 StaticPopup_Show("DEATHROLLMATE_ACCEPT_JOIN", tostring(requester), BuildScopeLabel(DB().inviteScope), pendingJoinRequest)
             else
-                AddParticipant(requester, "Accepted")
+                if not AddParticipant(requester, "Accepted") then
+                    SendComm("JOINACK|" .. tostring(gid) .. "|" .. requester .. "|DENY", requester); return
+                end
                 SendComm("JOINACK|" .. tostring(gameId or gid or "-") .. "|" .. requester .. "|OK", requester)
                 SendPlayerJoinedComm(requester, "Accepted")
+    SyncRoster(requester)
                 Audit(requester .. " joined by addon request")
                 Print(requester .. " joined by addon request.")
                 if state == "ACTIVE" and not nextPlayer then
@@ -2253,6 +2261,11 @@ local function HandleAddonMessage(prefix, message, distribution, sender)
         local requester, status = NormalizeName(parts[3]), parts[4]
         if requester and NormalizeName(requester) == NormalizeName(OwnName()) then
             if status == "OK" then
+                local offer, acceptedHost, acceptedId = pendingOffer, requestedHost, requestedGameId
+                ResetSession(false)
+                pendingOffer = offer
+                remoteHost, gameId = acceptedHost, acceptedId
+                -- ResetSession clears request bookkeeping; preserve the pending offer below.
                 AddParticipant(OwnName(), "Accepted")
                 if participants[NormalizeName(OwnName())] then
                     participants[NormalizeName(OwnName())].accepted = true
@@ -2281,6 +2294,7 @@ local function HandleAddonMessage(prefix, message, distribution, sender)
                 end
                 Print("Join denied by host.")
             end
+            requestedHost, requestedGameId = nil, nil
             RefreshUI()
         end
         return
@@ -2288,14 +2302,17 @@ local function HandleAddonMessage(prefix, message, distribution, sender)
 
     if kind == "TURN" and DB().acceptRemoteSync then
         local gid, newState, maxValue, nextName, locked = parts[2], parts[3], tonumber(parts[4]), NormalizeName(parts[5]), tonumber(parts[6])
+        if (newState ~= "ARMED" and newState ~= "ACTIVE" and newState ~= "DONE")
+            or not maxValue or maxValue < DB().minRoll or maxValue > DB().startRoll then return end
         if not gameId or gid == gameId then
             gameId = gid
+            local sameTurn = state == newState and currentMax == maxValue and nextPlayer == (nextName ~= "" and nextName or nil)
             state = newState or state
             if maxValue and maxValue > 0 then currentMax = maxValue end
             nextPlayer = nextName ~= "" and nextName or nil
             DB().lockParticipants = locked == 1
             if IsJoinAccepted(OwnName()) and state == "ACTIVE" then
-                StartTimeout(nextPlayer, nextPlayer and "TURN" or "JOIN")
+                if not sameTurn or not timeoutDeadline then StartTimeout(nextPlayer, nextPlayer and "TURN" or "JOIN") end
             else
                 StopTimeout()
             end
@@ -2326,12 +2343,20 @@ local function HandleAddonMessage(prefix, message, distribution, sender)
         local nextName = NormalizeName(parts[8])
         local newState = parts[9]
         local locked = tonumber(parts[10])
+        if not roll or not low or not high or not maxValue or low < 1 or high > DB().startRoll
+            or roll < low or roll > high or roll ~= math.floor(roll) or maxValue < 1 or maxValue > DB().startRoll then return end
+        if newState ~= "ACTIVE" and newState ~= "DONE" then return end
+        if lastRemoteRoll == message then return end
+        lastRemoteRoll = message
+        local sameTurn = false
         if playerName and roll and low and high and (not gameId or gid == gameId) then
             gameId = gid
             local p = AddParticipant(playerName, "Synced")
+            if not p then return end
             p.rolls = (p.rolls or 0) + 1
             p.last = roll
-            p.status = "Active"
+            p.eliminated = roll <= DB().minRoll and DB().gameMode == "ELIMINATION"
+            p.status = p.eliminated and "Eliminated" or "Active"
             p.accepted = true
             p.requested = false
             lastPlayer = playerName
@@ -2344,7 +2369,7 @@ local function HandleAddonMessage(prefix, message, distribution, sender)
             AddHistory(playerName, roll, low, high, "Host accepted")
             Audit("Host accepted roll from " .. tostring(playerName) .. ": " .. tostring(roll))
             if IsJoinAccepted(OwnName()) and state == "ACTIVE" then
-                StartTimeout(nextPlayer, nextPlayer and "TURN" or "JOIN")
+                if not sameTurn or not timeoutDeadline then StartTimeout(nextPlayer, nextPlayer and "TURN" or "JOIN") end
             else
                 StopTimeout()
             end
@@ -2372,16 +2397,43 @@ local function HandleAddonMessage(prefix, message, distribution, sender)
     end
 
     if kind == "HELLO" then
+        if peerHelloTimes[sender] and GetTime() - peerHelloTimes[sender] < 5 then return end
+        if not versionPeers[sender] and peerCount >= 50 then return end
+        if not versionPeers[sender] then peerCount = peerCount + 1 end
         versionPeers[sender] = parts[3] or "unknown"
+        peerHelloTimes[sender] = GetTime()
         SendComm("VERSION|" .. tostring(parts[2] or gameId or "-") .. "|" .. VERSION, sender)
         RefreshUI()
         return
     end
 
     if kind == "VERSION" then
+        if not versionPeers[sender] and peerCount >= 50 then return end
+        if not versionPeers[sender] then peerCount = peerCount + 1 end
         versionPeers[sender] = parts[3] or "unknown"
         RefreshUI()
         return
+    end
+
+    if kind == "CANCEL" then
+        ResetSession(false)
+        hostName, remoteHost, gameId = nil, nil, nil
+        DB().lastSession = nil
+        SetWarning("Host cancelled this game.")
+        RefreshUI(); return
+    end
+
+    if kind == "OUT" or kind == "REMOVED" then
+        local name = NormalizeName(parts[3])
+        if not name or not participants[name] then return end
+        if kind == "OUT" then
+            participants[name].eliminated = true
+            participants[name].status = "Eliminated"
+        else
+            participants[name] = nil
+            for i = #participantOrder, 1, -1 do if participantOrder[i] == name then table.remove(participantOrder, i) end end
+        end
+        SaveSessionSnapshot(); RefreshUI(); return
     end
 
     if kind == "RESULT" then
@@ -2420,6 +2472,7 @@ StaticPopupDialogs["DEATHROLLMATE_JOIN"] = {
         end
         SendJoinRequest()
     end,
+    OnCancel = function() pendingOffer = nil end,
     timeout = 0,
     whileDead = true,
     hideOnEscape = true,
@@ -2460,6 +2513,8 @@ local function CreateButton(parent, text, x, y, width, height, onClick)
     local label = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     label:SetPoint("CENTER", button, "CENTER", 0, 0)
     SetFontColor(label, STYLE.text)
+    local skin = E:GetModule("Skins", true)
+    if skin and skin.HandleButton then skin:HandleButton(button) end
     button:SetFontString(label)
     button:SetText(text)
 
@@ -2484,59 +2539,7 @@ local function CreateButton(parent, text, x, y, width, height, onClick)
     return button
 end
 
-local function CreateEditBox(parent, x, y, width, maxLetters)
-    local editBox = CreateFrame("EditBox", nil, parent)
-    editBox:SetWidth(width or 80)
-    editBox:SetHeight(22)
-    editBox:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
-    editBox:SetAutoFocus(false)
-    editBox:SetNumeric(true)
-    editBox:SetMaxLetters(maxLetters or 8)
-    editBox:SetJustifyH("CENTER")
-    if GameFontHighlightSmall then editBox:SetFontObject(GameFontHighlightSmall) end
-    editBox:SetTextColor(STYLE.text[1], STYLE.text[2], STYLE.text[3], STYLE.text[4])
-    editBox:SetTextInsets(4, 4, 0, 0)
-    ApplyBackdrop(editBox, "panel")
-    editBox:SetScript("OnEditFocusGained", function(self)
-        ApplyAccentBorder(self)
-    end)
-    editBox:SetScript("OnEnterPressed", function(self)
-        self:ClearFocus()
-        ApplySettingsFromUI()
-        RefreshUI()
-    end)
-    editBox:SetScript("OnEscapePressed", function(self)
-        self:ClearFocus()
-        RefreshUI()
-    end)
-    editBox:SetScript("OnEditFocusLost", function(self)
-        self:SetBackdropBorderColor(STYLE.border[1], STYLE.border[2], STYLE.border[3], STYLE.border[4])
-        ApplySettingsFromUI()
-        RefreshUI()
-    end)
-    return editBox
-end
 
-local function CreateCheck(parent, text, x, y, onClick)
-    local check = CreateFrame("CheckButton", nil, parent, "OptionsCheckButtonTemplate")
-    check:SetPoint("TOPLEFT", parent, "TOPLEFT", x, y)
-    check:SetWidth(22)
-    check:SetHeight(22)
-
-    local label = parent:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    label:SetPoint("LEFT", check, "RIGHT", 2, 0)
-    label:SetText(text)
-    SetFontColor(label, STYLE.text)
-    check.label = label
-
-    check:SetScript("OnClick", function()
-        ApplySettingsFromUI()
-        if onClick then onClick(check) end
-        RefreshUI()
-    end)
-
-    return check
-end
 
 local function CreateParticipantsScroll(parent, x, y, width, height)
     local scroll = CreateFrame("ScrollFrame", "DeathRollMateParticipantsScrollFrame", parent, "UIPanelScrollFrameTemplate")
@@ -2601,10 +2604,13 @@ end
 
 local function RefreshSettlementPanel()
     if not settlementUi.frame then return end
+    local pages = math.max(1, math.ceil(#settlementEntries / SETTLEMENT_PAGE_SIZE))
+    settlementPage = math.max(1, math.min(settlementPage, pages))
+    if settlementUi.pageLabel then settlementUi.pageLabel:SetText(settlementPage .. " / " .. pages) end
     for i = 1, #settlementUi.lines do
         local line = settlementUi.lines[i]
         local check = settlementUi.checks[i]
-        local e = settlementEntries[i]
+        local e = settlementEntries[(settlementPage - 1) * SETTLEMENT_PAGE_SIZE + i]
         if e then
             line:SetText(tostring(e.from) .. " -> " .. tostring(e.to) .. ": " .. FormatMoney(e.amount) .. (e.reason and ("  [" .. e.reason .. "]") or ""))
             check:SetChecked(e.paid and true or false)
@@ -2625,7 +2631,7 @@ ShowSettlementPanel = function()
         local f = CreateFrame("Frame", "DeathRollMateSettlementFrame", UIParent)
         settlementUi.frame = f
         f:SetWidth(470)
-        f:SetHeight(260)
+        f:SetHeight(290)
         f:SetPoint("CENTER", UIParent, "CENTER", 0, -90)
         f:SetFrameStrata("DIALOG")
         f:SetMovable(true)
@@ -2637,20 +2643,32 @@ ShowSettlementPanel = function()
         f:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
 
         local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
-        close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -5, -5)
+        local skin = E:GetModule("Skins", true)
+        if skin and skin.HandleCloseButton then skin:HandleCloseButton(close) end
+    close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -5, -5)
         close:SetScript("OnClick", function() f:Hide() end)
 
         local title = CreateLabel(f, "DeathRoll Settlement", 18, -16, 280)
         SetFontColor(title, STYLE.accent)
+        local scroll = CreateFrame("ScrollFrame", "DeathRollMateSettlementScroll", f, "UIPanelScrollFrameTemplate")
+        scroll:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -42)
+        scroll:SetSize(430, 170)
+        local content = CreateFrame("Frame", nil, scroll)
+        content:SetSize(410, SETTLEMENT_PAGE_SIZE * 20)
+        scroll:SetScrollChild(content)
         settlementUi.lines = {}
         settlementUi.checks = {}
-        for i = 1, 10 do
-            local check = CreateFrame("CheckButton", nil, f, "OptionsCheckButtonTemplate")
-            check:SetPoint("TOPLEFT", f, "TOPLEFT", 18, -44 - ((i - 1) * 18))
+        for i = 1, SETTLEMENT_PAGE_SIZE do
+            local rowIndex = i
+            local check = CreateFrame("CheckButton", nil, content, "OptionsCheckButtonTemplate")
+            check:SetPoint("TOPLEFT", content, "TOPLEFT", 2, -((i - 1) * 20))
+            local skin = E:GetModule("Skins", true)
+            if skin and skin.HandleCheckBox then skin:HandleCheckBox(check) end
             check:SetScript("OnClick", function(self)
-                if settlementEntries[i] then settlementEntries[i].paid = self:GetChecked() and true or false end
+                local index = (settlementPage - 1) * SETTLEMENT_PAGE_SIZE + rowIndex
+                if settlementEntries[index] then settlementEntries[index].paid = self:GetChecked() and true or false; SaveSessionSnapshot() end
             end)
-            local line = CreateLabel(f, "", 44, -43 - ((i - 1) * 18), 390)
+            local line = CreateLabel(content, "", 30, -3 - ((i - 1) * 20), 370)
             settlementUi.checks[i] = check
             settlementUi.lines[i] = line
         end
@@ -2666,6 +2684,9 @@ ShowSettlementPanel = function()
             if #lines == 0 then Print("All settlement entries are marked paid.") else Print("Unpaid: " .. table.concat(lines, "; ")) end
         end)
         CreateButton(f, "Close", 374, -224, 72, 22, function() f:Hide() end)
+        CreateButton(f, "Previous", 18, -254, 90, 22, function() settlementPage = settlementPage - 1; RefreshSettlementPanel() end)
+        CreateButton(f, "Next", 356, -254, 90, 22, function() settlementPage = settlementPage + 1; RefreshSettlementPanel() end)
+        settlementUi.pageLabel = CreateLabel(f, "", 190, -258, 90)
     end
 
     RefreshSettlementPanel()
@@ -2679,7 +2700,25 @@ local function CreateMinimapButton()
     ui.minimapButton = b
     b:SetWidth(32)
     b:SetHeight(32)
-    b:SetPoint("TOPLEFT", Minimap, "TOPLEFT", 4, -4)
+    local function place()
+        local angle = math.rad(tonumber(DB().minimapAngle) or 225)
+        b:ClearAllPoints()
+        local radius = math.max(Minimap:GetWidth(), Minimap:GetHeight()) / 2 + 8
+        b:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * radius, math.sin(angle) * radius)
+    end
+    place()
+    ApplyBackdrop(b, "panel")
+    b:RegisterForDrag("LeftButton")
+    b:SetScript("OnDragStart", function(self)
+        self:SetScript("OnUpdate", function()
+            local cx, cy = Minimap:GetCenter()
+            local x, y = GetCursorPosition()
+            local scale = Minimap:GetEffectiveScale()
+            DB().minimapAngle = math.deg(math.atan2(y / scale - cy, x / scale - cx))
+            place()
+        end)
+    end)
+    b:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
     b:SetFrameStrata("MEDIUM")
     b:SetFrameLevel((Minimap:GetFrameLevel() or 0) + 8)
     b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
@@ -2714,9 +2753,9 @@ local function CreateMinimapButton()
 
     b:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:AddLine("DeathRollMate " .. VERSION)
+        GameTooltip:AddLine(DISPLAY_NAME .. " " .. VERSION)
         GameTooltip:AddLine("Left click: game", 0.88, 0.88, 0.84)
-        GameTooltip:AddLine("Right click: config", 0.88, 0.88, 0.84)
+        GameTooltip:AddLine("Right click: ElvUI options | Drag: position", 0.88, 0.88, 0.84)
         GameTooltip:Show()
     end)
     b:SetScript("OnLeave", function()
@@ -2741,104 +2780,7 @@ end
 local CreateUI
 
 ToggleConfig = function()
-    CreateUI()
-    if ui.configFrame:IsShown() then
-        ApplySettingsFromUI()
-        ui.configFrame:Hide()
-    else
-        if ui.frame and ui.frame:IsShown() then
-            ui.frame:Hide()
-            DB().visible = false
-        end
-        ui.configFrame:Show()
-        RefreshUI()
-    end
-end
-
-local function CreateConfigPanel(parent)
-    if ui.configFrame then return end
-
-    local db = DB()
-    local config = CreateFrame("Frame", "DeathRollMateConfigFrame", UIParent)
-    ui.configFrame = config
-
-    config:SetWidth(460)
-    config:SetHeight(560)
-    config:SetPoint("TOPLEFT", parent, "TOPRIGHT", 8, 0)
-    config:SetFrameStrata("DIALOG")
-    config:SetMovable(true)
-    config:EnableMouse(true)
-    config:RegisterForDrag("LeftButton")
-    config:SetClampedToScreen(true)
-    ApplyBackdrop(config, "main")
-    config:SetScript("OnDragStart", function(self)
-        if not DB().lockFrame then self:StartMoving() end
-    end)
-    config:SetScript("OnDragStop", function(self)
-        self:StopMovingOrSizing()
-    end)
-
-    local close = CreateFrame("Button", nil, config, "UIPanelCloseButton")
-    close:SetPoint("TOPRIGHT", config, "TOPRIGHT", -5, -5)
-    close:SetScript("OnClick", function()
-        ApplySettingsFromUI()
-        config:Hide()
-    end)
-
-    local configTitle = CreateLabel(config, "DeathRollMate Config", 18, -16, 260)
-    SetFontColor(configTitle, STYLE.accent)
-
-    CreateSectionTitle(config, "Game presets", 18, -48, 150)
-    ui.modeButton = CreateButton(config, "Mode: Reverse", 18, -76, 126, 22, ToggleGameMode)
-    ui.betModeButton = CreateButton(config, "Bet mode: Pot", 154, -76, 136, 22, ToggleBetMode)
-    ui.ruleButton = CreateButton(config, "1 wins", 300, -76, 70, 22, ToggleRule)
-
-    CreateSectionTitle(config, "Roll and bet", 18, -114, 150)
-    CreateLabel(config, "Starting max:", 18, -142, 90)
-    ui.startBox = CreateEditBox(config, 110, -139, 82, 8)
-    CreateLabel(config, "Minimum:", 210, -142, 60)
-    ui.minBox = CreateEditBox(config, 275, -139, 54, 5)
-
-    CreateLabel(config, "Timeout:", 18, -174, 60)
-    ui.timeoutBox = CreateEditBox(config, 78, -171, 54, 4)
-    CreateLabel(config, "sec", 138, -174, 30)
-
-    CreateLabel(config, "Bet:", 185, -174, 34)
-    ui.betGoldBox = CreateEditBox(config, 219, -171, 50, 6)
-    CreateLabel(config, "g", 273, -174, 14)
-    ui.betSilverBox = CreateEditBox(config, 289, -171, 38, 2)
-    CreateLabel(config, "s", 331, -174, 14)
-    ui.betCopperBox = CreateEditBox(config, 347, -171, 38, 2)
-    CreateLabel(config, "c", 389, -174, 14)
-
-    CreateSectionTitle(config, "Communication and scope", 18, -212, 220)
-    ui.reportButton = CreateButton(config, "Report: auto", 18, -240, 120, 22, ToggleReportChannel)
-    ui.watchButton = CreateButton(config, "Watch: visible", 148, -240, 126, 22, ToggleWatchScope)
-    ui.inviteButton = CreateButton(config, "Invite: party", 284, -240, 126, 22, ToggleInviteScope)
-
-    CreateSectionTitle(config, "Automation", 18, -280, 150)
-    ui.autoJoin = CreateCheck(config, "Auto-join valid rollers", 18, -304)
-    ui.validateRange = CreateCheck(config, "Validate roll range", 18, -328)
-    ui.autoReportResult = CreateCheck(config, "Report result", 18, -352)
-    ui.commEnabled = CreateCheck(config, "Addon comm", 18, -376)
-    ui.requireJoinRequest = CreateCheck(config, "Approve join requests", 18, -400)
-    ui.soundEnabled = CreateCheck(config, "Sound warnings", 18, -424)
-
-    ui.lockPlayers = CreateCheck(config, "Lock participants", 230, -304)
-    ui.showCountdown = CreateCheck(config, "Countdown popup", 230, -328)
-    ui.lockFrame = CreateCheck(config, "Lock frames", 230, -352)
-    ui.timeoutEnabled = CreateCheck(config, "Roll timeout", 230, -376)
-    ui.acceptRemoteSync = CreateCheck(config, "Accept remote sync", 230, -400)
-    ui.minimapEnabled = CreateCheck(config, "Minimap button", 230, -424)
-
-    CreateSectionTitle(config, "Diagnostics", 18, -462, 410)
-    ui.versionSummary = CreateLabel(config, "Addon peers: 0", 18, -484, 160)
-    CreateButton(config, "Check versions", 190, -480, 110, 22, SendVersionCheck)
-    CreateButton(config, "Settlement", 310, -480, 90, 22, function() if ShowSettlementPanel then ShowSettlementPanel() else Print("No settlement panel available yet.") end end)
-
-    local note1 = CreateLabel(config, "Invite uses addon comm only: target whisper, party, or raid. Players without the addon can still join by valid manual /roll.", 18, -518, 410)
-    note1:SetTextColor(0.85, 0.85, 0.85)
-    config:Hide()
+    if M.OpenOptions then M:OpenOptions() end
 end
 
 CreateUI = function()
@@ -2849,7 +2791,7 @@ CreateUI = function()
     ui.frame = frame
 
     frame:SetWidth(480)
-    frame:SetHeight(500)
+    frame:SetHeight(560)
     frame:SetPoint(db.point or "CENTER", UIParent, db.relativePoint or "CENTER", db.x or 0, db.y or 0)
     frame:SetScale(db.scale or 1)
     frame:SetMovable(true)
@@ -2866,6 +2808,8 @@ CreateUI = function()
     end)
 
     local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
+    local skin = E:GetModule("Skins", true)
+        if skin and skin.HandleCloseButton then skin:HandleCloseButton(close) end
     close:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -5, -5)
     close:SetScript("OnClick", function()
         DB().visible = false
@@ -2873,7 +2817,7 @@ CreateUI = function()
         frame:Hide()
     end)
 
-    ui.title = CreateLabel(frame, "DeathRollMate", 18, -16, 350)
+    ui.title = CreateLabel(frame, DISPLAY_NAME, 18, -16, 410)
     SetFontColor(ui.title, STYLE.accent)
     ui.status = CreateLabel(frame, "Idle", 18, -45, 440)
 
@@ -2889,29 +2833,28 @@ CreateUI = function()
     ui.bet = CreateLabel(frame, "min roll wins    Bet: off", 18, -130, 440)
     ui.last = CreateLabel(frame, "Last: -", 18, -149, 440)
     ui.result = CreateLabel(frame, "Ready.", 18, -170, 440)
+    ui.result:SetHeight(42)
+    ui.result:SetJustifyV("TOP")
 
-    CreateButton(frame, "New Game", 18, -202, 82, 22, NewGame)
-    CreateButton(frame, "Roll", 106, -202, 62, 22, RollNow)
-    CreateButton(frame, "Invite", 174, -202, 62, 22, Invite)
-    ui.gameJoinButton = CreateButton(frame, "Join", 242, -202, 62, 22, SendJoinRequest)
-    CreateButton(frame, "Announce", 310, -202, 82, 22, Announce)
-    CreateButton(frame, "Reset", 398, -202, 62, 22, ResetAll)
+    CreateButton(frame, "New Game", 18, -222, 82, 22, NewGame)
+    CreateButton(frame, "Roll", 106, -222, 62, 22, RollNow)
+    CreateButton(frame, "Invite", 174, -222, 62, 22, Invite)
+    ui.gameJoinButton = CreateButton(frame, "Join", 242, -222, 62, 22, SendJoinRequest)
+    CreateButton(frame, "Announce", 310, -222, 82, 22, Announce)
+    CreateButton(frame, "Reset", 398, -222, 62, 22, ResetAll)
 
-    CreateButton(frame, "Config", 18, -232, 72, 22, ToggleConfig)
-    CreateButton(frame, "Clear", 96, -232, 62, 22, function()
-        ClearTable(participants)
-        ClearTable(participantOrder)
-        nextPlayer = nil
-        RefreshUI()
-    end)
+    CreateButton(frame, "Config", 18, -252, 72, 22, ToggleConfig)
+    CreateButton(frame, "Settlement", 96, -252, 100, 22, ShowSettlementPanel)
+    CreateButton(frame, "Help", 202, -252, 62, 22, function() M:ShowHelp() end)
+    ui.lockButton = CreateButton(frame, "Lock", 270, -252, 82, 22, function() SlashCmdList.DEATHROLLMATE("lock") end)
 
-    CreateSectionTitle(frame, "Participants", 18, -270, 350)
-    CreateParticipantsScroll(frame, 18, -290, 440, 86)
+    CreateSectionTitle(frame, "Participants", 18, -290, 350)
+    CreateParticipantsScroll(frame, 18, -310, 440, 100)
 
-    CreateSectionTitle(frame, "History", 18, -392, 350)
-    CreateHistoryScroll(frame, 18, -412, 440, 58)
+    CreateSectionTitle(frame, "History", 18, -426, 350)
+    CreateHistoryScroll(frame, 18, -446, 440, 90)
 
-    CreateConfigPanel(frame)
+    -- Configuration is registered in ElvUI; no duplicate hidden settings frame.
 
     frame:Hide()
     RefreshUI()
@@ -2945,13 +2888,7 @@ function DR:ShowUI()
     RefreshUI()
 end
 
-DR:RegisterEvent("ADDON_LOADED")
-DR:RegisterEvent("CHAT_MSG_SYSTEM")
-DR:RegisterEvent("CHAT_MSG_ADDON")
-DR:RegisterEvent("PARTY_MEMBERS_CHANGED")
-DR:RegisterEvent("RAID_ROSTER_UPDATE")
-
-DR:SetScript("OnUpdate", function(self, elapsed)
+local function Tick(self, elapsed)
     if timeoutDeadline and GetTime() >= timeoutDeadline then
         timeoutUiAccumulator = 0
         HandleTimeoutExpired()
@@ -2959,30 +2896,17 @@ DR:SetScript("OnUpdate", function(self, elapsed)
         timeoutUiAccumulator = timeoutUiAccumulator + (elapsed or 0)
         if timeoutUiAccumulator >= 0.10 then
             timeoutUiAccumulator = 0
-            RefreshUI()
+            UpdateCountdownUI()
+            if ui.frame and ui.frame:IsShown() then ui.timeout:SetText(BuildTimeoutLabel()) end
         end
+    else
+        self:SetScript("OnUpdate", nil)
     end
-end)
+end
+M.tick = Tick
 
 DR:SetScript("OnEvent", function(self, event, ...)
-    if event == "ADDON_LOADED" then
-        local loadedName = ... or arg1
-        if loadedName == ADDON_NAME then
-            DB()
-            if RegisterAddonMessagePrefix then
-                RegisterAddonMessagePrefix(COMM_PREFIX)
-            end
-            versionPeers[NormalizeName(OwnName())] = VERSION
-            if UpdateMinimapButton then UpdateMinimapButton() end
-            if DeathRollMateDB and DeathRollMateDB.lastSession and DeathRollMateDB.lastSession.state and DeathRollMateDB.lastSession.state ~= "IDLE" and not sessionRestorePromptShown then
-                sessionRestorePromptShown = true
-                if StaticPopup_Show then StaticPopup_Show("DEATHROLLMATE_RESTORE") end
-                Print("previous session found. Use /dr restore or /dr discard.")
-            end
-            Print("loaded. Use /dr or /deathroll.")
-        end
-        return
-    end
+    if event == "PLAYER_LOGOUT" then SaveSessionSnapshot(); return end
 
     if event == "CHAT_MSG_SYSTEM" then
         local message = ... or arg1
@@ -3011,7 +2935,15 @@ end)
 SLASH_DEATHROLLMATE1 = "/dr"
 SLASH_DEATHROLLMATE2 = "/deathroll"
 SlashCmdList["DEATHROLLMATE"] = function(message)
-    message = string.lower(message or "")
+    message = string.lower(message or ""):match("^%s*(.-)%s*$")
+    if message == "help" then M:ShowHelp(); return end
+    if M:IsPlaying() and (message:match("^mode ") or message:match("^bet ") or message:match("^betmode ") or message:match("^scope ")
+        or message:match("^watch ") or message:match("^timeout ") or message:match("^comm ") or message:match("^requirejoin ")) then
+        Print("Finish or reset the game before changing its rules."); return
+    end
+    if HasRemoteHost() and (message:match("^add ") or message:match("^remove ") or message:match("^out ") or message:match("^next ") or message:match("^correct ") or message == "lock" or message:match("^test ")) then
+        Print("Only the host may change the active game."); return
+    end
 
     if message == "" or message == "show" or message == "toggle" then
         DR:Toggle()
@@ -3319,6 +3251,9 @@ SlashCmdList["DEATHROLLMATE"] = function(message)
         removeName = NormalizeName(removeName)
         participants[removeName] = nil
         for i = #participantOrder, 1, -1 do if NormalizeName(participantOrder[i]) == removeName then table.remove(participantOrder, i) end end
+        SendComm("REMOVED|" .. GetOrCreateGameId() .. "|" .. removeName)
+        if nextPlayer == removeName then nextPlayer = FindNextActivePlayerAfter(lastPlayer) end
+        if state == "ACTIVE" then StartTimeout(nextPlayer, "TURN"); SendTurnComm() end
         Audit("Admin removed player: " .. tostring(removeName))
         DR:ShowUI(); RefreshUI(); SaveSessionSnapshot()
         return
@@ -3327,6 +3262,8 @@ SlashCmdList["DEATHROLLMATE"] = function(message)
     local outName = string.match(message, "^out%s+(.+)$")
     if outName then
         EliminatePlayer(outName, "Admin eliminated")
+        if nextPlayer == NormalizeName(outName) then nextPlayer = FindNextActivePlayerAfter(outName) end
+        if state == "ACTIVE" then StartTimeout(nextPlayer, "TURN"); SendTurnComm() end
         Audit("Admin eliminated player: " .. tostring(outName))
         DR:ShowUI(); RefreshUI(); SaveSessionSnapshot()
         return
@@ -3343,7 +3280,7 @@ SlashCmdList["DEATHROLLMATE"] = function(message)
 
     local correctMax = string.match(message, "^correct%s+(%d+)$")
     if correctMax then
-        currentMax = tonumber(correctMax)
+        currentMax = math.max(DB().minRoll, math.min(DB().startRoll, tonumber(correctMax)))
         state = "ACTIVE"
         Audit("Admin corrected current max to " .. tostring(currentMax))
         if state == "ACTIVE" then SendTurnComm() end
@@ -3403,4 +3340,38 @@ SlashCmdList["DEATHROLLMATE"] = function(message)
     Print("/dr requirejoin on  - host approval popup for addon join requests")
     Print("/dr reset           - reset session")
     Print("/dr lock            - toggle participant lock")
+end
+
+
+function M:Settings() return DB() end
+function M:IsPlaying() return state == "ACTIVE" or state == "ARMED" end
+function M:IsRemote() return HasRemoteHost() and true or false end
+function M:Changed()
+    DB()
+    if not DB().timeoutEnabled then StopTimeout() end
+    RefreshUI()
+end
+function M:SetMode(mode) ApplyGameModePreset(mode); self:Changed() end
+function M:ShowGame() DR:ShowUI() end
+function M:ShowSettlement() ShowSettlementPanel() end
+function M:RestoreSession() return RestoreSessionSnapshot() end
+function M:CheckVersions() SendVersionCheck() end
+function M:Stats()
+    return {state=state,participants=#participantOrder,history=#history,audit=#auditLog,peers=peerCount,
+        settlement=#settlementEntries, timer=timeoutDeadline ~= nil}
+end
+function M:Initialize()
+    if self.initialized then return end
+    self.initialized = true
+    DB()
+    if RegisterAddonMessagePrefix then RegisterAddonMessagePrefix(COMM_PREFIX) end
+    for _, event in ipairs({"CHAT_MSG_SYSTEM", "CHAT_MSG_ADDON", "PARTY_MEMBERS_CHANGED", "RAID_ROSTER_UPDATE", "PLAYER_LOGOUT"}) do DR:RegisterEvent(event) end
+    versionPeers[NormalizeName(OwnName())] = VERSION
+    UpdateMinimapButton()
+    local saved = DB().lastSession
+    if saved and saved.state and saved.state ~= "IDLE" and not sessionRestorePromptShown then
+        sessionRestorePromptShown = true
+        StaticPopup_Show("DEATHROLLMATE_RESTORE")
+    end
+    Print("Loaded. /dr — game; /dr config — ElvUI; /dr help — guide.")
 end

@@ -1,0 +1,51 @@
+{
+  "addon": "DeathRollMate",
+  "repository": "mortoize/DeathRollMate-WOTLK",
+  "version": "2.1.2-RC3",
+  "previous_version": "2.1.2-RC2",
+  "roots": [
+    "DeathRollMate"
+  ],
+  "main_toc": "DeathRollMate/DeathRollMate.toc",
+  "version_field": "Version",
+  "license_payload": "DeathRollMate/LICENSE",
+  "asset_name": "DeathRollMate-WOTLK-{version}.zip",
+  "files": {
+    "DeathRollMate/Commands.lua": "Source/DeathRollMate/Commands.lua",
+    "DeathRollMate/Communication.lua": "Source/DeathRollMate/Communication.lua",
+    "DeathRollMate/DeathRollMate.lua": "Source/DeathRollMate/DeathRollMate.lua",
+    "DeathRollMate/DeathRollMate.toc": "Source/DeathRollMate/DeathRollMate.toc",
+    "DeathRollMate/ElvUI.lua": "Source/DeathRollMate/ElvUI.lua",
+    "DeathRollMate/Game.lua": "Source/DeathRollMate/Game.lua",
+    "DeathRollMate/Help.lua": "Source/DeathRollMate/Help.lua",
+    "DeathRollMate/InputStyle.lua": "Source/DeathRollMate/InputStyle.lua",
+    "DeathRollMate/LICENSE": "LICENSE",
+    "DeathRollMate/Launcher.lua": "Source/DeathRollMate/Launcher.lua",
+    "DeathRollMate/Locale.lua": "Source/DeathRollMate/Locale.lua",
+    "DeathRollMate/Media/DiceMinimap.png": "Source/DeathRollMate/Media/DiceMinimap.png",
+    "DeathRollMate/Media/DiceMinimap.tga": "Source/DeathRollMate/Media/DiceMinimap.tga",
+    "DeathRollMate/Movers.lua": "Source/DeathRollMate/Movers.lua",
+    "DeathRollMate/README.md": "Source/DeathRollMate/README.md",
+    "DeathRollMate/Storage.lua": "Source/DeathRollMate/Storage.lua",
+    "DeathRollMate/THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+    "DeathRollMate/UI.lua": "Source/DeathRollMate/UI.lua",
+    "DeathRollMate/UIStyle.lua": "Source/DeathRollMate/UIStyle.lua"
+  },
+  "tests": [
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_publication.py"
+    ],
+    [
+      "Development/test_deathroll.py"
+    ]
+  ],
+  "ci_dependencies": [],
+  "dependency_addons": [],
+  "release_notes": "Publication packaging release: documented source, explicit installer manifest, component notices, portable regression checks and automatic prereleases. Existing gameplay behavior and saved-data ownership are preserved."
+}

@@ -1,0 +1,21 @@
+## Interface: 30300
+## Title: |cff1784d1ElvUI|r Mortoize's |cffd7b56dDeathRoll|r |cff76b8e7Mate|r
+## Notes: Native ElvUI Death Roll, host-authoritative state and local settlement.
+## Author: Mortoize
+## Version: 2.1.2-RC3
+## Dependencies: ElvUI
+## SavedVariables: DeathRollMateDB
+
+DeathRollMate.lua
+Locale.lua
+Storage.lua
+Communication.lua
+Game.lua
+UIStyle.lua
+InputStyle.lua
+Movers.lua
+UI.lua
+Launcher.lua
+Help.lua
+Commands.lua
+ElvUI.lua

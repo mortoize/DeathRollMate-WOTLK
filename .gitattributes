@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+Source/** -text
+*.png binary
+*.tga binary
+*.blp binary
+*.ttf binary
+*.ogg binary
+*.wav binary

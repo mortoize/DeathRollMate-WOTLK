@@ -1,0 +1,1190 @@
+{
+  "description": "Local-only inputs excluded from Git; hashes identify existing fixtures, not download permissions. Existing research scripts and provenance documents describe origins.",
+  "files": [
+    {
+      "path": "Development/python_deps/lupa/lua51.cp314-win_amd64.pyd",
+      "bytes": 480768,
+      "sha256": "d10068a319bf3512ceed9001de6a301bc7b053b19e90e12a5b3291cac1b4f22d"
+    },
+    {
+      "path": "Development/python_deps/lupa/lua52.cp314-win_amd64.pyd",
+      "bytes": 495616,
+      "sha256": "2f9b5eb510daf349cf12ec08493f83c4026ca208df957a80f889d0278f089c51"
+    },
+    {
+      "path": "Development/python_deps/lupa/lua53.cp314-win_amd64.pyd",
+      "bytes": 522752,
+      "sha256": "255c08c747e154d8ab88779c68e46e1b62be113bc36618f0cacf72a06e4529f0"
+    },
+    {
+      "path": "Development/python_deps/lupa/lua54.cp314-win_amd64.pyd",
+      "bytes": 560640,
+      "sha256": "0b763f9765d059ebff66d11a2867176b263f7f6fbbb51cbdd876aa05f7f5c9b2"
+    },
+    {
+      "path": "Development/python_deps/lupa/lua55.cp314-win_amd64.pyd",
+      "bytes": 570880,
+      "sha256": "ca34384e2aae82ea113f5b7ade6578f485a6a36c130d8b7370cdb3079de3b495"
+    },
+    {
+      "path": "Development/python_deps/lupa/luajit20.cp314-win_amd64.pyd",
+      "bytes": 720384,
+      "sha256": "eb26e1f2f9a2320755b977f440c808d432bcb37c45a0eda463121c74b3277fbc"
+    },
+    {
+      "path": "Development/python_deps/lupa/luajit21.cp314-win_amd64.pyd",
+      "bytes": 803328,
+      "sha256": "de4fd4e1d0e32912443ac61b181e13961305fc329463dcfb37200805711f9526"
+    },
+    {
+      "path": "Development/python_deps/lupa/version.py",
+      "bytes": 21,
+      "sha256": "c1341db41cf80de5e73a37271d9923e5c4afb6e4da1b30ff4044ac5404f6dc8c"
+    },
+    {
+      "path": "Development/python_deps/lupa/__init__.py",
+      "bytes": 3067,
+      "sha256": "d1f7d659bbbb804e58cf8eadb6480609858db8680177f4bee81992fa55a6eb8d"
+    },
+    {
+      "path": "Development/python_deps/lupa-2.8.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "Development/python_deps/lupa-2.8.dist-info/METADATA",
+      "bytes": 62134,
+      "sha256": "bb325d0e13b5184239672ad5f5cdba5fb6555d5fb2e04365a87983e4cd8e6771"
+    },
+    {
+      "path": "Development/python_deps/lupa-2.8.dist-info/RECORD",
+      "bytes": 1416,
+      "sha256": "203fb38ce9fbaad731879e892ef04fa11a945bbad3cf03d318758941764d3709"
+    },
+    {
+      "path": "Development/python_deps/lupa-2.8.dist-info/REQUESTED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Development/python_deps/lupa-2.8.dist-info/top_level.txt",
+      "bytes": 5,
+      "sha256": "cc18eafce130565281513db92f610d70c3bef5777055048ded7e951f21fb3dc8"
+    },
+    {
+      "path": "Development/python_deps/lupa-2.8.dist-info/WHEEL",
+      "bytes": 101,
+      "sha256": "8e1c6b44fded7447e6eeda01d57edd979c7a7f46eee93bded9c5b021d91b2fc5"
+    },
+    {
+      "path": "Development/python_deps/PIL/AvifImagePlugin.py",
+      "bytes": 9718,
+      "sha256": "d64fe66e4ff27d628780faadd129f664d0e713d65a6bdcf4f946bd422d87d6ad"
+    },
+    {
+      "path": "Development/python_deps/PIL/BdfFontFile.py",
+      "bytes": 3382,
+      "sha256": "68909057709d4a55dfbffed11595a4a3dfd074c24361b388a686d40c1867ba82"
+    },
+    {
+      "path": "Development/python_deps/PIL/BlpImagePlugin.py",
+      "bytes": 17032,
+      "sha256": "ba361f6039637e1136020155f042002882835ad3402084c9e027d6c063de1af8"
+    },
+    {
+      "path": "Development/python_deps/PIL/BmpImagePlugin.py",
+      "bytes": 20917,
+      "sha256": "cd3d30275991e278244b490db80c751342c5e555131204fb428b3875e54bc118"
+    },
+    {
+      "path": "Development/python_deps/PIL/BufrStubImagePlugin.py",
+      "bytes": 1745,
+      "sha256": "c8f042b828044ba702b1840d0093ed746b4f4db8d481e2576cba22a30fa18f1f"
+    },
+    {
+      "path": "Development/python_deps/PIL/ContainerIO.py",
+      "bytes": 4824,
+      "sha256": "bb8bb2fd765e650e4363c66a90c69ba10e92a4f44318ec075dad7bd222db8479"
+    },
+    {
+      "path": "Development/python_deps/PIL/CurImagePlugin.py",
+      "bytes": 2852,
+      "sha256": "992c71d697e796375883d1a0261b3438f88844f54bea5e5c8d6167bbf8726590"
+    },
+    {
+      "path": "Development/python_deps/PIL/DcxImagePlugin.py",
+      "bytes": 2406,
+      "sha256": "0938ea04cb87adaced56786ee2239e5a4c875376838140a0c146d0790a777636"
+    },
+    {
+      "path": "Development/python_deps/PIL/DdsImagePlugin.py",
+      "bytes": 19819,
+      "sha256": "a03adf884e427d56e0f05638c11fa29cc84fe8ba72e6e3eee3de1b47d6e716ae"
+    },
+    {
+      "path": "Development/python_deps/PIL/EpsImagePlugin.py",
+      "bytes": 17627,
+      "sha256": "678faa7c7b712bfdf9c7b6536906ced6c66ab8c7a30374d85ca33030cd9730cc"
+    },
+    {
+      "path": "Development/python_deps/PIL/ExifTags.py",
+      "bytes": 10301,
+      "sha256": "8a2248027fbdd9877ee789de6bf8b15e6df5eecc13b30f0f0637a46894ca0794"
+    },
+    {
+      "path": "Development/python_deps/PIL/features.py",
+      "bytes": 11214,
+      "sha256": "377f0ed5a0d19df432fc38dc04160c8565863c48dfef72f676b269d44563d454"
+    },
+    {
+      "path": "Development/python_deps/PIL/FitsImagePlugin.py",
+      "bytes": 5536,
+      "sha256": "3b116af52aad541376f2125ef93785832dc7bb36fb67e815a85cc917d6abf317"
+    },
+    {
+      "path": "Development/python_deps/PIL/FliImagePlugin.py",
+      "bytes": 5358,
+      "sha256": "62ee542fd7c0c79c567b933299c316676bdbd059697a84c004f88debc65f6c17"
+    },
+    {
+      "path": "Development/python_deps/PIL/FontFile.py",
+      "bytes": 4486,
+      "sha256": "58bf3a4021a8667f50c6cbc7974f7a14794b5bb4c26ba9a91a6e1855a00a8b63"
+    },
+    {
+      "path": "Development/python_deps/PIL/FpxImagePlugin.py",
+      "bytes": 7762,
+      "sha256": "a85c06b977caa670404b998193d75c7bfbcecec266e9a634095fdc1350289a09"
+    },
+    {
+      "path": "Development/python_deps/PIL/FtexImagePlugin.py",
+      "bytes": 3832,
+      "sha256": "0e8d7591b3a8b44352652b0f1e0d0aa49a6b21618a87345ef29450055e26ef7e"
+    },
+    {
+      "path": "Development/python_deps/PIL/GbrImagePlugin.py",
+      "bytes": 3166,
+      "sha256": "8de0ccf95823b05c8e8b04ecb84539938de70f61a85c30f58323af5710367981"
+    },
+    {
+      "path": "Development/python_deps/PIL/GdImageFile.py",
+      "bytes": 3041,
+      "sha256": "dd9031c22d100698bd9e9a0be41d86f0720eb512241c83c70ee6be3c77315c2c"
+    },
+    {
+      "path": "Development/python_deps/PIL/GifImagePlugin.py",
+      "bytes": 40756,
+      "sha256": "041d5e36d20d6312f93e0a1c37ede1b23b253a0d68b0931df8b68a708596068c"
+    },
+    {
+      "path": "Development/python_deps/PIL/GimpGradientFile.py",
+      "bytes": 4183,
+      "sha256": "1e40e531e47d151f2f894dbd73f5b77a70803a6833e6bcc614e82cc6ef0dfe2f"
+    },
+    {
+      "path": "Development/python_deps/PIL/GimpPaletteFile.py",
+      "bytes": 1965,
+      "sha256": "11ed314ce1879a6d15375338a7c175cd3b44292d6e5819987c4b1ca6392b01dd"
+    },
+    {
+      "path": "Development/python_deps/PIL/GribStubImagePlugin.py",
+      "bytes": 1774,
+      "sha256": "ab11a4fb573e6407003cd220b03728c181ff8e94ee35adaa3b0194b170953a4d"
+    },
+    {
+      "path": "Development/python_deps/PIL/Hdf5StubImagePlugin.py",
+      "bytes": 1756,
+      "sha256": "25535b5b9b989001957216e4483096ca67ac0b646e65457f586d79d001db49b9"
+    },
+    {
+      "path": "Development/python_deps/PIL/IcnsImagePlugin.py",
+      "bytes": 12885,
+      "sha256": "e6ca44bcfd36458185869db3941a79e96f64f79a16f2bbdd4612a92ed3bbe0bb"
+    },
+    {
+      "path": "Development/python_deps/PIL/IcoImagePlugin.py",
+      "bytes": 14235,
+      "sha256": "8e929e093d1f1c9925bdf0cf7bed986a94565ccf8bc14577315d4fb6284c973b"
+    },
+    {
+      "path": "Development/python_deps/PIL/Image.py",
+      "bytes": 158236,
+      "sha256": "6646cf8a0aa91c440293112934d0e0802cd90c207a07137281a1926c3465e23f"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageChops.py",
+      "bytes": 7355,
+      "sha256": "aa3f9d10bf3fa3323cbb36658e5553123da84dc7352821af075ba058c6f4ce72"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageCms.py",
+      "bytes": 41232,
+      "sha256": "7da688dee7037961d3c346ef55a8dfec3a6d787b2c9093e9e6d34a2553a1f702"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageColor.py",
+      "bytes": 9809,
+      "sha256": "96100944dee28c2b8b69ef70a26fe056e58550bb4f664d0d466e2382ed2b3a19"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageDraw.py",
+      "bytes": 36410,
+      "sha256": "01294915e47335edd158415c45c492d54bcef767b4dd51a21d576d9404461000"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageDraw2.py",
+      "bytes": 7584,
+      "sha256": "9ecda8290d6bd903d610a1cfab92d73b549665e8bb19e93cf226fdff76a79f56"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageEnhance.py",
+      "bytes": 3694,
+      "sha256": "9c6ec5314220bc03833fb234df6143d728431daf9b79e77ea0336850000d3e7b"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageFile.py",
+      "bytes": 31184,
+      "sha256": "3de270f19469348052ec2f4937fd6f4cdd487ee998c15590a13fbb2b2032399c"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageFilter.py",
+      "bytes": 19533,
+      "sha256": "36c87a7656c2324b6b675eb82b0718e85d0a983abf35d713b8c1913d2489e0af"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageFont.py",
+      "bytes": 65235,
+      "sha256": "0b8494851d5cd92126e88903fafdd505f163f4f454d72a1dacba0d141a4b123a"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageGrab.py",
+      "bytes": 8325,
+      "sha256": "086bfd888d5a4d3a64d4d9a21cea42ee1e408cb115cfbef0d79c03ddd2fbd70b"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageMath.py",
+      "bytes": 10652,
+      "sha256": "934bf61017576ce1f7f5ff914314a9951a831c3590b683a0f8e17354ea79ff4e"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageMode.py",
+      "bytes": 2480,
+      "sha256": "d6298e37f99ea7fdb5ed1996741d2bbc55c1c9b8c5e2e06da6aabaac90bd7049"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageMorph.py",
+      "bytes": 10702,
+      "sha256": "93b5d16d19caecb69e8124ba690c40e829e6ffcf8acee9bc09464469b00bbe7e"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageOps.py",
+      "bytes": 28585,
+      "sha256": "cafa9bfb486530860c624c9399889a581b2e34b78927eb479a2fe359dd8e5819"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImagePalette.py",
+      "bytes": 10410,
+      "sha256": "45c408096fb30600b27d3b9b1de85f9d1d645907102188a79e930d88d5bb8814"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImagePath.py",
+      "bytes": 391,
+      "sha256": "6679c9baf40db5b2918429abeb54c4984875bd5579ffdd163043cbf0ea72e65f"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageQt.py",
+      "bytes": 7284,
+      "sha256": "6f270bf0f2411e2c5f4312b7e08009d93a50d4767e6e80f07f062f493bb34369"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageSequence.py",
+      "bytes": 2406,
+      "sha256": "fbe8d8911099d785df6f2c3ba7909ce60c814b0ca80e7ab26dae766ee9108f95"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageShow.py",
+      "bytes": 10778,
+      "sha256": "f2029eb1dbd9eba059ce3443b8b12b7568332aeab9e33b3ecc74c4fb703ea99e"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageStat.py",
+      "bytes": 5676,
+      "sha256": "cbafd84437cb1ce3717ff7c000bc83ef3f91dae63adbcd850ed1e2d2d288a4c4"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageText.py",
+      "bytes": 19169,
+      "sha256": "cbbdbc984427708ed8afe21c53141502b57dd6838eca813816d7f8faa594aa3b"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageTk.py",
+      "bytes": 8441,
+      "sha256": "576f31c02699504d32328522ecc1f39ae00fdff5694e59492d57c27c940e95c9"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageTransform.py",
+      "bytes": 4102,
+      "sha256": "8d69d1d3ea19c71365ca94bcaba4641391d35203c263abac3dfcbcf189c422fa"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImageWin.py",
+      "bytes": 8345,
+      "sha256": "27fddec11b775f810e8c390093a916031f4a0a0766d037ecbb0d86b1baa8e530"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImImagePlugin.py",
+      "bytes": 12233,
+      "sha256": "87ae476922b90329669da7a8f754e3d57480d69e0beb24641fa56a18a40395a2"
+    },
+    {
+      "path": "Development/python_deps/PIL/ImtImagePlugin.py",
+      "bytes": 2768,
+      "sha256": "43d604d4388ecd41dd06336d9575fee504bf1d5e0d12954f50c861da96159d2f"
+    },
+    {
+      "path": "Development/python_deps/PIL/IptcImagePlugin.py",
+      "bytes": 6719,
+      "sha256": "5a07318590623d9e2c26c1193960e56a2f5518e2f0f2767aa706c805d3505c43"
+    },
+    {
+      "path": "Development/python_deps/PIL/Jpeg2KImagePlugin.py",
+      "bytes": 15306,
+      "sha256": "2e1f0aab8c845a8110ae0a71fa70ab59bc4dece7fa63bf29765f105a5220091d"
+    },
+    {
+      "path": "Development/python_deps/PIL/JpegImagePlugin.py",
+      "bytes": 32951,
+      "sha256": "520455ec7590a7372ad0fe52d082f590adf598ef2ac3ffb3457d9c4a081769ad"
+    },
+    {
+      "path": "Development/python_deps/PIL/JpegPresets.py",
+      "bytes": 12611,
+      "sha256": "38bacfb90e0ca8ca81ecedcd00ced6feb2d200417cd0f45c468dc96e10b58a73"
+    },
+    {
+      "path": "Development/python_deps/PIL/McIdasImagePlugin.py",
+      "bytes": 1988,
+      "sha256": "77159cb1e3322e6aaa8ab6c9c8b2965f694a551c6bead3ef5362ff73d698a14c"
+    },
+    {
+      "path": "Development/python_deps/PIL/MicImagePlugin.py",
+      "bytes": 2793,
+      "sha256": "85490810328a3769d2185b43f6161cba8631b08002f1add5d6946f6cbcd9178c"
+    },
+    {
+      "path": "Development/python_deps/PIL/MpegImagePlugin.py",
+      "bytes": 2180,
+      "sha256": "f7525282c71c17714b05673bd4353a3f2330299064ae1f173b4bd3772d51b4a9"
+    },
+    {
+      "path": "Development/python_deps/PIL/MpoImagePlugin.py",
+      "bytes": 7208,
+      "sha256": "a77a2d046108a1adc47a4399d26cdb08f6808957f8ae5cbee56c046b2f0079bb"
+    },
+    {
+      "path": "Development/python_deps/PIL/MspImagePlugin.py",
+      "bytes": 6348,
+      "sha256": "a5c3b0cfad52469b0ff1756398871d329d9e147e4474ccd50a102a63dd9cb2b8"
+    },
+    {
+      "path": "Development/python_deps/PIL/PaletteFile.py",
+      "bytes": 1354,
+      "sha256": "6428748a8e9dedfa1a275f9c46baf20e19317aaa372b1dfba8db4e4f2ff4c66c"
+    },
+    {
+      "path": "Development/python_deps/PIL/PalmImagePlugin.py",
+      "bytes": 9042,
+      "sha256": "c1cf7ce4a8cc6318334f9dd0e4b8346e72f405f56787a727a60786394b208fe8"
+    },
+    {
+      "path": "Development/python_deps/PIL/PcdImagePlugin.py",
+      "bytes": 1842,
+      "sha256": "819b027170c8a845532b6cfe1962a9b53db9a455350143a0a6bdc9d3a7233c28"
+    },
+    {
+      "path": "Development/python_deps/PIL/PcfFontFile.py",
+      "bytes": 7267,
+      "sha256": "566c39c442879ed989e35c4b04b04b170868ccf8ece9b73a3e175c32b34a5c9f"
+    },
+    {
+      "path": "Development/python_deps/PIL/PcxImagePlugin.py",
+      "bytes": 6681,
+      "sha256": "de3b85748748698e4e728738e1de606268a45c9f7d39442f5b395a94ddff5136"
+    },
+    {
+      "path": "Development/python_deps/PIL/PdfImagePlugin.py",
+      "bytes": 9486,
+      "sha256": "62c0eb2e3f64fcb2caf0fccedc58fb44b0054c00b8923ef9a64b3bfc4e5d37a1"
+    },
+    {
+      "path": "Development/python_deps/PIL/PdfParser.py",
+      "bytes": 41113,
+      "sha256": "ea722a6d82bee2783fb8c8e73b83189ce4af553dbe0ac8e04138d85b77845a12"
+    },
+    {
+      "path": "Development/python_deps/PIL/PixarImagePlugin.py",
+      "bytes": 1868,
+      "sha256": "a78958489e99b851e177ae03b450e093509f549c25608105e463bdcf4c33df4b"
+    },
+    {
+      "path": "Development/python_deps/PIL/PngImagePlugin.py",
+      "bytes": 55767,
+      "sha256": "a2e0daf92e893125153d8a012d30b9a6259e82fe36841ecda6ff1d2a809539de"
+    },
+    {
+      "path": "Development/python_deps/PIL/PpmImagePlugin.py",
+      "bytes": 12813,
+      "sha256": "0e5d73b94cd0abf6e1d88f241a86453b358bace042dfa68ce35214925c2a7c87"
+    },
+    {
+      "path": "Development/python_deps/PIL/PsdImagePlugin.py",
+      "bytes": 9324,
+      "sha256": "308f00e2cfb351e59d96a64e34e4be5a0aaa641365c7b52d83dfede1239c162b"
+    },
+    {
+      "path": "Development/python_deps/PIL/PSDraw.py",
+      "bytes": 7745,
+      "sha256": "8303a61dfc2b1ce4a312385f267b877826400444ba31e7930db9c784404746f5"
+    },
+    {
+      "path": "Development/python_deps/PIL/py.typed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Development/python_deps/PIL/QoiImagePlugin.py",
+      "bytes": 9268,
+      "sha256": "60fca52a0771bfbd3d5c3bf46e7e3c0db787f80006154e180f68ceb019711399"
+    },
+    {
+      "path": "Development/python_deps/PIL/report.py",
+      "bytes": 105,
+      "sha256": "ea6ecd3afd5adb8e7bed9889a315fcf62a7925e3a07f63b517de5febed4ae5a3"
+    },
+    {
+      "path": "Development/python_deps/PIL/SgiImagePlugin.py",
+      "bytes": 6698,
+      "sha256": "1acf6d419b289ac80db952c8bf01bc3c13b7bfa93e6db968aa1cb0c5e6fefe81"
+    },
+    {
+      "path": "Development/python_deps/PIL/SpiderImagePlugin.py",
+      "bytes": 10623,
+      "sha256": "7f8500ac64f2fbcf9cd884202262dfca77325cf3a354ed88bcdd7ffd9a033d6a"
+    },
+    {
+      "path": "Development/python_deps/PIL/SunImagePlugin.py",
+      "bytes": 4772,
+      "sha256": "cddde6e2afdf7fc37808eac728b4206924e8776dc135fca6f7ee3a841f7fb1ed"
+    },
+    {
+      "path": "Development/python_deps/PIL/TarIO.py",
+      "bytes": 1708,
+      "sha256": "6a28227e29b71a09b083299061f98bb9b031b830f26e4aef027ac000dbcf259d"
+    },
+    {
+      "path": "Development/python_deps/PIL/TgaImagePlugin.py",
+      "bytes": 8383,
+      "sha256": "57fc21d319c1f23a5e36e2be04d049849b8cf9890b3f956dcd59acdf91a58235"
+    },
+    {
+      "path": "Development/python_deps/PIL/TiffImagePlugin.py",
+      "bytes": 90539,
+      "sha256": "760a92047f0ad1037e0c85b242b4486bdc1c46304615d748686177c3541826f7"
+    },
+    {
+      "path": "Development/python_deps/PIL/TiffTags.py",
+      "bytes": 17894,
+      "sha256": "b0fff0431110dae372f9960305f689997dc60e50c8bae5dfb1fc236f0585a202"
+    },
+    {
+      "path": "Development/python_deps/PIL/WalImageFile.py",
+      "bytes": 5981,
+      "sha256": "647699a10bc2cb53f1c39ec2bce2a2706591afe08081b6000417be880ddbaab1"
+    },
+    {
+      "path": "Development/python_deps/PIL/WebPImagePlugin.py",
+      "bytes": 11457,
+      "sha256": "7dcc4c8cbb725266615082da2f060be254db4ff81527b01c05e29746b3ea4d72"
+    },
+    {
+      "path": "Development/python_deps/PIL/WmfImagePlugin.py",
+      "bytes": 5711,
+      "sha256": "39f197555b7be30242332561afff5f9aecd9b8d67dd61247ba4d9bb07d2c692a"
+    },
+    {
+      "path": "Development/python_deps/PIL/XbmImagePlugin.py",
+      "bytes": 3849,
+      "sha256": "7c136acba923d8a8a193e3b7d8626e0bc1d23d576a651edc6ebe8e39105038d6"
+    },
+    {
+      "path": "Development/python_deps/PIL/XpmImagePlugin.py",
+      "bytes": 5300,
+      "sha256": "1ae86981783d2a8c6234fe1aca13346129846b127c7099e59e5ed2b4caeebf40"
+    },
+    {
+      "path": "Development/python_deps/PIL/XVThumbImagePlugin.py",
+      "bytes": 2209,
+      "sha256": "aee34d7d9b0b869d2222b841026937876e78fd710aa4e39022aba9d2abd473b8"
+    },
+    {
+      "path": "Development/python_deps/PIL/_avif.cp314-win_amd64.pyd",
+      "bytes": 7890432,
+      "sha256": "5a11e1e5a381572355e3ecbcf65ff5a9f4a9876f65c7264a530a3b4d08fbe9e6"
+    },
+    {
+      "path": "Development/python_deps/PIL/_avif.pyi",
+      "bytes": 66,
+      "sha256": "cc3f2f0283c2f1a1085637dc90bb45b24456e6c6a255e977fac254036a476867"
+    },
+    {
+      "path": "Development/python_deps/PIL/_binary.py",
+      "bytes": 2728,
+      "sha256": "b95d3f4e5dde3d80029f4b27aa5b93139803ab2487989971054db7543d710e56"
+    },
+    {
+      "path": "Development/python_deps/PIL/_deprecate.py",
+      "bytes": 2141,
+      "sha256": "dcede15593dee08f34af4e5cc29f286959faca1280e6dbbfea6901698924a680"
+    },
+    {
+      "path": "Development/python_deps/PIL/_imaging.cp314-win_amd64.pyd",
+      "bytes": 2654208,
+      "sha256": "9ca27b1a45178437d9b57e0d3024ed535226f5150ff16fd2363d90171856f0d8"
+    },
+    {
+      "path": "Development/python_deps/PIL/_imaging.pyi",
+      "bytes": 924,
+      "sha256": "8d2446dead5dc2204ca8ec0884bb5305edcb30ac2c8b76244dc0dfb0a577d84d"
+    },
+    {
+      "path": "Development/python_deps/PIL/_imagingcms.cp314-win_amd64.pyd",
+      "bytes": 272384,
+      "sha256": "358c2378268f96e283c590e45a4c8864df0f5400814f1b84e555336a15484ee3"
+    },
+    {
+      "path": "Development/python_deps/PIL/_imagingcms.pyi",
+      "bytes": 4576,
+      "sha256": "e7f48329eecac13f5a6f911e1bec27e85e6cbff7ecd28db5db1a0f066dc7f88a"
+    },
+    {
+      "path": "Development/python_deps/PIL/_imagingft.cp314-win_amd64.pyd",
+      "bytes": 2247168,
+      "sha256": "c999b975a2504bd79543167d9bf3b777041983296c49ab2b8b69328c2a002fe9"
+    },
+    {
+      "path": "Development/python_deps/PIL/_imagingft.pyi",
+      "bytes": 1903,
+      "sha256": "535ae9c2a417d6150bbd3028f1f634fc8ad79e0f953ee09755a581523da9d73d"
+    },
+    {
+      "path": "Development/python_deps/PIL/_imagingmath.cp314-win_amd64.pyd",
+      "bytes": 21504,
+      "sha256": "6741c4567501c127f78b41814e4bb9f748f4883c9bba4e1d536bae91df239746"
+    },
+    {
+      "path": "Development/python_deps/PIL/_imagingmath.pyi",
+      "bytes": 66,
+      "sha256": "cc3f2f0283c2f1a1085637dc90bb45b24456e6c6a255e977fac254036a476867"
+    },
+    {
+      "path": "Development/python_deps/PIL/_imagingmorph.cp314-win_amd64.pyd",
+      "bytes": 12288,
+      "sha256": "8a37f56a4eac2d1f8b34b6a62935b4701b7165b9a4237bc63a1cc01b802c224c"
+    },
+    {
+      "path": "Development/python_deps/PIL/_imagingmorph.pyi",
+      "bytes": 66,
+      "sha256": "cc3f2f0283c2f1a1085637dc90bb45b24456e6c6a255e977fac254036a476867"
+    },
+    {
+      "path": "Development/python_deps/PIL/_imagingtk.cp314-win_amd64.pyd",
+      "bytes": 14336,
+      "sha256": "b4e95439db8008cdede934b11ae8984b48ebf658140cb243d48fe5751dd7b96e"
+    },
+    {
+      "path": "Development/python_deps/PIL/_imagingtk.pyi",
+      "bytes": 66,
+      "sha256": "cc3f2f0283c2f1a1085637dc90bb45b24456e6c6a255e977fac254036a476867"
+    },
+    {
+      "path": "Development/python_deps/PIL/_tkinter_finder.py",
+      "bytes": 558,
+      "sha256": "1f5530ddd57b8161c88ffa2c527245c56875691b10d8c74aa4d3f7bd0c10716d"
+    },
+    {
+      "path": "Development/python_deps/PIL/_typing.py",
+      "bytes": 1001,
+      "sha256": "b2658d157a9fced3fe7deb919155779a9dfe96b6242951db1d7f39a399f555ea"
+    },
+    {
+      "path": "Development/python_deps/PIL/_util.py",
+      "bytes": 713,
+      "sha256": "78ff087e658999b13f3ea6d425be2a4ea18d2e2e334f44d369daebaa6ca483b6"
+    },
+    {
+      "path": "Development/python_deps/PIL/_version.py",
+      "bytes": 91,
+      "sha256": "ef8061e8a3ed8b658ee877f5693d4d2f6fae25b4a44a4e83c654cd528b55e68c"
+    },
+    {
+      "path": "Development/python_deps/PIL/_webp.cp314-win_amd64.pyd",
+      "bytes": 415744,
+      "sha256": "0a52c832b08413721f0bb09b7bdd496ef7b10e5e22a27e64a756f7daa184b425"
+    },
+    {
+      "path": "Development/python_deps/PIL/_webp.pyi",
+      "bytes": 66,
+      "sha256": "cc3f2f0283c2f1a1085637dc90bb45b24456e6c6a255e977fac254036a476867"
+    },
+    {
+      "path": "Development/python_deps/PIL/__init__.py",
+      "bytes": 2122,
+      "sha256": "3fffff8502f4b59ca61d39cce713d55ffef046954262fce1abac3e97f3803734"
+    },
+    {
+      "path": "Development/python_deps/PIL/__main__.py",
+      "bytes": 140,
+      "sha256": "5fc788a469661df9e9ef36b3a7999d6afdb6f08b5c7f696488c3f4b4b53a5fd7"
+    },
+    {
+      "path": "Development/python_deps/pillow-13.0.0.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "Development/python_deps/pillow-13.0.0.dist-info/METADATA",
+      "bytes": 9300,
+      "sha256": "140f39cb31ec9b46109828a6286f034a4848621263d6aab38d2f142083dd06c5"
+    },
+    {
+      "path": "Development/python_deps/pillow-13.0.0.dist-info/RECORD",
+      "bytes": 14249,
+      "sha256": "1ea986d185ec0810a4821d06170cd310a217f9fc13e0145862d56acd3b64415e"
+    },
+    {
+      "path": "Development/python_deps/pillow-13.0.0.dist-info/REQUESTED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Development/python_deps/pillow-13.0.0.dist-info/top_level.txt",
+      "bytes": 4,
+      "sha256": "ae266aae4fa1c99aa1e5fd59d19c228b774a7f112c07286ef5c53d20e0c5f8d6"
+    },
+    {
+      "path": "Development/python_deps/pillow-13.0.0.dist-info/WHEEL",
+      "bytes": 101,
+      "sha256": "f8868e546779e082b2f4ef1acdce705bd9cc24829ee8add213946b7906f8242d"
+    },
+    {
+      "path": "Development/python_deps/pillow-13.0.0.dist-info/licenses/LICENSE",
+      "bytes": 78481,
+      "sha256": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236"
+    },
+    {
+      "path": "Development/python_deps/pillow-13.0.0.dist-info/sboms/pillow-13.0.0.cdx.json",
+      "bytes": 21892,
+      "sha256": "fe1ca6e3a4f73e7018a3805a75a19377453f342d203712f37387ad6ee853fd44"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/AvifImagePlugin.cpython-314.pyc",
+      "bytes": 14578,
+      "sha256": "d0db2e3d84f73784ba2dd5f76c7161b4ddb7eb0b814f25487db1015357345cc2"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/BdfFontFile.cpython-314.pyc",
+      "bytes": 4669,
+      "sha256": "2f5464491e70bb9b831bf63e3943c8beb1bd85c7d139a53d45c56412e58f3be8"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/BlpImagePlugin.cpython-314.pyc",
+      "bytes": 27880,
+      "sha256": "ef819e862ff3b1d3c4d0e04ce9faa260db873a665edfcec7298bd3526ec76b71"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/BmpImagePlugin.cpython-314.pyc",
+      "bytes": 21659,
+      "sha256": "0d108fa820875afe285b791935a2326c5092b107ffd3b727f079f28bd3394afc"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/BufrStubImagePlugin.cpython-314.pyc",
+      "bytes": 3236,
+      "sha256": "7bf0f719d1e9bdbcfe94ae80328c8dc07317a75e154959e67a6e8d62c42ec8fe"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ContainerIO.cpython-314.pyc",
+      "bytes": 9675,
+      "sha256": "bcc02be3398308c6ef594917f154687c6d9e7565d652721667dd336e15f6d532"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/CurImagePlugin.cpython-314.pyc",
+      "bytes": 5029,
+      "sha256": "58b780d3e3a961e32ba2e6b5f34b0c6592918760934cf9e2d4bc396be99327a0"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/DcxImagePlugin.cpython-314.pyc",
+      "bytes": 3916,
+      "sha256": "1c97fe4a7cb50d6194d0ddb01748a01bccce9dfcdd6cc1ded17dfdcc402e45ea"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/DdsImagePlugin.cpython-314.pyc",
+      "bytes": 25322,
+      "sha256": "cd7ffbbeb8de0acf2bf54e4ad56031629bcc953aab1d325dc189789a1675246b"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/EpsImagePlugin.cpython-314.pyc",
+      "bytes": 18938,
+      "sha256": "0c66de7497a729746815c83fb158b089a2ddf251a3428262c0453e2a96d8be50"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ExifTags.cpython-314.pyc",
+      "bytes": 11475,
+      "sha256": "23f96edacf54b69b361d3e3c5a800c1eaac03b5efe074275ab44bec13e7500b1"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/features.cpython-314.pyc",
+      "bytes": 15898,
+      "sha256": "9a500f4fa2c7ca16e12256b0fa8f92c8e59d22d61570d252990f0dbade37443c"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/FitsImagePlugin.cpython-314.pyc",
+      "bytes": 8161,
+      "sha256": "0261e1b8d661c6aba14c8e6d67f0509f6bda490fcf77dc5d01e90ad4ebaa51f2"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/FliImagePlugin.cpython-314.pyc",
+      "bytes": 8615,
+      "sha256": "eebec622dd3734b25b08d142a060be66f557873491b5fb357178fba2af0412bf"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/FontFile.cpython-314.pyc",
+      "bytes": 7108,
+      "sha256": "151f0587c1807705edb577bfb138b37e1c9e4f263289f9c7e2de357d72d0c89e"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/FpxImagePlugin.cpython-314.pyc",
+      "bytes": 9449,
+      "sha256": "0dbf4331889f953328da03096ff9e10687205258d33e3757d373ac90f9a6d41d"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/FtexImagePlugin.cpython-314.pyc",
+      "bytes": 6033,
+      "sha256": "c877661f59398ebd758c6382f761bc467687edca82b0eda79af83122b8288739"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/GbrImagePlugin.cpython-314.pyc",
+      "bytes": 4477,
+      "sha256": "b2064ecf35d0e2eef219611b14333ad4bb4c1690e63a695244978c92b506206f"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/GdImageFile.cpython-314.pyc",
+      "bytes": 4064,
+      "sha256": "ff5de1692b1c3d44780a1a7b29eb9be8166b7b06f49e766e7d49908f109c75ae"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/GifImagePlugin.cpython-314.pyc",
+      "bytes": 51069,
+      "sha256": "bdd7d589693f44b777d0dca640e75c04b117b644db079c11e17f0af9987d271d"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/GimpGradientFile.cpython-314.pyc",
+      "bytes": 7301,
+      "sha256": "c318c63f1408a02e6fa404a06cc95ae79c18924b7473fef9e25d89a9cfb947da"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/GimpPaletteFile.cpython-314.pyc",
+      "bytes": 3600,
+      "sha256": "f5ead65960ca956b3448cd906bff40818d3097717f21b7ce7e476658a7a9a384"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/GribStubImagePlugin.cpython-314.pyc",
+      "bytes": 3351,
+      "sha256": "415f6e9f0d1897565865be70566e5d359484b05cd785588d7f22d5488fd243ed"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/Hdf5StubImagePlugin.cpython-314.pyc",
+      "bytes": 3237,
+      "sha256": "c62111aeb3f7eefce382f3e325de2ff6bfdc0eac96ab4fe0728fdc4f6b82f6b4"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/IcnsImagePlugin.cpython-314.pyc",
+      "bytes": 19839,
+      "sha256": "9165beafac2f8a8aceafd00e7dabdbfde1c2ec5a80ecc991c8c3fec02f919d6a"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/IcoImagePlugin.cpython-314.pyc",
+      "bytes": 18677,
+      "sha256": "0983c391571781612129ecd1e07fc629f69dbe3710fcbc334eb4803c4be4054d"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/Image.cpython-314.pyc",
+      "bytes": 202803,
+      "sha256": "aecec7b67c5c69c3af1a9ca51f8acb0c810654c742c6bc0a5cf79d8eefcc39aa"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageChops.cpython-314.pyc",
+      "bytes": 12983,
+      "sha256": "c8def4781b1058b97c5062d9c79ab55297bf0b136567c1d0e58922830354e4f1"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageCms.cpython-314.pyc",
+      "bytes": 44168,
+      "sha256": "615e9245b7d64609a7baf69fb0fb62a3cbcc61c96d13cc091c9bc5ad98f1a2f2"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageColor.cpython-314.pyc",
+      "bytes": 13890,
+      "sha256": "9b79e4f4663e141d6dec7b003810de03ed33d8a469973f5905c5c4adbbcc374e"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageDraw.cpython-314.pyc",
+      "bytes": 46042,
+      "sha256": "ba50dfcc7e267fc451f99a9052b6580f6b99b78d47a5615a771ab854a826da9a"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageDraw2.cpython-314.pyc",
+      "bytes": 12273,
+      "sha256": "4af63f3154c72eaeea58a63a7be4484bcd4fc0624df6667202cdf5d3faef9f25"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageEnhance.cpython-314.pyc",
+      "bytes": 6208,
+      "sha256": "e2d8c6a12c45e0fc71c3a45f16606f48e933f50b1b7afbb9b0928121b651a746"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageFile.cpython-314.pyc",
+      "bytes": 42958,
+      "sha256": "8074da9ebbdbed929a0b975ae06b0dd0c77e4f63b01e3741ef0c147ebd4dc96e"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageFilter.cpython-314.pyc",
+      "bytes": 27783,
+      "sha256": "225e34291efa608c9d746e68829e607babfefd826cd917461de3ffed53913203"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageFont.cpython-314.pyc",
+      "bytes": 72735,
+      "sha256": "c3e9dc5d6a6e581f7a7ae84bf429790d0ae938f69022e6e6bcf2c6ceaa35d089"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageGrab.cpython-314.pyc",
+      "bytes": 8993,
+      "sha256": "4bd6f0a41b85503e595233c79b92bfb38ec35c0fed96d15efea9764bde3b2c2c"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageMath.cpython-314.pyc",
+      "bytes": 20152,
+      "sha256": "138cf34b336a4f9105c373ec21ecf9e3f63ea12546c9a04bff0a48333373ddc2"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageMode.cpython-314.pyc",
+      "bytes": 2998,
+      "sha256": "bcc95cf24b4acede24ff09165b94452b986c00eac5d63ffc1be3f6d6367ce317"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageMorph.cpython-314.pyc",
+      "bytes": 14842,
+      "sha256": "f460403c0d156461b38a197ab6d5f69c6153065bfee3167a89cdb6e2f5dfd291"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageOps.cpython-314.pyc",
+      "bytes": 37279,
+      "sha256": "7b2306f613bb1fc770490fa22f05eb37c41ca97a3bd4b8ce686c9b34dae77228"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImagePalette.cpython-314.pyc",
+      "bytes": 16649,
+      "sha256": "a9a438c9461249874011131bb16a642f4a717372678fe3d1b96ac958583888a8"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImagePath.cpython-314.pyc",
+      "bytes": 344,
+      "sha256": "ea265d1bcb966b032c00130a6f8f071cd7b82c765112157e29bf3e494cb56c75"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageQt.cpython-314.pyc",
+      "bytes": 9903,
+      "sha256": "d0ef9a542c2e85a0d55caf09811a0c105dbaf882675d54fd19bed350d936fd39"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageSequence.cpython-314.pyc",
+      "bytes": 4318,
+      "sha256": "a208394ae8dc8dfdb499d2a943306e0206fbec4361d82a2884f73a9a746918e3"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageShow.cpython-314.pyc",
+      "bytes": 18818,
+      "sha256": "608922457e9b5666376468420c5050918f5c43dd3a3144f045783b9928ecf1db"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageStat.cpython-314.pyc",
+      "bytes": 9229,
+      "sha256": "7aec2e79f47f1cedd1a7c9ec2ada2b8d6513a7a5f5b42b5b0f52a638dca5b158"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageText.cpython-314.pyc",
+      "bytes": 21938,
+      "sha256": "22d84a3da203f0040e7c8a807525dcf3bf58856e40a56af301cad47dc93bad8a"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageTk.cpython-314.pyc",
+      "bytes": 11270,
+      "sha256": "a3c8a9f5dad450469fa58df83c0103c155735cb4ab1f36fb411fcfd79fc77666"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageTransform.cpython-314.pyc",
+      "bytes": 5824,
+      "sha256": "14587a58da11f00844a481d9075095a233e02d4b3d713a201812c72cdde8d26a"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImageWin.cpython-314.pyc",
+      "bytes": 14800,
+      "sha256": "e1cbfeeccec857f6209d523cc68e0f5cfd64083e2cf5c8be060730e11798caa5"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImImagePlugin.cpython-314.pyc",
+      "bytes": 15213,
+      "sha256": "50d499fa24b558b76882d3539685376e9910ce8930dc7f92da47297bced4caa3"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/ImtImagePlugin.cpython-314.pyc",
+      "bytes": 2896,
+      "sha256": "e16b063f4285be5d575317c0b1f33df2ba641736823a4988eea25673a918e10f"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/IptcImagePlugin.cpython-314.pyc",
+      "bytes": 9659,
+      "sha256": "00ee78bfdac186ddaf644afc35b1b73d402ba203fb9c33ab6bf5e0c47eb5c05b"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/Jpeg2KImagePlugin.cpython-314.pyc",
+      "bytes": 22245,
+      "sha256": "fe6d3a58c51dd28510405101c93682e7b150c390c6304e0343cc16153a18f4e6"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/JpegImagePlugin.cpython-314.pyc",
+      "bytes": 39137,
+      "sha256": "0835b68c4c65379d176ddbd6b258785553052e5cf8c2be08867b3f2acda0c615"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/JpegPresets.cpython-314.pyc",
+      "bytes": 18937,
+      "sha256": "a650eaa1ddf798198560996742b4dec6db634ddf6c41c573623ea3f66e677003"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/McIdasImagePlugin.cpython-314.pyc",
+      "bytes": 2735,
+      "sha256": "b84fd56e59874f10b21deeab5033d2806616b5c66c49acaef5b0868af664c3c6"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/MicImagePlugin.cpython-314.pyc",
+      "bytes": 4996,
+      "sha256": "0458841eae3d12183608140356ad5a8cb6b714862fc906279e9bb3a1a6e0cb76"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/MpegImagePlugin.cpython-314.pyc",
+      "bytes": 4843,
+      "sha256": "6b18f96436d098317996356e18ea0801bce69bf6b0eb8b8fcb1640c80903a57a"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/MpoImagePlugin.cpython-314.pyc",
+      "bytes": 10701,
+      "sha256": "1f26b64e8babc986ebb5063c95783210d6891bb36dc05f59f9246b92f04a4eb8"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/MspImagePlugin.cpython-314.pyc",
+      "bytes": 6986,
+      "sha256": "718b64133c20917042dbb454264e29933c2de63ecda7cf204c4104e7a05a625b"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/PaletteFile.cpython-314.pyc",
+      "bytes": 2428,
+      "sha256": "35740ed0311bc65fd3554003589cd6b1d3b40cadf6115470d7e6d8d3cc610da0"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/PalmImagePlugin.cpython-314.pyc",
+      "bytes": 9873,
+      "sha256": "5ec5e14978554971d2e985eeabbb16ff00644ad8b79ad7db443a0da65e94d695"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/PcdImagePlugin.cpython-314.pyc",
+      "bytes": 3048,
+      "sha256": "61d279745606c2c59a4b620cc9968bf4fdc9dcc04e2b84426af78e7dcacfb587"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/PcfFontFile.cpython-314.pyc",
+      "bytes": 11596,
+      "sha256": "a01ca0329bcb3914fe18aec27d71b3c615e4efda737bbad46909d86ee6cbe556"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/PcxImagePlugin.cpython-314.pyc",
+      "bytes": 8792,
+      "sha256": "430164390f341ad54605ee02f007693597c1890f3490dc1719cfcc19aad8fa00"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/PdfImagePlugin.cpython-314.pyc",
+      "bytes": 10364,
+      "sha256": "51f6a6d707df3d945b7057b3dd06dd0f32fdc00eb3ef9dd590263cf4616dcff4"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/PdfParser.cpython-314.pyc",
+      "bytes": 65315,
+      "sha256": "b9e00825da331a0256530e3c61f63456cdabaf565284397f7b31d92eed82200a"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/PixarImagePlugin.cpython-314.pyc",
+      "bytes": 2401,
+      "sha256": "d6e1b978e2bfb5ae6c696df40613dd255e66c62bd5af72137cbe19a08f1ac2c7"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/PngImagePlugin.cpython-314.pyc",
+      "bytes": 76405,
+      "sha256": "972a1268ccdfaccc39847019539d8d828b59f183af5c0d0f0becc38b48de69b0"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/PpmImagePlugin.cpython-314.pyc",
+      "bytes": 16413,
+      "sha256": "970c7e5f4542c93069f85435cffa75c196b517b79e935a434cdd0522d69c908d"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/PsdImagePlugin.cpython-314.pyc",
+      "bytes": 13237,
+      "sha256": "0f0b1dcac72152c1447d51f61edee1930e02fbc6c98c875f8bf8a253cdb6e488"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/PSDraw.cpython-314.pyc",
+      "bytes": 9722,
+      "sha256": "4a5e320c5d120c0d6722e0ff6b9dfe77730f519851c4011e617017e773d24bc0"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/QoiImagePlugin.cpython-314.pyc",
+      "bytes": 13828,
+      "sha256": "3d53f17127f315ac5d16bf63e4ee01f1818bfcd3667b9c02809ad99e621183b2"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/report.cpython-314.pyc",
+      "bytes": 322,
+      "sha256": "7c8b2d28ca6ca126d3babc6664d1d19136ab8d7ce4b13380f75b5d25702f1542"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/SgiImagePlugin.cpython-314.pyc",
+      "bytes": 9011,
+      "sha256": "327128b460e03258c7050387b88e54dab51108275414685be1ebaa6abde1d24b"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/SpiderImagePlugin.cpython-314.pyc",
+      "bytes": 14746,
+      "sha256": "9d0b3018d5aaac19153e96538a6c15b3d3e9c0c9aba61ad01a805001cb385014"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/SunImagePlugin.cpython-314.pyc",
+      "bytes": 3893,
+      "sha256": "3e05737cac245e1f171176ae4096e5a64351511b6c4610c5be3f376c8e3428c4"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/TarIO.cpython-314.pyc",
+      "bytes": 2500,
+      "sha256": "be2f6d1a93d7b8e08ceaa26e109587e44c89edb3965df20b66a47a49ded91b40"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/TgaImagePlugin.cpython-314.pyc",
+      "bytes": 10579,
+      "sha256": "55b1f3efdd951fb03689a2e1101ba7ff767f0224b1b7d5078c78b301584c8106"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/TiffImagePlugin.cpython-314.pyc",
+      "bytes": 123917,
+      "sha256": "1bb3e5b09e47107321e46d364f26123ca5ffbd6c617cc250d7309f42db651f52"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/TiffTags.cpython-314.pyc",
+      "bytes": 20150,
+      "sha256": "45012cb74038bd178a9e56dd68976e50e55b3852c15b09d04f82805a473ba3a0"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/WalImageFile.cpython-314.pyc",
+      "bytes": 4770,
+      "sha256": "625947fbd5b8d1aacdef7eb5d7ac00a2e811d4de9bd6c39373e7ac2d0e3f99de"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/WebPImagePlugin.cpython-314.pyc",
+      "bytes": 17446,
+      "sha256": "66749196f55c5b041dac308610598399482748c2da75692e240c16b70f248029"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/WmfImagePlugin.cpython-314.pyc",
+      "bytes": 8461,
+      "sha256": "fbf453c43f10c2a5d2670ee3cc96829168a72af07ed3fa4974b221a4776cd3d3"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/XbmImagePlugin.cpython-314.pyc",
+      "bytes": 5357,
+      "sha256": "0482c1e020791095daa908cb3ac04831675da2b85a389e2f30562be317365e5d"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/XpmImagePlugin.cpython-314.pyc",
+      "bytes": 7641,
+      "sha256": "76a95b9a9b9b7e0a7d29da72c8246f308048d11f2d87f8ee9bcee669785b850d"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/XVThumbImagePlugin.cpython-314.pyc",
+      "bytes": 3113,
+      "sha256": "3281d0fb878069e258d15979d9ed0300f39dc8cec66fe8a34f28a70c35b218d6"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/_binary.cpython-314.pyc",
+      "bytes": 5327,
+      "sha256": "a5dc4a2bcf56261ec8dc48c7c9404a69f86a21524bd4cbc61d8504197e9e0553"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/_deprecate.cpython-314.pyc",
+      "bytes": 2764,
+      "sha256": "7ffcfbc6ee86a05603a79a587df11ccbfb841e3796b300a09ea9e663292924b9"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/_tkinter_finder.cpython-314.pyc",
+      "bytes": 787,
+      "sha256": "1a08604704c566a2221542e4905dbb4b6d98a40bc5baddeb066d29ae7f8d7b60"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/_typing.cpython-314.pyc",
+      "bytes": 2037,
+      "sha256": "483d09f343225dab03e54f703f30f45ac777cadd98ad2558478c90f198a7b391"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/_util.cpython-314.pyc",
+      "bytes": 2201,
+      "sha256": "545eab8cda9e2799939c65b2bfdd47a0aabda3ea72b1c258b203260a7debe0dc"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/_version.cpython-314.pyc",
+      "bytes": 265,
+      "sha256": "472cbd9f06b2e88c28343367fdc35a1842a198ad3beceaa1e92156fc7efee8c7"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/__init__.cpython-314.pyc",
+      "bytes": 2754,
+      "sha256": "cc8e9f53593ba5ea672b2a5cae527e60a442711ce287e06f9e5ad14ed5f41a6d"
+    },
+    {
+      "path": "Development/python_deps/PIL/__pycache__/__main__.cpython-314.pyc",
+      "bytes": 390,
+      "sha256": "808f68d775a10f50300c7e9f5834020b6deac00fe606fd427540c89324c21f0c"
+    },
+    {
+      "path": "Development/python_deps/lupa-2.8.dist-info/licenses/LICENSE.txt",
+      "bytes": 2281,
+      "sha256": "be85bf5e0a2dea5b91e5f34a55c0e43aec8ec29f4fa5b5858e6727b60a00f22c"
+    },
+    {
+      "path": "Development/python_deps/lupa/__pycache__/version.cpython-314.pyc",
+      "bytes": 210,
+      "sha256": "605e3102a991c57df0397ac7566c87389155366c092a3482092763899d3e8662"
+    },
+    {
+      "path": "Development/python_deps/lupa/__pycache__/__init__.cpython-314.pyc",
+      "bytes": 4417,
+      "sha256": "bb4db5be39f570d31476d8cf37c997ce2750c9b33de0ac3dd32f256e97b8be72"
+    }
+  ]
+}

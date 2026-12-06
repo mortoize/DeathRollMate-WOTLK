@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="DeathRoll Mate die">
+  <circle cx="16" cy="16" r="14" fill="#141a22" stroke="#d7b56d" stroke-width="2"/>
+  <path d="M25.3969 19.4202 A10 10 0 1 1 21 7.3397" fill="none" stroke="#76b8e7" stroke-width="2"/>
+  <rect x="10" y="10" width="12" height="12" rx="1.7" fill="none" stroke="#d7b56d" stroke-width="1.6"/>
+  <g fill="#d7b56d"><circle cx="13" cy="13" r=".8"/><circle cx="19" cy="13" r=".8"/><circle cx="16" cy="16" r=".8"/><circle cx="13" cy="19" r=".8"/><circle cx="19" cy="19" r=".8"/></g>
+</svg>

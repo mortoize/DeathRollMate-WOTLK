@@ -1,119 +1,28 @@
-# DeathRollMate 1.6.3
+# DeathRollMate-WOTLK
 
-DeathRollMate is a compact Death Roll helper addon for World of Warcraft WotLK 3.3.5a.
+ElvUI-integrated Death Roll games, invitations and persistent game state.
 
-## Core rules
+**Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
+Current version: **2.1.2-RC3** (prerelease).
 
-- The host starts a game with `/dr new 1000` or the **New Game** button.
-- The host is automatically a participant.
-- The first valid roll uses the configured starting range, for example `/roll 1-1000`.
-- Every accepted roll becomes the next maximum.
-- A valid manual `/roll` still auto-joins the roller if auto-join is enabled and participants are not locked.
-- Players with the addon can receive target / party / raid addon-comm invites.
-- Players without the addon can still join by manually rolling the correct range.
+## Install and update
 
-## New in 1.6.3
+Download the installer ZIP from [Releases](https://github.com/mortoize/DeathRollMate-WOTLK/releases). Extract its addon folders directly into `Interface/AddOns`. Keep existing WTF/SavedVariables. Close WoW completely before replacing files and restart afterward.
+The automatic GitHub source archive is a development checkout; it is not the installer.
 
-- Host-authoritative roll synchronization.
-- Explicit rejected-roll reasons.
-- Game mode presets:
-  - Reverse: minimum roll wins.
-  - Classic: minimum roll loses.
-  - Elimination: timeout / minimum roll loss style.
-  - Free: relaxed mode without timeout.
-- Bet settlement modes:
-  - Pot.
-  - Winner takes.
-  - Loser pays.
-- Settlement panel with paid / unpaid tracking.
-- Addon version check.
-- Audit log.
-- Session restore / discard.
-- DBM-style countdown sounds.
-- Minimap button with custom dice icon.
-- Admin recovery commands.
-- Dry-run test commands.
+Required dependencies: ElvUI.
+Install the matching WotLK versions of dependencies separately. Optional integrations are documented in the actual TOCs; they are not all mandatory.
 
-## Main commands
+Installer folders: `DeathRollMate`.
 
-```text
-/dr                  show/hide game UI
-/dr config           show/hide config UI
-/dr new 1000         start a new game
-/dr roll             roll the expected range
-/dr invite           send addon invite using target/party/raid scope
-/dr join             accept/request join after addon invite
-/dr announce         announce current state
-/dr reset            reset session
-```
+## Source and validation
 
-## Configuration commands
+Runtime sources: `Source/`. Portable test/build helpers: `Development/`.
+See [TESTING.md](TESTING.md), [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [the Hungarian guide](docs/README.hu.md).
+CI validates original Lua 5.1, the explicit TOC/XML/asset manifest and selected behavioral regressions. Native rendering, combat/taint and FPS/raid acceptance are reported separately.
 
-```text
-/dr mode reverse         reverse/classic/elimination/free
-/dr betmode pot         pot/winner/loser
-/dr bet 10g 5s 0c       set bet per player
-/dr timeout 10          set roll timeout
-/dr countdown on        enable countdown popup
-/dr countdown reset     reset countdown popup position
-/dr report party        auto/say/party/raid/me
-/dr watch visible       visible/party/raid/nearby
-/dr scope party         target/party/raid invite scope
-/dr comm on             enable addon communication
-/dr requirejoin on      require host approval popup for addon Join button
-/dr lock                toggle participant lock
-```
+## License and credits
 
-## Diagnostics and recovery
+Original Mortoize code and publication tooling use MIT. Inherited code, data, fonts, media and bundled libraries retain their own notices and terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This is not a blanket relicensing of third-party components.
 
-```text
-/dr versions            ask group for DeathRollMate versions
-/dr settlement          show settlement panel
-/dr audit               print last audit entries
-/dr restore             restore previous saved session
-/dr discard             discard saved session
-```
-
-## Admin commands
-
-```text
-/dr add PlayerName      add participant manually
-/dr remove PlayerName   remove participant manually
-/dr out PlayerName      mark participant eliminated
-/dr next PlayerName     set expected next roller
-/dr correct 437         correct current maximum
-```
-
-## Dry-run helpers
-
-```text
-/dr test players 4
-/dr test roll PlayerA 437 1000
-/dr test timeout PlayerB
-```
-
-## WotLK limitations
-
-- `/roll` results arrive as `CHAT_MSG_SYSTEM`, not as SAY/PARTY/RAID chat events.
-- Addon communication supports PARTY, RAID and WHISPER, but there is no real `/say` addon broadcast.
-- Nearby/range checks are only reliable for known unit tokens such as party, raid, target or mouseover.
-- The addon does not trade gold automatically; settlement is displayed and tracked manually.
-
-
-## Assets
-
-- `Media/DiceMinimap.tga` is the WoW 3.3.5-compatible minimap texture.
-- `Media/DiceMinimap.png` is included as a source/preview copy for repository use.
-
-
-## 1.6.3
-
-- Minimap button is now created on addon load, without opening the game/config UI.
-- Minimap normal texture assignment was changed to a WotLK-safe path-based call.
-- Added `/dr minimap on` and `/dr minimap off`.
-
-
-## 1.6.3
-
-- Fixed minimap right-click config toggle binding.
-- Made the minimap icon render through explicit child textures with a built-in dice fallback behind the custom DiceMinimap texture.
+Report reproducible issues without posting account data or complete private saved variables. See [SUPPORT.md](SUPPORT.md).
