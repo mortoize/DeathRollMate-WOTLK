@@ -84,7 +84,7 @@ class PublishTests(unittest.TestCase):
         (self.dist/'build-manifest.json').write_text(json.dumps({'version':'1.0.0-RC1','repository':'mortoize/Fixture','asset':'Fixture.zip','sha256':hashlib.sha256(payload).hexdigest()}),'utf-8')
     def test_rc_upload_is_verified_then_published_as_prerelease(self):
         f=FakeRelease();publish('v1.0.0-RC1',self.dist,f)
-        self.assertFalse(f.draft);self.assertEqual([True],f.published);self.assertEqual(3,len(f.assets))
+        self.assertFalse(f.draft);self.assertEqual([True],f.published);self.assertEqual({'Fixture.zip':(self.dist/'Fixture.zip').read_bytes(),'SHA256SUMS.txt':(self.dist/'SHA256SUMS.txt').read_bytes(),'build-manifest.json':(self.dist/'build-manifest.json').read_bytes()},f.assets)
     def test_partial_draft_resumes_without_reuploading_existing_assets(self):
         f=FakeRelease();f.exists=True;f.assets['Fixture.zip']=(self.dist/'Fixture.zip').read_bytes()
         publish('v1.0.0-RC1',self.dist,f)
@@ -114,5 +114,20 @@ class PublishTests(unittest.TestCase):
         f=FakeRelease()
         with self.assertRaisesRegex(ValueError,'source commit'):publish('v1.0.0-RC1',self.dist,f,expected_commit='a'*40)
         self.assertFalse(f.exists)
+
+    def test_published_missing_asset_or_wrong_channel_is_rejected_without_mutation(self):
+        for missing in (True,False):
+            with self.subTest(missing=missing):
+                f=FakeRelease();publish('v1.0.0-RC1',self.dist,f);f.uploads=[];f.published=[]
+                if missing:del f.assets['SHA256SUMS.txt']
+                else:f.prerelease=False
+                with self.assertRaises(ValueError):publish('v1.0.0-RC1',self.dist,f)
+                self.assertEqual([],f.uploads);self.assertEqual([],f.published)
+    def test_corrupted_upload_remains_draft_and_never_publishes(self):
+        class CorruptUpload(FakeRelease):
+            def upload(self,tag,path):super().upload(tag,path);self.assets[path.name]=b'corrupt'
+        f=CorruptUpload()
+        with self.assertRaisesRegex(ValueError,'Uploaded release asset differs'):publish('v1.0.0-RC1',self.dist,f)
+        self.assertTrue(f.draft);self.assertEqual([],f.published)
 
 if __name__=='__main__':unittest.main()
