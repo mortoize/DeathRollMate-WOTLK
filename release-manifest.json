@@ -1,8 +1,8 @@
 {
   "addon": "DeathRollMate",
   "repository": "mortoize/DeathRollMate-WOTLK",
-  "version": "2.2.0-RC4",
-  "previous_version": "2.1.2-RC3",
+  "version": "2.2.0-RC5",
+  "previous_version": "2.2.0-RC4",
   "roots": [
     "DeathRollMate"
   ],
@@ -31,6 +31,7 @@
     "DeathRollMate/MortoizeLocaleBridge.lua": "Source/DeathRollMate/MortoizeLocaleBridge.lua",
     "DeathRollMate/MortoizeMessages.lua": "Source/DeathRollMate/MortoizeMessages.lua",
     "DeathRollMate/Movers.lua": "Source/DeathRollMate/Movers.lua",
+    "DeathRollMate/PROJECT_README.md": "README.md",
     "DeathRollMate/README.md": "Source/DeathRollMate/README.md",
     "DeathRollMate/SECURITY.md": "SECURITY.md",
     "DeathRollMate/SUPPORT.md": "SUPPORT.md",
@@ -42,6 +43,12 @@
     "DeathRollMate/docs/README.hu.md": "docs/README.hu.md",
     "DeathRollMate/docs/README.md": "docs/README.md",
     "DeathRollMate/docs/TRANSLATING.md": "docs/TRANSLATING.md",
+    "DeathRollMate/docs/branding/README.md": "docs/branding/README.md",
+    "DeathRollMate/docs/branding/emblem.svg": "docs/branding/emblem.svg",
+    "DeathRollMate/docs/branding/logo-dark.png": "docs/branding/logo-dark.png",
+    "DeathRollMate/docs/branding/logo-dark.svg": "docs/branding/logo-dark.svg",
+    "DeathRollMate/docs/branding/logo-light.png": "docs/branding/logo-light.png",
+    "DeathRollMate/docs/branding/logo-light.svg": "docs/branding/logo-light.svg",
     "DeathRollMate/docs/deDE/README.md": "docs/deDE/README.md",
     "DeathRollMate/docs/deDE/commands.md": "docs/deDE/commands.md",
     "DeathRollMate/docs/deDE/installation.md": "docs/deDE/installation.md",
@@ -171,6 +178,6 @@
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Documentation and localization RC for original WoW 3.3.5a.\n\n- Ten selectable UI/help languages: enUS, deDE, frFR, esES, esMX, ruRU, koKR, zhCN, zhTW and huHU; enGB uses enUS. New installations follow the client language and manual choices persist.\n- Complete Markdown manuals and chapter-based help inside the native ElvUI /ec tree, with a language selector and cross-chapter search.\n- Language names follow the selected UI language and include stable locale codes. This avoids foreign-script-only labels in the selector.\n- Addon identities remain unchanged in every language. Hungarian retains English WoW names and established game terminology.\n- Buy Me a Coffee support link in the documentation and generated in-game guide: https://buymeacoffee.com/mortoize.\n- Existing character/guild data, native client locale, user font settings and integration ownership are preserved. No new automatic financial action is introduced.\n\nThis remains an RC prerelease. Additional language catalogs contain machine translation and welcome native-speaker review. Asian-language content requires appropriate font coverage; readable language labels alone do not provide CJK/Hangul glyphs. Native renderer/combat/server acceptance is separate from offline CI. Close WoW, back up your own SavedVariables, install every addon folder from the ZIP, and restart the entire client. Do not copy someone else's WTF files.\n",
+  "release_notes": "README and visual identity RC for original WoW 3.3.5a.\n\n- Product-specific gold/blue logo and wordmark, with light/dark artwork and local PNG/SVG assets.\n- Centered README header with live CI, prerelease version, client, language, issue and support badges.\n- Short features and quick start, direct installer links, ten-language manual navigation and collapsible folder/developer details.\n- Existing original screenshots, accepted emblems and upstream credits are retained. The complete logo assets accompany the installable documentation.\n\nThis is an RC prerelease. This revision changes documentation, artwork and release-version metadata; gameplay behavior, saved-data schemas and integration ownership are unchanged. Existing localization and searchable EC help are retained. No additional native-client acceptance or live installation is claimed.\n",
   "previous_local_candidate": "2.2.0-RC2"
 }

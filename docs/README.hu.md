@@ -1,6 +1,6 @@
 # DeathRollMate-WOTLK
 
-> A `2.2.0-RC4` verzió dokumentációja (RC előkiadás).
+> A `2.2.0-RC5` verzió dokumentációja (RC előkiadás).
 
 ElvUI-integrated Death Roll games, invitations and persistent game state.
 

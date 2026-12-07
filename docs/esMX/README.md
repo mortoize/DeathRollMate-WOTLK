@@ -1,6 +1,6 @@
 # DeathRollMate — Español (Latinoamérica)
 
-> Documentación de la versión `2.2.0-RC4` (versión preliminar RC).
+> Documentación de la versión `2.2.0-RC5` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Inicio rápido](quick.md)

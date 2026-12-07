@@ -1,5 +1,17 @@
 ## 2.2.0-RC3 — local locale display fix
 
+## 2.2.0-RC5 — 2026-12-07
+
+README and visual identity RC for original WoW 3.3.5a.
+
+- Product-specific gold/blue logo and wordmark, with light/dark artwork and local PNG/SVG assets.
+- Centered README header with live CI, prerelease version, client, language, issue and support badges.
+- Short features and quick start, direct installer links, ten-language manual navigation and collapsible folder/developer details.
+- Existing original screenshots, accepted emblems and upstream credits are retained. The complete logo assets accompany the installable documentation.
+
+This is an RC prerelease. This revision changes documentation, artwork and release-version metadata; gameplay behavior, saved-data schemas and integration ownership are unchanged. Existing localization and searchable EC help are retained. No additional native-client acceptance or live installation is claimed.
+
+
 ## 2.2.0-RC4 — 2026-12-07
 
 Documentation and localization RC for original WoW 3.3.5a.

@@ -1,49 +1,87 @@
-# DeathRollMate-WOTLK
+<div align="center">
 
-> Documentation for version `2.2.0-RC4` (RC prerelease).
+# Mortoize's DeathRoll Mate
 
+[![CI](https://github.com/mortoize/DeathRollMate-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/DeathRollMate-WOTLK/actions/workflows/ci.yml) [![RC release](https://img.shields.io/github/v/release/mortoize/DeathRollMate-WOTLK?include_prereleases&sort=semver&label=release&style=flat)](https://github.com/mortoize/DeathRollMate-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)
 
-ElvUI-integrated Death Roll games, invitations and persistent game state.
+[![GitHub issues](https://img.shields.io/github/issues/mortoize/DeathRollMate-WOTLK?style=flat)](https://github.com/mortoize/DeathRollMate-WOTLK/issues) [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-support-ffdd00?style=flat&logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/mortoize)
 
-**Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
-Current version: **2.2.0-RC4** (prerelease).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/branding/logo-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/branding/logo-light.png">
+  <img src="docs/branding/logo-light.png" alt="Mortoize&#x27;s DeathRoll Mate logo" width="720">
+</picture>
 
-<!-- installer-download:start -->
-**Download the installable ZIP:** [DeathRollMate-WOTLK-2.2.0-RC4.zip](https://github.com/mortoize/DeathRollMate-WOTLK/releases/download/v2.2.0-RC4/DeathRollMate-WOTLK-2.2.0-RC4.zip)
+**Organize Death Roll games, invitations and recovery through an ElvUI-integrated game panel.**
 
-[Release notes and SHA256 checksums](https://github.com/mortoize/DeathRollMate-WOTLK/releases/tag/v2.2.0-RC4). This is an RC/beta prerelease. The ZIP is a permanent release asset and downloads without an account. GitHub's `releases/latest` shortcut excludes prereleases; use the links above. The automatic **Source code (zip)** download is the development source, not the installer.
-<!-- installer-download:end -->
+[Download RC](https://github.com/mortoize/DeathRollMate-WOTLK/releases/download/v2.2.0-RC5/DeathRollMate-WOTLK-2.2.0-RC5.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/DeathRollMate-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+
+[Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
+
+</div>
+
+## Features
+
+- Create and join the supported Death Roll game modes.
+- Manage invitations and participant state.
+- Follow the documented roll and settlement workflow.
+- Recover a supported interrupted game from persistent state.
+- Configure the panel and read its ten-language in-game guide.
+
+## Quick start
+
+1. Open `/dr` and review the game mode and settings.
+2. Create or join a game using the invitation controls.
+3. Follow the panel's roll instructions and review settlement yourself.
 
 ## Install and update
 
-Download the installer ZIP from [Releases](https://github.com/mortoize/DeathRollMate-WOTLK/releases). Extract its addon folders directly into `Interface/AddOns`. Keep existing WTF/SavedVariables. Close WoW completely before replacing files and restart afterward.
-The automatic GitHub source archive is a development checkout; it is not the installer.
+**Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
-Required dependencies: ElvUI.
-Install the matching WotLK versions of dependencies separately. Optional integrations are documented in the actual TOCs; they are not all mandatory.
+<!-- installer-download:start -->
+**Download the installable ZIP:** [DeathRollMate-WOTLK-2.2.0-RC5.zip](https://github.com/mortoize/DeathRollMate-WOTLK/releases/download/v2.2.0-RC5/DeathRollMate-WOTLK-2.2.0-RC5.zip)
 
-Installer folders: `DeathRollMate`.
+Current version: **2.2.0-RC5** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/DeathRollMate-WOTLK/releases/tag/v2.2.0-RC5). Use this installer; GitHub's automatic **Source code (zip)** archive is the development checkout.
+<!-- installer-download:end -->
 
-## Source and validation
+Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.
 
-Runtime sources: `Source/`. Portable test/build helpers: `Development/`.
-See [TESTING.md](TESTING.md), [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [the Hungarian guide](docs/README.hu.md).
-CI validates original Lua 5.1, the explicit TOC/XML/asset manifest and selected behavioral regressions. Native rendering, combat/taint and FPS/raid acceptance are reported separately.
+Required dependencies: **ElvUI**. Install their matching original-WotLK versions separately.
 
-## License and credits
+<details>
+<summary>Included addon folders</summary>
 
-Original Mortoize code and publication tooling use MIT. Inherited code, data, fonts, media and bundled libraries retain their own notices and terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This is not a blanket relicensing of third-party components.
+- `DeathRollMate`
 
-Report reproducible issues without posting account data or complete private saved variables. See [SUPPORT.md](SUPPORT.md).
+</details>
 
-<!-- BEGIN LOCALIZATION DOCUMENTATION -->
-Full manuals: [documentation index](docs/README.md), [English](docs/enUS/README.md), [Magyar](docs/huHU/README.md).
+## Documentation and languages
 
-Language choices: English, Deutsch, Français, Español (España), Español (Latinoamérica), Русский, 한국어, 简体中文, 繁體中文 and Magyar. Fresh installations follow the original WotLK client locale; enGB uses enUS. Manual selection is saved. Open `/ec` -> this addon -> Help, or `/mguide DeathRollMate`.
+[English](docs/enUS/README.md) · [Magyar](docs/huHU/README.md) · [Deutsch](docs/deDE/README.md) · [Français](docs/frFR/README.md) · [Español (España)](docs/esES/README.md) · [Español (Latinoamérica)](docs/esMX/README.md) · [Русский](docs/ruRU/README.md) · [한국어](docs/koKR/README.md) · [简体中文](docs/zhCN/README.md) · [繁體中文](docs/zhTW/README.md)
 
-Hungarian retains English WoW names and terms. Other locales use verified original-client dictionaries where available. New languages use machine translation with protected commands and format placeholders; native-speaker review remains welcome. Custom messages, player names and native game data retain their own language.
+Read the [complete manual index](docs/README.md) for settings, examples and troubleshooting. Fresh installations follow the original client language; enGB uses enUS. A manual selection is saved. Hungarian keeps English WoW names and terminology. Additional language catalogs include machine translation; native-speaker review is welcome. CJK/Hangul content requires suitable in-game font coverage.
 
-If these addons help you, you can support their development on [Buy Me a Coffee](https://buymeacoffee.com/mortoize). Thank you! Donations are optional.
-<!-- END LOCALIZATION DOCUMENTATION -->
+Open `/ec` → this addon → **Help** for the menu-based guide, language selector and search. The guide stays inside the native ElvUI configuration tree.
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Support-ffdd00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/mortoize)
+## Integrations
+
+Required: ElvUI. Game state and invitations are managed by the addon; settlement remains a player action. Read the recovery guide before attempting to restore an interrupted game.
+
+## Help and support
+
+[Report a reproducible issue](https://github.com/mortoize/DeathRollMate-WOTLK/issues) with the addon version, steps and a focused Lua error. See [SUPPORT.md](SUPPORT.md) and [CONTRIBUTING.md](CONTRIBUTING.md) for reporting and translation contributions.
+
+If the addons help you, [Buy Me a Coffee](https://buymeacoffee.com/mortoize) supports their development. Donations are optional.
+
+<details>
+<summary>For developers: source layout and validation</summary>
+
+Runtime sources are in `Source/`; portable test/build helpers are in `Development/`. See [TESTING.md](TESTING.md), [CHANGELOG.md](CHANGELOG.md) and [the visual identity assets](docs/branding/README.md).
+
+CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected behavioral regressions. Its badge shows workflow status; native rendering, combat/taint and server/raid acceptance are separate checks.
+
+</details>
+
+## Credits and licenses
+
+Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

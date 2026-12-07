@@ -1,6 +1,6 @@
 # DeathRollMate
 
-> Documentation for version `2.2.0-RC4` (RC prerelease).
+> Documentation for version `2.2.0-RC5` (RC prerelease).
 
 - [English](enUS/README.md)
 - [Magyar](huHU/README.md)

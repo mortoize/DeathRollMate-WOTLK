@@ -1,6 +1,6 @@
 # DeathRollMate — Magyar
 
-> A `2.2.0-RC4` verzió dokumentációja (RC előkiadás).
+> A `2.2.0-RC5` verzió dokumentációja (RC előkiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Gyorskezdés](quick.md)
