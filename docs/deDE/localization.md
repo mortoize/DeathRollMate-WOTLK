@@ -1,0 +1,9 @@
+# Sprachen und der EG-Leitfaden
+
+Die Sprachauswahl unterstützt English, Deutsch, Français, Español (España), Español (Latinoamérica), Русский, 한국어, 简体中文, 繁體中文 und Magyar. Follow-Client ist der Standard für eine neue Installation. enGB verwendet enUS. Italienisch und Portugiesisch waren keine ursprünglichen 3.3.5a-Client-Locations.
+
+Eine manuelle Auswahl bleibt bei allen Logins bestehen. Bestehende English/Hungarian-Auswahlen migrieren. Öffnen Sie /ec und wählen Sie dieses Addon, dann Hilfe. Jedes Kapitel hat Sprache, Suche und seinen Text auf der gleichen Seite. Die Suche überprüft alle übersetzten Kapitel mit UTF-8-sicherem Gehäusefalten. Klare Suche, um zum ausgewählten Kapitel zurückzukehren. /mguide DeathRollMate öffnet den gleichen EC-Guide. Lesen Sie ohne ElvUI die Markdown-Dokumentation dieses Pakets; Standalone-Addons benötigen keine ElvUI für ihre Hauptfunktion.
+
+Das Ändern der UI-Sprache übersetzt keine Spielernamen, benutzerdefinierte Nachrichten, Serverdaten oder Elementlinks und ändert nicht das native Spielgebiet. Ungarisch hält English WoW Bedingungen: Krieger, Sturmwind und Fernkampf. Andere Gebietsschemata verwenden verifizierte Original-Client-Namen, bei denen ein passendes Wörterbuch existiert; unbekannte Eigennamen bleiben English. Der bestehende ungarische Text wird beibehalten. Neu hinzugefügter Sprachtext verwendet maschinelle Übersetzung mit geschützten Befehlen und Formatplatzhaltern; die Überprüfung von Muttersprachlern ist immer noch nützlich. Bereits geöffnete Laufzeitfenster erfordern möglicherweise /reload, um alle Beschriftungen zu aktualisieren.
+
+Wählen Sie ohne ElvUI eine Sprache mit `/mguide DeathRollMate language huHU` aus. Ersetzen Sie `huHU` durch einen unterstützten Locale-Code oder `auto`. Der Befehl ändert nur die Schnittstellensprache und gehorcht den Kampf- und Operationswächtern.
