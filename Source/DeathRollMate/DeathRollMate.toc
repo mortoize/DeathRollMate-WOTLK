@@ -2,10 +2,13 @@
 ## Title: |cff1784d1ElvUI|r Mortoize's |cffd7b56dDeathRoll|r |cff76b8e7Mate|r
 ## Notes: Native ElvUI Death Roll, host-authoritative state and local settlement.
 ## Author: Mortoize
-## Version: 2.1.2-RC3
+## Version: 2.2.0-RC4
 ## Dependencies: ElvUI
-## SavedVariables: DeathRollMateDB
+## SavedVariables: DeathRollMateDB, MortoizeLocale_DeathRollMate
 
+MortoizeLocale.lua
+MortoizeMessages.lua
+MortoizeGuide.lua
 DeathRollMate.lua
 Locale.lua
 Storage.lua
@@ -19,3 +22,4 @@ Launcher.lua
 Help.lua
 Commands.lua
 ElvUI.lua
+MortoizeLocaleBridge.lua

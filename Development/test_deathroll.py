@@ -6,7 +6,7 @@ from runtime import ROOT,SOURCE,HERE,LuaRuntime
 from domain_tests import run as domain
 from network_tests import run as network
 from performance_tests import run as performance
-VERSION='2.1.2-RC3'
+VERSION=json.loads((ROOT/'release-manifest.json').read_text('utf-8-sig'))['version']
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--native',action='store_true');args=parser.parse_args()

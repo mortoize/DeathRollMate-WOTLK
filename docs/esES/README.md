@@ -1,6 +1,6 @@
 # DeathRollMate — Español (España)
 
-> Documentación de la versión de desarrollo local `2.2.0-RC3`. El instalador publicado sigue siendo `2.1.2-RC3`; las nuevas funciones de idioma y ayuda descritas aquí aún no están incluidas en esa descarga.
+> Documentación de la versión `2.2.0-RC4` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Inicio rápido](quick.md)

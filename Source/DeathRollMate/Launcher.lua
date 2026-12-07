@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["DeathRollMate_DocumentationLocale"];return L and L:Source(value)or value end
 local M=ElvUI[1].DeathRollMate
 local L={texture="Interface\\AddOns\\DeathRollMate\\Media\\DiceMinimap.tga"}
 M.Launcher=L
@@ -36,7 +37,7 @@ function L:Click(key)
     if key=="LeftButton" then M:ToggleGame() elseif key=="RightButton" then M:OpenOptions() elseif key=="MiddleButton" then M:ShowSettlement() end
 end
 function L:Tooltip()
-    GameTooltip:SetOwner(self.button,"ANCHOR_LEFT");GameTooltip:SetText("|cff76b8e7Mortoize's|r |cffd7b56dDeathRollMate|r · v"..(M.version or ""),215/255,181/255,109/255)
+    GameTooltip:SetOwner(self.button,"ANCHOR_LEFT");GameTooltip:SetText(__m("|cff76b8e7Mortoize's|r |cffd7b56dDeathRollMate|r · v")..(M.version or ""),215/255,181/255,109/255)
     for _,key in ipairs({"Left click: game window","Right click: ElvUI options","Middle click: settlement"}) do GameTooltip:AddLine(M:T(key),.85,.85,.85) end
     GameTooltip:AddLine(M:T(self:Docked() and "Position is managed by the button dock." or "Drag: position around the minimap"),118/255,184/255,231/255);GameTooltip:Show()
 end

@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["DeathRollMate_DocumentationLocale"];return L and L:Source(value)or value end
 local E=ElvUI[1]
 local M=E.DeathRollMate
 local C=M.C
@@ -77,7 +78,7 @@ function M:Command(message)
         return
     end
     if key then if not self:SetSetting(key,value) then self:Warn(self:T("Invalid value; the previous setting is retained.")) end;return end
-    self:Print("/dr, /dr config, /dr help, /dr new 1000, /dr roll, /dr invite, /dr join, /dr settlement, /dr restore")
+    self:Print(__m("/dr, /dr config, /dr help, /dr new 1000, /dr roll, /dr invite, /dr join, /dr settlement, /dr restore"))
 end
 SLASH_DEATHROLLMATE1="/dr"
 SLASH_DEATHROLLMATE2="/deathroll"

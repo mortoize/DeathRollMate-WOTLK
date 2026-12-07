@@ -86,7 +86,7 @@ def build(repo=REPO,out=None):
         if z.testzip()or{n:z.read(n)for n in z.namelist()}!=files:raise ValueError('Built ZIP verification failed')
     checksum=hashlib.sha256(data).hexdigest()
     evidence={'addon':config['addon'],'version':config['version'],'repository':config['repository'],
-      'source_commit':git(repo,'rev-parse','HEAD'),'python':sys.version.split()[0],
+      'source_commit':git(repo,'rev-parse','HEAD'),'source_dirty':bool(git(repo,'status','--porcelain')),'python':sys.version.split()[0],
       'asset':name,'sha256':checksum,'files':{n:hashlib.sha256(v).hexdigest()for n,v in sorted(files.items())},
       'roots':config['roots'],'native_client_tested':False}
     # Metadata describes this build; the installer ZIP itself is immutable.

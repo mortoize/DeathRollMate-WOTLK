@@ -1,0 +1,41 @@
+{
+  "addon": "DeathRollMate",
+  "locales": [
+    "enUS",
+    "huHU",
+    "deDE",
+    "frFR",
+    "esES",
+    "esMX",
+    "ruRU",
+    "koKR",
+    "zhCN",
+    "zhTW"
+  ],
+  "chapters": [
+    {
+      "id": "installation"
+    },
+    {
+      "id": "quick"
+    },
+    {
+      "id": "modes"
+    },
+    {
+      "id": "joining"
+    },
+    {
+      "id": "payments"
+    },
+    {
+      "id": "recovery"
+    },
+    {
+      "id": "commands"
+    },
+    {
+      "id": "localization"
+    }
+  ]
+}

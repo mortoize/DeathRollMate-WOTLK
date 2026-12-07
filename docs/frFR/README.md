@@ -1,6 +1,6 @@
 # DeathRollMate — Français
 
-> Documentation de la version de développement locale `2.2.0-RC3`. Le programme publié reste `2.1.2-RC3` ; les nouvelles fonctions de langue et d’aide décrites ici ne sont pas encore incluses dans ce téléchargement.
+> Documentation de la version `2.2.0-RC4` (préversion RC).
 
 - [Installation et mises à jour](installation.md)
 - [Démarrage rapide](quick.md)

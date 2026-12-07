@@ -1,6 +1,6 @@
 # DeathRollMate-WOTLK
 
-> A helyi `2.2.0-RC3` fejlesztői verzió dokumentációja. A publikált telepítő továbbra is `2.1.2-RC3`; az itt leírt új nyelvi és súgófunkciók még nem részei annak a letöltésnek.
+> A `2.2.0-RC4` verzió dokumentációja (RC előkiadás).
 
 ElvUI-integrated Death Roll games, invitations and persistent game state.
 

@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["DeathRollMate_DocumentationLocale"];return L and L:Source(value)or value end
 local E=ElvUI[1]
 local M=E.DeathRollMate
 local C=M.C
@@ -137,7 +138,7 @@ end
 function M:ReportMemory()
     if UpdateAddOnMemoryUsage then UpdateAddOnMemoryUsage() end
     local kb=GetAddOnMemoryUsage and GetAddOnMemoryUsage("DeathRollMate") or 0
-    self:Print(string.format("%.1f KiB · %d / 50",kb,#C.order))
+    self:Print(string.format(__m("%.1f KiB · %d / 50"),kb,#C.order))
 end
 local plugin=LibStub("LibElvUIPlugin-1.0",true)
 if plugin then plugin:RegisterPlugin("DeathRollMate",function() M:InsertOptions() end) end
