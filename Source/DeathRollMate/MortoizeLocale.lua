@@ -355,6 +355,7 @@ function L:InstallOptions()
  return true
 end
 function L:OpenHelp(topic)
+ if self.guideState=="error"then self.guideState="not-ready"end
  if InCombatLockdown and InCombatLockdown()then self.pendingTopic=topic or true;return false end
  local E=ElvUI and ElvUI[1]
  if not E then

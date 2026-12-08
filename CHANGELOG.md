@@ -1,3 +1,9 @@
+## 2.2.0-RC6 - 2026-12-07 (local, unpublished)
+
+Bounded, deduplicated reconnect roster/history streams; target/session/epoch/revision checks, packet and byte windows without catch-up; deadlines encoded at actual send time. Existing control-message protocol remains compatible.
+
+Cold startup retains help chapter metadata; complete help bodies load on first read from an optional addon. All ten languages, saved choices, search and EC help remain supported. Message tables instantiate only on first access per locale. Keep all installer folders together.
+
 ## 2.2.0-RC3 — local locale display fix
 
 ## 2.2.0-RC5 — 2026-12-07

@@ -148,6 +148,12 @@ def native(player='Host'):
     vm.eval('function(s)assert(loadstring(s,"@ElvUI/Core/Math.lua"))("ElvUI",{ElvUI[1],NativeLocale,{},{},{}})end')(math_source.read_text('utf-8-sig'))
     skins=inputs.SKINS.read_text(encoding='utf-8-sig')
     vm.eval('function(s)assert(loadstring(s,"@ElvUI/Skins/Skins.lua"))("ElvUI",{ElvUI[1],NativeLocale,{},{},{}})end')(skins)
+    previous_load=vm.globals().LoadAddOn
+    def load_documentation(name):
+        path=SOURCE.parent/str(name)/'GuideData.lua'
+        if path.is_file():vm.execute(path.read_text('utf-8-sig'));return True
+        return previous_load(name) if previous_load else (False,'MISSING')
+    vm.globals().LoadAddOn=load_documentation
     m=load(vm)
     call(m,'Initialize')
     vm.execute('function SEND(msg,sender)ElvUI[1].DeathRollMate:Receive("DRMATE",msg,"WHISPER",sender)end;function CMD(msg)ElvUI[1].DeathRollMate:Command(msg)end')

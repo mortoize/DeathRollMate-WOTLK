@@ -13,7 +13,7 @@ local function check(v,label)assert(v,label);n=n+1 end
 local function fire(f,event,...)local fn=f:GetScript(event);if fn then return fn(f,...)end end
 local function color(f,r,g,b,a)local x,y,z,w=f:GetBackdropBorderColor();return math.abs(x-r)<.00001 and math.abs(y-g)<.00001 and math.abs(z-b)<.00001 and (not a or math.abs(w-a)<.00001)end
 local function blue(f)return color(f,118/255,184/255,231/255,1)end
-M:Settings().language='huHU';M:ShowGame()
+M:Settings().language='huHU';MortoizeLocale_DeathRollMate='huHU';M:ShowGame()
 local ui=M.ui;local f=ui.frame
 check(f:GetWidth()==560,'approved game width')
 check(color(f,215/255,181/255,109/255,1),'gold runtime window')

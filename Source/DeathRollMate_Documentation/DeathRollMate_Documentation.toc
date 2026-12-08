@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: DeathRollMate - Documentation
+## Version: 2.2.0-RC6
+## Dependencies: DeathRollMate
+## LoadOnDemand: 1
+GuideData.lua

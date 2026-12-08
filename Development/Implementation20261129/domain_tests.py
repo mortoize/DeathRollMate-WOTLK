@@ -10,7 +10,7 @@ class Network:
     def __init__(self,*names,factory=domain):
         self.clients={n:factory(n) for n in names};self.cursor={n:0 for n in names};self.group=set()
     def pump(self):
-        for _ in range(30):
+        for _ in range(1000):
             progress=False
             for sender,(vm,m) in self.clients.items():
                 sent=vm.globals().SENT
@@ -21,7 +21,13 @@ class Network:
                     for target in targets:
                         if target in self.clients:
                             call(self.clients[target][1],'Receive',packet[1],packet[2],packet[3],sender);progress=True
-            if not progress:return
+            waiting=False
+            for vm,m in self.clients.values():
+                if m.syncOrder is not None and len(m.syncOrder):
+                    waiting=True
+                    clock='CLOCK' if vm.globals().CLOCK is not None else 'NOW'
+                    vm.globals()[clock]=vm.globals().GetTime()+.25;call(m,'PumpSync')
+            if not progress and not waiting:return
         raise AssertionError('Transport response loop')
     def join(self,host='Host',follower='Alice'):
         vm,m=self.clients[host]

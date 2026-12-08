@@ -2,7 +2,7 @@
 ## Title: |cff1784d1ElvUI|r Mortoize's |cffd7b56dDeathRoll|r |cff76b8e7Mate|r
 ## Notes: Native ElvUI Death Roll, host-authoritative state and local settlement.
 ## Author: Mortoize
-## Version: 2.2.0-RC5
+## Version: 2.2.0-RC6
 ## Dependencies: ElvUI
 ## SavedVariables: DeathRollMateDB, MortoizeLocale_DeathRollMate
 

@@ -1,6 +1,7 @@
 """Deterministic offline documentation/catalog compiler for Lua 5.1."""
 from __future__ import annotations
 import argparse,json,re
+from lazy_localization import split_runtime
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 LOCALES=['enUS','huHU','deDE','frFR','esES','esMX','ruRU','koKR','zhCN','zhTW']
@@ -60,7 +61,7 @@ def compile_files(root=ROOT):
     extra.append('['+quote(code)+']={'+','.join(quote(s)for s in values)+'},')
    extra.append('}')
   result['MortoizeCalendarLocale.lua']='\n'.join(extra)+'\n'
- return result
+ return split_runtime(result, addon, root)
 def main():
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');args=parser.parse_args()
  config=json.loads((ROOT/'release-manifest.json').read_text('utf-8-sig'));source=(ROOT/config['files'][config['main_toc']]).parent
@@ -68,6 +69,7 @@ def main():
   path=source/name
   if args.check:
    if not path.exists()or path.read_text('utf-8')!=text:raise ValueError('Stale generated file: '+name)
-  else:path.write_text(text,'utf-8',newline='\n')
+  else:
+   path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text,'utf-8',newline='\n')
  print('Localization generated files are current'if args.check else'Localization generated files updated')
 if __name__=='__main__':main()

@@ -122,6 +122,7 @@ function M:InvalidatePending()
     if StaticPopup_Hide then StaticPopup_Hide("DEATHROLLMATE_JOIN");StaticPopup_Hide("DEATHROLLMATE_ACCEPT_JOIN") end
 end
 function M:ClearGame(keepLedger)
+    self:ClearSyncQueue()
     self:StopTimeout();self:InvalidatePending()
     for _,t in ipairs({C.participants,C.order,C.history,C.seen,C.seenOrder}) do self:Clear(t) end
     if not keepLedger then self:Clear(C.settlement) end

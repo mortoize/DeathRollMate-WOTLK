@@ -41,6 +41,12 @@ def runtime(client='enUS',selection=None,legacy=None):
  end
  ''')
  load=vm.eval('function(s,n,a)return assert(loadstring(s,n))(n,a)end')
+ def load_documentation(name):
+  vm.execute('documentationLoads=(documentationLoads or 0)+1')
+  path=SOURCE.parent/str(name)/'GuideData.lua'
+  if not path.is_file():return False,'MISSING'
+  vm.execute(path.read_text('utf-8-sig'));return True
+ g.LoadAddOn=load_documentation
  for name in ['MortoizeLocale.lua','MortoizeMessages.lua','MortoizeGuide.lua']:
   load((SOURCE/name).read_text('utf-8-sig'),ADDON,g.A)
  L=g[ADDON+'_DocumentationLocale'];g.L=L
@@ -266,6 +272,7 @@ class DocumentationCompilerTests(unittest.TestCase):
    (root/'docs/enUS'/(id+'.md')).write_text('# Exact title\n\n## Section\n\nFirst paragraph: 100% complete.\n\nA **bold** name and `code`.\n\n[Source](https://example.test/a)\n\n- first\n- second\n','utf-8')
    vm=LuaRuntime(unpack_returned_tuples=True);vm.globals()[ADDON+'_DocumentationLocale']=vm.table()
    vm.execute(compile_files(root)['MortoizeGuide.lua'])
+   vm.execute(compile_files(root)['../'+ADDON+'_Documentation/GuideData.lua'])
    guide=vm.globals()[ADDON+'_DocumentationLocale'].guide
    self.assertEqual(guide.order[1],id)
    self.assertEqual(guide.locales.enUS[id].title,'Exact title')

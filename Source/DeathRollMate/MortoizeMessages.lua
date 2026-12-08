@@ -1,6 +1,11 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local L=_G["DeathRollMate_DocumentationLocale"]
-L.catalogs["enUS"]={
+local factories={}
+setmetatable(L.catalogs,{__index=function(t,code)
+ local build=factories[code];if not build then return end
+ local value=build();factories[code]=nil;rawset(t,code,value);return value
+end})
+factories["enUS"]=function()return {
  ["ACCEPTED_ROLLS_APPEAR_HERE_2D85A258"]="Accepted rolls appear here.",
  ["ACCEPTING_SENDS_A_REQUEST_WAIT_FOR_THE_HOST_S_APPROV_3694AB90"]="Accepting sends a request. Wait for the host's approval.",
  ["ACCEPT_AND_REQUEST_ENTRY_1C712CEA"]="Accept and request entry",
@@ -223,8 +228,8 @@ L.catalogs["enUS"]={
  ["WINDOW_SCALE_0559AA48"]="Window scale",
  ["WINS_41DA8B72"]="Wins",
  ["WRONG_RANGE_EXPECTED_ROLL_D_D_C137E988"]="Wrong range; expected /roll %d-%d",
-}
-L.catalogs["huHU"]={
+} end
+factories["huHU"]=function()return {
  ["ACCEPTED_ROLLS_APPEAR_HERE_2D85A258"]="Az elfogadott dobások itt jelennek meg.",
  ["ACCEPTING_SENDS_A_REQUEST_WAIT_FOR_THE_HOST_S_APPROV_3694AB90"]="Elfogadás után csatlakozási kérelmet küldesz. A host jóváhagyásáig várakozol.",
  ["ACCEPT_AND_REQUEST_ENTRY_1C712CEA"]="Elfogadás és kérelem",
@@ -447,8 +452,8 @@ L.catalogs["huHU"]={
  ["WINDOW_SCALE_0559AA48"]="Ablakméretezés",
  ["WINS_41DA8B72"]="Győzelem",
  ["WRONG_RANGE_EXPECTED_ROLL_D_D_C137E988"]="Hibás tartomány; a várt dobás /roll %d-%d",
-}
-L.catalogs["deDE"]={
+} end
+factories["deDE"]=function()return {
  ["ACCEPTED_ROLLS_APPEAR_HERE_2D85A258"]="Akzeptierte Rollen erscheinen hier.",
  ["ACCEPTING_SENDS_A_REQUEST_WAIT_FOR_THE_HOST_S_APPROV_3694AB90"]="Akzeptieren sendet eine Anfrage. Warten Sie auf die Zustimmung des Gastgebers.",
  ["ACCEPT_AND_REQUEST_ENTRY_1C712CEA"]="Akzeptieren und Beantragen der Einreise",
@@ -671,8 +676,8 @@ L.catalogs["deDE"]={
  ["WINDOW_SCALE_0559AA48"]="Fenstermaßstab",
  ["WINS_41DA8B72"]="Gewinne",
  ["WRONG_RANGE_EXPECTED_ROLL_D_D_C137E988"]="Falscher Bereich; erwartete /roll %d-%d",
-}
-L.catalogs["frFR"]={
+} end
+factories["frFR"]=function()return {
  ["ACCEPTED_ROLLS_APPEAR_HERE_2D85A258"]="Des rouleaux acceptés apparaissent ici.",
  ["ACCEPTING_SENDS_A_REQUEST_WAIT_FOR_THE_HOST_S_APPROV_3694AB90"]="Accepter envoie une demande.  Attendez l'approbation de l'hôte.",
  ["ACCEPT_AND_REQUEST_ENTRY_1C712CEA"]="Accepter et demander l'entrée",
@@ -895,8 +900,8 @@ L.catalogs["frFR"]={
  ["WINDOW_SCALE_0559AA48"]="Échelle de la fenêtre",
  ["WINS_41DA8B72"]="Gagner",
  ["WRONG_RANGE_EXPECTED_ROLL_D_D_C137E988"]="Mauvaise portée; prévision /roll %d-%d",
-}
-L.catalogs["esES"]={
+} end
+factories["esES"]=function()return {
  ["ACCEPTED_ROLLS_APPEAR_HERE_2D85A258"]="Los rollos aceptados aparecen aquí.",
  ["ACCEPTING_SENDS_A_REQUEST_WAIT_FOR_THE_HOST_S_APPROV_3694AB90"]="Aceptar envía una solicitud. Espera la aprobación del anfitrión.",
  ["ACCEPT_AND_REQUEST_ENTRY_1C712CEA"]="Aceptar y solicitar la entrada",
@@ -1119,8 +1124,8 @@ L.catalogs["esES"]={
  ["WINDOW_SCALE_0559AA48"]="Escala de venta",
  ["WINS_41DA8B72"]="Gana",
  ["WRONG_RANGE_EXPECTED_ROLL_D_D_C137E988"]="Rango equivocado; /roll %d-%d",
-}
-L.catalogs["esMX"]={
+} end
+factories["esMX"]=function()return {
  ["ACCEPTED_ROLLS_APPEAR_HERE_2D85A258"]="Los rollos aceptados aparecen aquí.",
  ["ACCEPTING_SENDS_A_REQUEST_WAIT_FOR_THE_HOST_S_APPROV_3694AB90"]="Aceptar envía una solicitud. Espera la aprobación del anfitrión.",
  ["ACCEPT_AND_REQUEST_ENTRY_1C712CEA"]="Aceptar y solicitar la entrada",
@@ -1343,8 +1348,8 @@ L.catalogs["esMX"]={
  ["WINDOW_SCALE_0559AA48"]="Escala de venta",
  ["WINS_41DA8B72"]="Gana",
  ["WRONG_RANGE_EXPECTED_ROLL_D_D_C137E988"]="Rango equivocado; /roll %d-%d",
-}
-L.catalogs["ruRU"]={
+} end
+factories["ruRU"]=function()return {
  ["ACCEPTED_ROLLS_APPEAR_HERE_2D85A258"]="Принятые роллы появляются здесь.",
  ["ACCEPTING_SENDS_A_REQUEST_WAIT_FOR_THE_HOST_S_APPROV_3694AB90"]="Принятие посылает запрос. Дождитесь одобрения хозяина.",
  ["ACCEPT_AND_REQUEST_ENTRY_1C712CEA"]="Принять и запросить въезд",
@@ -1567,8 +1572,8 @@ L.catalogs["ruRU"]={
  ["WINDOW_SCALE_0559AA48"]="Шкала окон",
  ["WINS_41DA8B72"]="Победа",
  ["WRONG_RANGE_EXPECTED_ROLL_D_D_C137E988"]="Неправильный диапазон; ожидаемый /roll %d-%d",
-}
-L.catalogs["koKR"]={
+} end
+factories["koKR"]=function()return {
  ["ACCEPTED_ROLLS_APPEAR_HERE_2D85A258"]="받아들여진 목록은 여기 나타납니다.",
  ["ACCEPTING_SENDS_A_REQUEST_WAIT_FOR_THE_HOST_S_APPROV_3694AB90"]="수락은 요구를 보냅니다. 호스트의 승인을 기다립니다.",
  ["ACCEPT_AND_REQUEST_ENTRY_1C712CEA"]="자주 묻는 질문",
@@ -1791,8 +1796,8 @@ L.catalogs["koKR"]={
  ["WINDOW_SCALE_0559AA48"]="창 가늠자",
  ["WINS_41DA8B72"]="승리의",
  ["WRONG_RANGE_EXPECTED_ROLL_D_D_C137E988"]="잘못된 범위; 예상 /roll %d-%d",
-}
-L.catalogs["zhCN"]={
+} end
+factories["zhCN"]=function()return {
  ["ACCEPTED_ROLLS_APPEAR_HERE_2D85A258"]="接受的卷子在此出现。",
  ["ACCEPTING_SENDS_A_REQUEST_WAIT_FOR_THE_HOST_S_APPROV_3694AB90"]="接受请求。 等宿主报应.",
  ["ACCEPT_AND_REQUEST_ENTRY_1C712CEA"]="接受和请求条目",
@@ -2015,8 +2020,8 @@ L.catalogs["zhCN"]={
  ["WINDOW_SCALE_0559AA48"]="窗口缩放",
  ["WINS_41DA8B72"]="赢",
  ["WRONG_RANGE_EXPECTED_ROLL_D_D_C137E988"]="范围错误; 需要 /roll %d-%d",
-}
-L.catalogs["zhTW"]={
+} end
+factories["zhTW"]=function()return {
  ["ACCEPTED_ROLLS_APPEAR_HERE_2D85A258"]="接受的卷子在此出現。",
  ["ACCEPTING_SENDS_A_REQUEST_WAIT_FOR_THE_HOST_S_APPROV_3694AB90"]="接受請求。 等宿主報應.",
  ["ACCEPT_AND_REQUEST_ENTRY_1C712CEA"]="接受和請求條目",
@@ -2239,7 +2244,7 @@ L.catalogs["zhTW"]={
  ["WINDOW_SCALE_0559AA48"]="視窗縮放",
  ["WINS_41DA8B72"]="贏",
  ["WRONG_RANGE_EXPECTED_ROLL_D_D_C137E988"]="範圍錯誤; 需要 /roll %d-%d",
-}
+} end
 L.englishIndex={
  ["%.1f KiB · %d / 50"]="M_1F_KIB_D_50_F3DB4E7C",
  ["%d payments; total %s. /dr settlement"]="D_PAYMENTS_TOTAL_S_DR_SETTLEMENT_7EC96E58",

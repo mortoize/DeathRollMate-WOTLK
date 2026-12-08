@@ -185,3 +185,13 @@
 !/publication-manifest.json
 !/release-manifest.json
 !/requirements-ci.txt
+
+# Explicit public inputs for the local performance RC.
+!/Development/
+!/Development/lazy_localization.py
+!/Development/test_lazy_documentation.py
+!/Development/test_reconnect_budget.py
+!/Source/
+!/Source/DeathRollMate_Documentation/
+!/Source/DeathRollMate_Documentation/DeathRollMate_Documentation.toc
+!/Source/DeathRollMate_Documentation/GuideData.lua

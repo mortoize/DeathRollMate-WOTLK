@@ -16,7 +16,7 @@ local function check(v,label)assert(v,label);n=n+1 end
 E.Libs={AceConfigRegistry=HELP_REGISTRY,AceConfigDialog=HELP_DIALOG}
 E.Options={type='group',name='ElvUI',args={}};M:InsertOptions();HELP_REGISTRY:RegisterOptionsTable('ElvUI',E.Options)
 local frame=HELP_GUI:Create('Frame');HELP_DIALOG.OpenFrames.ElvUI=frame
-local root=E.Options.args.deathRollMate
+local root=E.Options.args.deathRollMate;local locale=M.DocumentationLocale
 local function read(page,chapter)
  HELP_LABELS={};HELP_WIDGETS={};local g=HELP_GUI:Create('SimpleGroup')
  local path={'deathRollMate',page};if chapter then path[3]=chapter end
@@ -28,18 +28,18 @@ end
 local pages=0;for _,v in pairs(root.args)do if v.type=='group'and not v.inline then pages=pages+1 end end
 check(pages==7,'seven external pages')
 for _,language in ipairs({'huHU','enUS'})do
- M:Settings().language=language
+ M:Settings().language=language;MortoizeLocale_DeathRollMate=language
  for _,page in ipairs({'overview','rules','bets','communication','appearance','diagnostics','help'})do check(#read(page)>30,'native page has content: '..page)end
  check(#read('help')>300,'Help parent has complete quick start')
- for _,entry in ipairs(M.helpChapters)do check(#read('help',entry.id)>200,'native Help chapter has content: '..entry.id)end
+ for _,id in ipairs(locale.guide.order)do check(#read('help',id)>200,'native Help chapter has content: '..id)end
 end
-M.helpQuery='nincsilyenegyetlenfejezet';check(read('help'):find('No matching chapter.',1,true),'empty search is readable')
-M:Settings().language='huHU';M.helpQuery='elszámolás';check(#read('help')>200,'Hungarian accented search finds text')
-M.helpQuery='';M:NewGame();check(root.args.rules.args.limits.args.start.disabled(),'rule editing disabled in active native page')
+locale.query='nincsilyenegyetlenfejezet';check(read('help'):find('No matching chapters. Clear the search to read the guide.',1,true),'empty search is readable')
+M:Settings().language='huHU';MortoizeLocale_DeathRollMate='huHU';locale.query='elszámolás';check(#read('help')>200,'Hungarian accented search finds text')
+locale.query='';M:NewGame();check(root.args.rules.args.limits.args.start.disabled(),'rule editing disabled in active native page')
 local controls=0
-local function walk(node)
- if node.type=='input'or node.type=='range'then check(node.dialogControl==(node.type=='input'and 'DeathRollMateInput'or 'DeathRollMateSlider'),'dedicated focus control');controls=controls+1 end
- if node.args then for _,v in pairs(node.args)do walk(v)end end
+local function walk(node,help)
+ if node.type=='input'or node.type=='range'then check(node.dialogControl==(node.type=='input'and(help and locale:InputControl()or 'DeathRollMateInput')or 'DeathRollMateSlider'),'dedicated focus control');controls=controls+1 end
+ if node.args then for key,v in pairs(node.args)do walk(v,help or key=='help')end end
 end
 walk(root);check(controls>=14,'numeric/search/range editors are covered')
 local before=frame;M:OpenOptions('help');check(HELP_DIALOG.OpenFrames.ElvUI==before,'open Help retains already open EC frame')

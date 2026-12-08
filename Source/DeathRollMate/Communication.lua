@@ -114,22 +114,90 @@ function M:ApplyOffer(offer)
     C.revision=C.remoteRevision;C.round=offer.meta.round or 1;C.rollSerial=offer.meta.event or 0
     C.sessionTouched=true;C.terminalRevision=nil;C.turnKey=nil;C.expiredTurn=nil;self:AddParticipant(self:OwnName(),"Accepted")
 end
+-- Bulk reconnect traffic has its own bounded, session-owned stream. Control
+-- messages keep their existing ordering/latency; history cannot flood one frame.
+local syncFrame
+function M:ClearSyncQueue()
+    self.syncJobs={};self.syncOrder={};self.syncCursor=1
+    if syncFrame then syncFrame:Hide() end
+end
+function M:BuildSync(target)
+    local job={target=target,gameId=C.gameId,epoch=C.epoch,revision=C.revision,index=1,packets={}}
+    local function add(body,suffix,note)job.packets[#job.packets+1]={body=body,suffix=suffix or "",note=note}end
+    for _,name in ipairs(C.order) do local p=C.participants[name]
+        if p then
+            add("JOINED|"..C.gameId.."|"..name.."|"..self:Encode(p.status or "Active"),
+                "|"..p.rolls.."|"..(p.last or "").."|"..(p.eliminated and 1 or 0))
+            if p.eliminated then add("OUT|"..C.gameId.."|"..name,"|"..self:Encode(p.status or "Eliminated")) end
+        end
+    end
+    add("HTOTAL|"..C.gameId.."|"..#C.history)
+    for i,h in ipairs(C.history) do
+        add("HENTRY|"..C.gameId.."|"..i.."|"..h.player.."|"..(h.roll or "").."|"..(h.low or "").."|"..(h.high or "").."|"..(h.kind or "roll").."|"..self:Encode(h.stamp or "").."|",nil,self:Encode(h.note or ""))
+    end
+    add("TURN|"..C.gameId.."|"..C.state.."|"..C.currentMax.."|"..(C.nextPlayer or "").."|"..(C.locked and 1 or 0))
+    return job
+end
+function M:QueueSync(target)
+    target=self:Name(target)
+    local p=target and C.participants[target]
+    if not self:IsHost() or not self:IsPlaying() or not p or not p.accepted or target==self:OwnName() then return false end
+    if not self.syncJobs then self:ClearSyncQueue() end
+    local old=self.syncJobs[target]
+    if old and old.gameId==C.gameId and old.epoch==C.epoch then return true end
+    -- At most one stream per accepted participant (the game caps this at50).
+    self.syncJobs[target]=self:BuildSync(target)
+    if not old then self.syncOrder[#self.syncOrder+1]=target end
+    if not syncFrame then
+        syncFrame=CreateFrame("Frame");self.syncFrame=syncFrame
+        syncFrame:SetScript("OnUpdate",function()M:PumpSync()end)
+    end
+    syncFrame:Show();return true
+end
+function M:PumpSync()
+    local now=GetTime()
+    if now<(self.syncNext or 0) then return end
+    self.syncNext=now+.25 -- discard missed windows: never catch up after a stall
+    local packets,bytes,visited=0,0,0
+    local order=self.syncOrder or {}
+    while #order>0 and packets<2 and visited<50 do
+        self.syncCursor=self.syncCursor or 1
+        if self.syncCursor>#order then self.syncCursor=1 end
+        local target=order[self.syncCursor];local job=self.syncJobs[target]
+        local p=C.participants[target]
+        if not job or not self:IsHost() or not self:IsPlaying() or not self:Settings().commEnabled
+            or job.gameId~=C.gameId or job.epoch~=C.epoch or not p or not p.accepted then
+            self.syncJobs[target]=nil;table.remove(order,self.syncCursor)
+        else
+            -- Do not continue a stale roster after join/leave/roll/elimination.
+            if job.revision~=C.revision then job=self:BuildSync(target);self.syncJobs[target]=job end
+            local entry=job.packets[job.index];local tail=self:MetaTail()
+            local message
+            if entry.note~=nil then message=entry.body..self:Truncate(entry.note,255-#entry.body-#tail)..tail
+            elseif entry.body:sub(1,4)=="OUT|" then
+                message=entry.body..tail.."|"..self:Truncate(entry.suffix:sub(2),254-#entry.body-#tail)
+            else message=entry.body..tail..entry.suffix end
+            local cost=#message+#self.PREFIX+40
+            if bytes+cost>320 then break end
+            if self:Send(message,target) then packets=packets+1;bytes=bytes+cost end
+            job.index=job.index+1
+            if job.index>#job.packets then self.syncJobs[target]=nil;table.remove(order,self.syncCursor)
+            else self.syncCursor=self.syncCursor+1 end
+        end
+        visited=visited+1
+    end
+    self.syncLastPackets=packets;self.syncLastBytes=bytes
+    if #order==0 and syncFrame then syncFrame:Hide() end
+end
 function M:SyncRoster(target)
+    if target then return self:QueueSync(target) end
     if not self:IsHost() then return end
     for _,name in ipairs(C.order) do local p=C.participants[name]
-        self:SendJoined(name,p.status,target)
-        if p.eliminated then self:SendOut(name,target) end
-    end
-    if target then self:SyncHistory(target) end
-end
-function M:SyncHistory(target)
-    self:Send("HTOTAL|"..C.gameId.."|"..#C.history..self:MetaTail(),target)
-    for i,h in ipairs(C.history) do
-        local head="HENTRY|"..C.gameId.."|"..i.."|"..h.player.."|"..(h.roll or "").."|"..(h.low or "").."|"..(h.high or "").."|"..(h.kind or "roll").."|"..self:Encode(h.stamp or "").."|"
-        local tail=self:MetaTail()
-        self:Send(head..self:Truncate(self:Encode(h.note or ""),255-#head-#tail)..tail,target)
+        self:SendJoined(name,p.status)
+        if p.eliminated then self:SendOut(name) end
     end
 end
+function M:SyncHistory(target) return self:QueueSync(target) end
 function M:AcceptJoin(data)
     if not data or not self:IsHost() or not self:IsPlaying() or data.gameId~=C.gameId or C.pendingRequests[data.requester]~=data then return false end
     local existing=C.participants[data.requester]
@@ -224,7 +292,7 @@ function M:Receive(prefix,message,distribution,sender)
         return
     end
     if kind=="RESUMEACK" then
-        if self:IsHost() and self:IsPlaying() and p[2]==C.gameId and tonumber(p[3])==C.epoch and self:Name(p[4])==sender and C.participants[sender] and C.participants[sender].accepted then self:SyncRoster(sender);self:SendTurn(sender) end
+        if self:IsHost() and self:IsPlaying() and p[2]==C.gameId and tonumber(p[3])==C.epoch and self:Name(p[4])==sender and C.participants[sender] and C.participants[sender].accepted then self:QueueSync(sender) end
         return
     end
     if kind=="LEAVE" then if self:IsHost() and p[2]==C.gameId and self:Name(p[3])==sender then self:Admin("remove",sender) end;return end

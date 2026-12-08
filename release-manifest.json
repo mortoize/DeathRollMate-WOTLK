@@ -1,10 +1,11 @@
 {
   "addon": "DeathRollMate",
   "repository": "mortoize/DeathRollMate-WOTLK",
-  "version": "2.2.0-RC5",
-  "previous_version": "2.2.0-RC4",
+  "version": "2.2.0-RC6",
+  "previous_version": "2.2.0-RC5",
   "roots": [
-    "DeathRollMate"
+    "DeathRollMate",
+    "DeathRollMate_Documentation"
   ],
   "main_toc": "DeathRollMate/DeathRollMate.toc",
   "version_field": "Version",
@@ -138,7 +139,9 @@
     "DeathRollMate/docs/zhTW/modes.md": "docs/zhTW/modes.md",
     "DeathRollMate/docs/zhTW/payments.md": "docs/zhTW/payments.md",
     "DeathRollMate/docs/zhTW/quick.md": "docs/zhTW/quick.md",
-    "DeathRollMate/docs/zhTW/recovery.md": "docs/zhTW/recovery.md"
+    "DeathRollMate/docs/zhTW/recovery.md": "docs/zhTW/recovery.md",
+    "DeathRollMate_Documentation/DeathRollMate_Documentation.toc": "Source/DeathRollMate_Documentation/DeathRollMate_Documentation.toc",
+    "DeathRollMate_Documentation/GuideData.lua": "Source/DeathRollMate_Documentation/GuideData.lua"
   },
   "tests": [
     [
@@ -174,10 +177,28 @@
       "Development",
       "-p",
       "test_display_labels.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_lazy_documentation.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_reconnect_budget.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "README and visual identity RC for original WoW 3.3.5a.\n\n- Product-specific gold/blue logo and wordmark, with light/dark artwork and local PNG/SVG assets.\n- Centered README header with live CI, prerelease version, client, language, issue and support badges.\n- Short features and quick start, direct installer links, ten-language manual navigation and collapsible folder/developer details.\n- Existing original screenshots, accepted emblems and upstream credits are retained. The complete logo assets accompany the installable documentation.\n\nThis is an RC prerelease. This revision changes documentation, artwork and release-version metadata; gameplay behavior, saved-data schemas and integration ownership are unchanged. Existing localization and searchable EC help are retained. No additional native-client acceptance or live installation is claimed.\n",
+  "release_notes": "Local performance RC, 2026-12-07. Not published to GitHub.\n\nBounded, deduplicated reconnect roster/history streams; target/session/epoch/revision checks, packet and byte windows without catch-up; deadlines encoded at actual send time. Existing control-message protocol remains compatible.\n\nCold startup retains help chapter metadata; complete help bodies load on first read from an optional addon. All ten languages, saved choices, search and EC help remain supported. Message tables instantiate only on first access per locale. Keep all installer folders together.\n\nOriginal WoW3.3.5a/build12340/Lua5.1. Offline regression proof is separate from native FPS/disconnect acceptance. SavedVariables schemas and financial/alias/role ownership remain unchanged.",
   "previous_local_candidate": "2.2.0-RC2"
 }
