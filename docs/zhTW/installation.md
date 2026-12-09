@@ -7,6 +7,7 @@
 插件資料夾:
 
 - `DeathRollMate`
+- `DeathRollMate_Documentation`
 
 在更新前關閉客戶端後備份SavedVariables.  主儲存變數:DeathRollMateDB. 儲存模組資料夾和舊設定; 不要覆蓋其它檔案的 WTF 。
 

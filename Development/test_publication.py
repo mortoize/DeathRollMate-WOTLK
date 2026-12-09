@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib,json,tempfile,unittest,zipfile
 import publication as package
 from publish_release import publish
+from test_release_integration_gate import certify_fixture
 
 class PackageTests(unittest.TestCase):
     def setUp(self):
@@ -82,13 +83,14 @@ class PublishTests(unittest.TestCase):
         payload=b'verified installer';(self.dist/'Fixture.zip').write_bytes(payload)
         (self.dist/'SHA256SUMS.txt').write_text(hashlib.sha256(payload).hexdigest()+'  Fixture.zip\n','utf-8')
         (self.dist/'build-manifest.json').write_text(json.dumps({'version':'1.0.0-RC1','repository':'mortoize/Fixture','asset':'Fixture.zip','sha256':hashlib.sha256(payload).hexdigest()}),'utf-8')
+        certify_fixture(self.dist)
     def test_rc_upload_is_verified_then_published_as_prerelease(self):
         f=FakeRelease();publish('v1.0.0-RC1',self.dist,f)
-        self.assertFalse(f.draft);self.assertEqual([True],f.published);self.assertEqual({'Fixture.zip':(self.dist/'Fixture.zip').read_bytes(),'SHA256SUMS.txt':(self.dist/'SHA256SUMS.txt').read_bytes(),'build-manifest.json':(self.dist/'build-manifest.json').read_bytes()},f.assets)
+        self.assertFalse(f.draft);self.assertEqual([True],f.published);self.assertEqual({name:(self.dist/name).read_bytes() for name in ['Fixture.zip','SHA256SUMS.txt','build-manifest.json','integration-results.json']},f.assets)
     def test_partial_draft_resumes_without_reuploading_existing_assets(self):
         f=FakeRelease();f.exists=True;f.assets['Fixture.zip']=(self.dist/'Fixture.zip').read_bytes()
         publish('v1.0.0-RC1',self.dist,f)
-        self.assertEqual(['SHA256SUMS.txt','build-manifest.json'],f.uploads);self.assertFalse(f.draft)
+        self.assertEqual(['SHA256SUMS.txt','build-manifest.json','integration-results.json'],f.uploads);self.assertFalse(f.draft)
     def test_existing_published_release_is_verified_without_mutation(self):
         f=FakeRelease();publish('v1.0.0-RC1',self.dist,f);f.uploads=[];f.published=[]
         publish('v1.0.0-RC1',self.dist,f);self.assertEqual([],f.uploads);self.assertEqual([],f.published)

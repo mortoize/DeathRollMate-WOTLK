@@ -101,7 +101,10 @@ L.guideDataReady=true''']
     owner = 'DataStore' if addon == 'DataStore-WOTLK' else addon
     result[guide] = '\n'.join(stub) + '\n'
     result['../' + package + '/GuideData.lua'] = '\n'.join(data) + '\n'
+    config = json.loads(manifest.read_text('utf-8-sig')) if manifest.exists() else None
+    main_toc = root / config['files'][config['main_toc']] if config else None
+    display_title = next(line[10:] for line in main_toc.read_text('utf-8-sig').splitlines() if line.startswith('## Title: ')) if main_toc else addon
     result['../' + package + '/' + package + '.toc'] = (
-        '## Interface: 30300\n## Title: ' + addon + ' - Documentation\n## Version: ' + version +
+        '## Interface: 30300\n## Title: ' + display_title + ' - Documentation\n## Version: ' + version +
         '\n## Dependencies: ' + owner + '\n## LoadOnDemand: 1\nGuideData.lua\n')
     return result

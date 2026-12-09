@@ -1,3 +1,17 @@
+## 2.2.1 - 2026-12-09
+
+Stable release of the latest maintained 2.2.0-RC8 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.
+
+## 2.2.0-RC8 (local candidate)
+
+Unified product display colors in configuration, runtime headings and addon labels; preserve original names, locales and profile fonts.
+
+Validation: portable Lua 5.1 and product CI; native-client rendering remains separate.
+
+## 2.2.0-RC7 — 2026-12-09 (local RC)
+
+Hungarian terminology and help corrections; preserve English WoW terms and multilingual aliases. Bound addon-owned button captions without changing the profile font. Existing gameplay/data/protocol contracts remain unchanged. Offline checks and native-client acceptance are separate.
+
 ## 2.2.0-RC6 - 2026-12-07 (local, unpublished)
 
 Bounded, deduplicated reconnect roster/history streams; target/session/epoch/revision checks, packet and byte windows without catch-up; deadlines encoded at actual send time. Existing control-message protocol remains compatible.

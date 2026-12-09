@@ -20,6 +20,7 @@ def compile_files(root=ROOT):
  if catalog['locales']!=LOCALES or index['locales']!=LOCALES:raise ValueError('Unsupported locale inventory')
  addon=catalog['addon'];prefix='local L=_G['+quote(addon+'_DocumentationLocale')+']'
  lines=['-- Generated from docs/messages.json; run Development/localization.py.',prefix]
+ lines.append('L.reviewedHungarian={'+','.join('['+quote(key)+']=true' for key in catalog.get('reviewed_hungarian',[]))+'}')
  english={};sources={}
  for code in LOCALES:
   lines.append('L.catalogs['+quote(code)+']={')

@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "policy": "All active products form one release cohort; candidate installer replaces only its locked product. Behavioral cases are required and cannot skip.",
+  "products": {
+    "ElvUI_CarboniteRevisited": {
+      "version": "0.4.6-RC7",
+      "url": "https://github.com/mortoize/CarboniteRevisited-WOTLK/releases/download/v0.4.6-RC7/CarboniteRevisited-WOTLK-0.4.6-RC7.zip",
+      "sha256": "fb49cec643a9db56426a030d9d316ab6be072d98759b96125c6e48c52a0101e3"
+    },
+    "ElvUI_GearLens": {
+      "version": "0.18.4-RC7",
+      "url": "https://github.com/mortoize/GearLens-WOTLK/releases/download/v0.18.4-RC7/GearLens-WOTLK-0.18.4-RC7.zip",
+      "sha256": "4b088f5016d12e10e9f05729e0099d2b33d59bb383393ad8016e54952e76a997"
+    },
+    "ElvUI_GRM": {
+      "version": "2.9.0-RC12",
+      "url": "https://github.com/mortoize/GRM-WOTLK/releases/download/v2.9.0-RC12/GRM-WOTLK-2.9.0-RC12.zip",
+      "sha256": "8c81268d2ffb92c50e3bd09e9a7be78eba44efacc01f01f8ff63cf79ae7bcc9e"
+    },
+    "ElvUI_GuildDKP": {
+      "version": "0.16.0-RC7",
+      "url": "https://github.com/mortoize/GuildDKP-WOTLK/releases/download/v0.16.0-RC7/GuildDKP-WOTLK-0.16.0-RC7.zip",
+      "sha256": "e7f2655dc9d1f9dcd6e631dc7e842be17e1d1f2552a8f095d0f0339789a9fd23"
+    },
+    "ElvUI_InspectData": {
+      "version": "0.4.11-RC6",
+      "url": "https://github.com/mortoize/InspectData-WOTLK/releases/download/v0.4.11-RC6/InspectData-WOTLK-0.4.11-RC6.zip",
+      "sha256": "b3f05c0755d13f8fc758b9b5d796500824e152ae1ce4a107d9f2b20c6345ac39"
+    },
+    "ElvUI_PlayerAlias": {
+      "version": "0.3.8-RC8",
+      "url": "https://github.com/mortoize/PlayerAlias-WOTLK/releases/download/v0.3.8-RC8/PlayerAlias-WOTLK-0.3.8-RC8.zip",
+      "sha256": "bc04c942d359bee342aeb7c4d178740cc6102b5c1a9710f10124ef21d5837bfb"
+    },
+    "RoleUISync": {
+      "version": "0.4.22-RC10",
+      "url": "https://github.com/mortoize/RoleUISync-WOTLK/releases/download/v0.4.22-RC10/RoleUISync-WOTLK-0.4.22-RC10.zip",
+      "sha256": "a9c21d85e0d00cd082b23cf3836210c0b64197e6597416399ef2b3600ad91051"
+    },
+    "DeathRollMate": {
+      "version": "2.2.0-RC6",
+      "url": "https://github.com/mortoize/DeathRollMate-WOTLK/releases/download/v2.2.0-RC6/DeathRollMate-WOTLK-2.2.0-RC6.zip",
+      "sha256": "359fc3552f442af5f8baf446832335d91cd0e0fece23a310f2bdf9ad4ecfe0c2"
+    },
+    "Mortoizes_RaidFails": {
+      "version": "0.10.0-RC6",
+      "url": "https://github.com/mortoize/RaidFails-WOTLK/releases/download/v0.10.0-RC6/RaidFails-WOTLK-0.10.0-RC6.zip",
+      "sha256": "8187bfa392d8186b84f57743b03ac3625e7dc37ef566ee8a52a2cd28d6a53cda"
+    },
+    "Mortoizes_RaidCooldowns": {
+      "version": "0.1.7-RC7",
+      "url": "https://github.com/mortoize/RaidCooldowns-WOTLK/releases/download/v0.1.7-RC7/RaidCooldowns-WOTLK-0.1.7-RC7.zip",
+      "sha256": "61cdd59f25885eb2153a985e2f458182adefbc92598553f48468008f4fd12f29"
+    },
+    "Mortoizes_Auctions": {
+      "version": "0.2.3-RC6",
+      "url": "https://github.com/mortoize/Auctions-WOTLK/releases/download/v0.2.3-RC6/Auctions-WOTLK-0.2.3-RC6.zip",
+      "sha256": "7da4fb59e970b62aa19570b7984d6c1c61bcfbb999422cb23666af883687c3d0"
+    },
+    "Mortoizes_RaidHelper": {
+      "version": "0.1.2-RC10",
+      "url": "https://github.com/mortoize/RaidHelper-WOTLK/releases/download/v0.1.2-RC10/RaidHelper-WOTLK-0.1.2-RC10.zip",
+      "sha256": "c1fb95ed16df5f66c484ebe20fde48ab3ee9d9ebb2a2b0e5358a5b9486d23093"
+    },
+    "Mortoizes_AutoFlood": {
+      "version": "0.2.0-RC6",
+      "url": "https://github.com/mortoize/AutoFlood-WOTLK/releases/download/v0.2.0-RC6/AutoFlood-WOTLK-0.2.0-RC6.zip",
+      "sha256": "21356b4f655f49251cf89a69dc73b0cbd0375f7f106fb6201069e61db4ab4099"
+    },
+    "Mortoizes_WhisperHelper": {
+      "version": "0.2.0-RC7",
+      "url": "https://github.com/mortoize/WhisperHelper-WOTLK/releases/download/v0.2.0-RC7/WhisperHelper-WOTLK-0.2.0-RC7.zip",
+      "sha256": "0f7eaf5418820f12842496d9a8cdb48547cb3e78a0f4adaf4e5296c4ff04ee7f"
+    },
+    "MortoizeStabilityMonitor": {
+      "version": "0.3.0-RC18",
+      "url": "https://github.com/mortoize/StabilityMonitor-WOTLK/releases/download/v0.3.0-RC18/StabilityMonitor-WOTLK-0.3.0-RC18.zip",
+      "sha256": "259c8042c02d751702717e7d6716ed95fac4435914593305824df10217be6274"
+    },
+    "DataStore-WOTLK": {
+      "version": "0.2.0-RC11",
+      "url": "https://github.com/mortoize/DataStore-WOTLK/releases/download/v0.2.0-RC11/DataStore-WOTLK-0.2.0-RC11.zip",
+      "sha256": "19babe5d932d36b12f3c998767fea9181586b76ebf0a0c86dea04ad1deacf015"
+    }
+  },
+  "external": {
+    "Cell/Compatibility.lua": {
+      "url": "https://raw.githubusercontent.com/mortoize/Cell-WotLK/68ab1d5fc6c2dbc505f985e46d0098684323f55d/Cell/Compatibility.lua",
+      "sha256": "5e16b7e2de640f47b8d056e0c6a0186aacf4f9761af775e0ebed161661e989a2",
+      "commit": "68ab1d5fc6c2dbc505f985e46d0098684323f55d"
+    },
+    "Cell/Utilities/ReadyAndPull.lua": {
+      "sha256": "3ceb45c6755afb7467739f296dda97ff1a4c55f5ddd89a90b801a18af16277af",
+      "base": {
+        "url": "https://raw.githubusercontent.com/mortoize/Cell-WotLK/68ab1d5fc6c2dbc505f985e46d0098684323f55d/Cell/Utilities/ReadyAndPull.lua",
+        "sha256": "d767c0f319176b316fe4c9cbfb08aa26dbcfbf218ffb069691aadf3d4a3e73b5",
+        "commit": "68ab1d5fc6c2dbc505f985e46d0098684323f55d"
+      },
+      "patch": {
+        "file": "IntegrationPatches/CellPullInteger.json",
+        "sha256": "91a5a422c966b95b3a2ab09b95526d05316db57af30d2f4d2ba773d8dcae9a43"
+      },
+      "description": "Reviewed local WotLK compatibility patch; output equals canonical Cell source. No remote release or runtime version label is implied."
+    }
+  }
+}

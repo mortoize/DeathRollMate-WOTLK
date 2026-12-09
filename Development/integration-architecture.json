@@ -1,0 +1,1354 @@
+{
+  "schema": 1,
+  "original_client": {
+    "build": 12340,
+    "interface": 30300,
+    "lua": "5.1"
+  },
+  "products": {
+    "ElvUI_CarboniteRevisited": {
+      "repository": "mortoize/CarboniteRevisited-WOTLK",
+      "main_toc": "ElvUI_CarboniteRevisited/ElvUI_CarboniteRevisited.toc",
+      "roots": {
+        "ElvUI_CarboniteRevisited": {
+          "dependencies": [
+            "ElvUI"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [
+            "MCRCombatOpts",
+            "MCRGatherDB",
+            "MCRLegacyData",
+            "MCRMapOpts",
+            "MortoizeLocale_ElvUI_CarboniteRevisited"
+          ],
+          "character_saved_variables": [
+            "MCRCharacterData",
+            "MCRPunkAttackers"
+          ]
+        },
+        "MCR_Items": {
+          "dependencies": [],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "MCR_Nodes": {
+          "dependencies": [],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "MCR_IndoorData": {
+          "dependencies": [
+            "ElvUI_CarboniteRevisited"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "ElvUI_CarboniteRevisited_Documentation": {
+          "dependencies": [
+            "ElvUI_CarboniteRevisited"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Térkép/Quest/gathering/navigáció és saját karakterablakok gazdája.",
+      "module_responsibilities": "Legacy/Engine és map/guide: natív működés; Database/Quest-adatok: kész generációk; CharacterBridge: readonly karakter/Quest API; MCR_Items/Nodes/IndoorData: saját adatmodulok; Social/Spellbook és launcherdock: felület.",
+      "storage_semantics": "MCRMapOpts/MCRCombatOpts/MCRGatherDB/MCRLegacyData account; MCRCharacterData és MCRPunkAttackers karakterhelyi. Statikus adatmodulnak nincs önálló személyes DB-je.",
+      "absence_and_takeover": "Hiányában a GRM nem navigál és nem gyárt Quest-célokat; a többi nézete működhet. InspectData nélküli tooltip nem indít másik inspectet. Idegen karakterre nem alkalmazható a player Quest-állapota."
+    },
+    "ElvUI_GearLens": {
+      "repository": "mortoize/GearLens-WOTLK",
+      "main_toc": "ElvUI_GearLens/ElvUI_GearLens.toc",
+      "roots": {
+        "ElvUI_GearLens": {
+          "dependencies": [
+            "ElvUI",
+            "ElvUI_InspectData"
+          ],
+          "optional_dependencies": [
+            "ElvUI_Enhanced",
+            "MerfinAtlasLoot",
+            "MerfinPlus",
+            "MerfinUI",
+            "Talented"
+          ],
+          "account_saved_variables": [
+            "ElvUI_GearLensLanguage",
+            "ElvUI_GearLensTalents",
+            "MortoizeLocale_ElvUI_GearLens"
+          ],
+          "character_saved_variables": [
+            "ElvUI_GearLensPlans",
+            "ElvUI_GearLensTalentCompare"
+          ]
+        },
+        "ElvUI_GearLens_Documentation": {
+          "dependencies": [
+            "ElvUI_GearLens"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Egyetlen saját GS/GLS számoló és item/karakter értékelő.",
+      "module_responsibilities": "LegacyScore: GS; CharacterScore: GLS/signature; ObservedProfile és inspect watcher: közös megfigyelés; Talent/Plans/Upgrade/Tooltip: olvasó UI és tervek.",
+      "storage_semantics": "GS/GLS közös eredménye az InspectData SetMetric API-jába kerül; talenttár/nyelv account, tervek és összehasonlítás karakterhelyi. ElvUI profilbeállítások az ElvUI saját DB-jében is lehetnek.",
+      "absence_and_takeover": "Hiányában GRM és GuildDKP hard dependency miatt nem töltődik be. Más opcionális fogyasztó nem számol saját helyettesítő GLS-t. Merfin/Talented nélkül csak a hozzájuk kötött katalógus/import képesség hiányzik."
+    },
+    "ElvUI_GRM": {
+      "repository": "mortoize/GRM-WOTLK",
+      "main_toc": "ElvUI_GRM/ElvUI_GRM.toc",
+      "roots": {
+        "ElvUI_GRM": {
+          "dependencies": [
+            "ElvUI",
+            "ElvUI_GearLens",
+            "ElvUI_InspectData"
+          ],
+          "optional_dependencies": [
+            "Altoholic",
+            "DataStore",
+            "DataStore_Achievements",
+            "DataStore_Auctions",
+            "DataStore_Characters",
+            "DataStore_Containers",
+            "DataStore_Crafts",
+            "DataStore_Currencies",
+            "DataStore_Inventory",
+            "DataStore_Mails",
+            "DataStore_Pets",
+            "DataStore_Quests",
+            "DataStore_Reputations",
+            "DataStore_Skills",
+            "DataStore_Spells",
+            "DataStore_Stats",
+            "DataStore_Talents",
+            "GuildDKP",
+            "QDKP2",
+            "QDKPV2"
+          ],
+          "account_saved_variables": [
+            "ElvUI_GRMLanguage",
+            "GRM335DB",
+            "GRM335PersonalDB",
+            "MortoizeLocale_ElvUI_GRM"
+          ],
+          "character_saved_variables": [
+            "GRM335CharDB"
+          ]
+        },
+        "ElvUI_GRM_Documentation": {
+          "dependencies": [
+            "ElvUI_GRM"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Guildszemélyek, main/alt kapcsolatok, profilok, kérelmek, guildpolicy és védett guildműveletek gazdája.",
+      "module_responsibilities": "Store/Roster/Permissions/DataView: identitás és jog; Profile/ProfileScores/ObservationGate: megfigyelés és stabil profil; Requests/WhisperProvider: kérelmek; NoteSemantics/OfficerNote: ellenőrzött írás; Sync: scoped dokumentumcsere; Personal/DataStore/CharacterBridge adapterek: olvasás.",
+      "storage_semantics": "GRM335DB guildszintű rekordok/profiles/profilesV2/requestsV2/policy/audit; GRM335PersonalDB személyes nézet, GRM335CharDB karakterállapot. Native Guild Note/Officer Note a szerveren; helyi másolat nem írási ACK.",
+      "absence_and_takeover": "DataStore/Carbonite nélkül az érintett személyes adatnézet részleges, nincs idegen DB-írás. Más addon GRM hiányában nem gyárt main/alt identitást és nem vesz át profil- vagy note-írást. A shared snapshot fogyasztása nem igényel új inspectet."
+    },
+    "ElvUI_GuildDKP": {
+      "repository": "mortoize/GuildDKP-WOTLK",
+      "main_toc": "ElvUI_GuildDKP/ElvUI_GuildDKP.toc",
+      "roots": {
+        "ElvUI_GuildDKP": {
+          "dependencies": [
+            "ElvUI",
+            "ElvUI_GearLens"
+          ],
+          "optional_dependencies": [
+            "AtlasLoot",
+            "DBM-Core",
+            "ElvUI_GRM",
+            "ElvUI_InspectData",
+            "MerfinAtlasLoot",
+            "Skada"
+          ],
+          "account_saved_variables": [
+            "ElvUI_MortoizeGuildDKPDB"
+          ],
+          "character_saved_variables": [
+            "MortoizeLocale_ElvUI_GuildDKP"
+          ]
+        },
+        "ElvUI_GuildDKP_Documentation": {
+          "dependencies": [
+            "ElvUI_GuildDKP"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Raid/loot megfigyelés, licit/foglalás, pénzügyi döntés, visszaigazolt DKP-könyvelés és annak naplója.",
+      "module_responsibilities": "Runtime/Raid/Loot/History: helyi megfigyelés; BankResolver/Finance/OfficerNote: friss pénzügyi jogosultság és ACK; Bids/Reservations/Queries: saját folyamatok; BoundedComm/ConfigTransfer: szinkron; WhisperProvider: dkp parancs.",
+      "storage_semantics": "ElvUI_MortoizeGuildDKPDB: guild/bank, journal, loot/raid history, policy és outbox. Szerver Officer Note pénzügyi mezője az aktuális natív igazság; GRM-main és pénzügyi bank külön fogalom.",
+      "absence_and_takeover": "Opcionális GRM nélkül a natív roster/note és saját bankfeloldás működik korlátai szerint. RaidFails incidens nem indít automatikus DKP-büntetést. DBM hiányában megfigyelési fallback nem minősíthet bizonytalan végét biztos WIPE-nak. Pénzügyet más addon nem vesz át."
+    },
+    "ElvUI_InspectData": {
+      "repository": "mortoize/InspectData-WOTLK",
+      "main_toc": "ElvUI_InspectData/ElvUI_InspectData.toc",
+      "roots": {
+        "ElvUI_InspectData": {
+          "dependencies": [
+            "ElvUI"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [
+            "ElvUI_InspectDataDB",
+            "ElvUI_InspectDataLanguage",
+            "ElvUI_InspectDataReports",
+            "ElvUI_InspectDataSettings",
+            "MortoizeLocale_ElvUI_InspectData"
+          ],
+          "character_saved_variables": []
+        },
+        "ElvUI_InspectData_Documentation": {
+          "dependencies": [
+            "ElvUI_InspectData"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Közös inspect-szolgáltatás; natív sor, GUID-hoz kötött snapshot, frissesség és metric-tárolás.",
+      "module_responsibilities": "Core: Read/Commit/Request/WatchUnit/WatchTooltip, callbackek és metric provider; Reports: saját adatjelentés. A pontszámképlet nem itt lakik.",
+      "storage_semantics": "Snapshotok és GS/GLS metricrekordok: saját account DB guild/realm/karakter kulccsal; átmeneti group/self állapot RAM-ban. A locale/settings/reports külön saját táblák.",
+      "absence_and_takeover": "Hiányában a hard dependency-s GearLens és GRM nem töltődik be. Opcionális fogyasztó natív, bizonyítható mezőkre korlátozódik; nincs második inspect-sor vagy kitalált score."
+    },
+    "ElvUI_PlayerAlias": {
+      "repository": "mortoize/PlayerAlias-WOTLK",
+      "main_toc": "ElvUI_PlayerAlias/ElvUI_PlayerAlias.toc",
+      "roots": {
+        "ElvUI_PlayerAlias": {
+          "dependencies": [
+            "ElvUI"
+          ],
+          "optional_dependencies": [
+            "ElvUI_GRM",
+            "ElvUI_GearLens",
+            "ElvUI_InspectData"
+          ],
+          "account_saved_variables": [
+            "ElvUIPlayerAliasOverridesDB",
+            "ElvUI_PlayerAliasLanguage"
+          ],
+          "character_saved_variables": [
+            "ElvUIPlayerAliasDB"
+          ]
+        },
+        "ElvUI_PlayerAlias_Documentation": {
+          "dependencies": [
+            "ElvUI_PlayerAlias"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Megjelenített Character (Main) nevek és helyi aliasfelülbírálások.",
+      "module_responsibilities": "Névfeloldás és UI hookok; GRM/natív roster olvasó; beállítások és aliasmegjelenítés. Nem inspect- vagy pénzügyi szolgáltatás.",
+      "storage_semantics": "ElvUIPlayerAliasOverridesDB account override; ElvUIPlayerAliasDB karakterbeállítás/cache és saját nyelv. Alias nem módosít natív nevet, GUID-ot vagy bankazonosítót.",
+      "absence_and_takeover": "GRM nélkül csak ténylegesen feloldható natív/local alias; feloldhatatlan main helyett eredeti karakternév. Hiányában a valódi nevek maradnak; nincs feladatátvétel."
+    },
+    "RoleUISync": {
+      "repository": "mortoize/RoleUISync-WOTLK",
+      "main_toc": "RoleUISync/RoleUISync.toc",
+      "roots": {
+        "RoleUISync": {
+          "dependencies": [],
+          "optional_dependencies": [
+            "Carbonite",
+            "Cell",
+            "DBM-Core",
+            "DBM-StatusBarTimers",
+            "DataStore",
+            "DataStore_Characters",
+            "DeathRollMate",
+            "ElvUI",
+            "ElvUI_CarboniteRevisited",
+            "ElvUI_GRM",
+            "ElvUI_GearLens",
+            "ElvUI_GuildDKP",
+            "ElvUI_InspectData",
+            "ElvUI_PlayerAlias",
+            "MRT",
+            "MTR_WotLK_Visual_Plan",
+            "MerfinPlus",
+            "MerfinUI",
+            "MortoizeUISync",
+            "Mortoizes_Auctions",
+            "Mortoizes_RaidCooldowns",
+            "Mortoizes_RaidFails",
+            "Mortoizes_RaidHelper",
+            "Omen",
+            "ShadowedUnitFrames",
+            "Skada",
+            "WeakAuras"
+          ],
+          "account_saved_variables": [
+            "MortoizeLocale_RoleUISync",
+            "RoleUISyncDB"
+          ],
+          "character_saved_variables": [
+            "RoleUISyncCharDB"
+          ]
+        },
+        "RoleUISync_Documentation": {
+          "dependencies": [
+            "RoleUISync"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Szerepkörhöz kötött UI-beállítás és layout sablonok explicit capture/apply/recovery folyamata.",
+      "module_responsibilities": "Storage/Graph: megosztott referenciájú snapshot; adapterek: addononként engedélyezett display/preferences; bindings és WA geometria: külön védett tranzakció. Nem üzleti/raid/pénzügyi állapotmentő.",
+      "storage_semantics": "RoleUISyncDB account etalonok/előzmény/recovery, RoleUISyncCharDB karakter-szerepkör. Más addon beállítását kizárólag kijelölt adaptermezőkön keresztül kezeli.",
+      "absence_and_takeover": "Hiányzó céladapter/képesség no-op és jelzés, nincs addontelepítés. Hiányzó mezőgeneráció nem reseteli a célt. Hiányában a céladdon saját mentett profilja működik; a rendszer nem gyárt új etalont."
+    },
+    "DeathRollMate": {
+      "repository": "mortoize/DeathRollMate-WOTLK",
+      "main_toc": "DeathRollMate/DeathRollMate.toc",
+      "roots": {
+        "DeathRollMate": {
+          "dependencies": [
+            "ElvUI"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [
+            "DeathRollMateDB",
+            "MortoizeLocale_DeathRollMate"
+          ],
+          "character_saved_variables": []
+        },
+        "DeathRollMate_Documentation": {
+          "dependencies": [
+            "DeathRollMate"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Death Roll saját session, host authority, dobás és helyi elszámolás.",
+      "module_responsibilities": "Core/session/state: játékszabály és host; Communication: saját protokoll; UI/history/settlement: helyi felület és ellenőrzött folyamat.",
+      "storage_semantics": "DeathRollMateDB account session/history/settings. A settlement nem GuildDKP-journal és nem raidloot-könyvelés.",
+      "absence_and_takeover": "Másik kliens/host hiánya nem jogosít fel eredmény vagy fizetés kitalálására. Hiányában nincs Death Roll szolgáltatás, másik saját addon nem veszi át."
+    },
+    "Mortoizes_RaidFails": {
+      "repository": "mortoize/RaidFails-WOTLK",
+      "main_toc": "Mortoizes_RaidFails/Mortoizes_RaidFails.toc",
+      "roots": {
+        "Mortoizes_RaidFails": {
+          "dependencies": [],
+          "optional_dependencies": [
+            "DBM-Core",
+            "ElvUI",
+            "ElvUI_GuildDKP"
+          ],
+          "account_saved_variables": [
+            "MortoizeLocale_Mortoizes_RaidFails",
+            "MortoizesRaidFailsDB"
+          ],
+          "character_saved_variables": [
+            "MortoizesRaidFailsCharDB"
+          ]
+        },
+        "Mortoizes_RaidFails_EyeOfEternity": {
+          "dependencies": [
+            "Mortoizes_RaidFails"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidFails_ICC": {
+          "dependencies": [
+            "Mortoizes_RaidFails"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidFails_Naxxramas": {
+          "dependencies": [
+            "Mortoizes_RaidFails"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidFails_ObsidianSanctum": {
+          "dependencies": [
+            "Mortoizes_RaidFails"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidFails_Onyxia": {
+          "dependencies": [
+            "Mortoizes_RaidFails"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidFails_RubySanctum": {
+          "dependencies": [
+            "Mortoizes_RaidFails"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidFails_TrialOfTheCrusader": {
+          "dependencies": [
+            "Mortoizes_RaidFails"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidFails_Ulduar": {
+          "dependencies": [
+            "Mortoizes_RaidFails"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidFails_VaultOfArchavon": {
+          "dependencies": [
+            "Mortoizes_RaidFails"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidFails_Documentation": {
+          "dependencies": [
+            "Mortoizes_RaidFails"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Boss/pull bizonyíték, szabálydetektálás, incidens, korrekció és kézi felülvizsgálat.",
+      "module_responsibilities": "Engine/Rules/Review: pull és incidensmodell; Catalog/9 Raid.lua csomag: boss-regisztráció; StorageCodec: saját history tömörítés; Runtime: események; externalIncidents API2: MRC eredmény revízióval.",
+      "storage_semantics": "MortoizesRaidFailsDB account runs/history/current/serial; MortoizesRaidFailsCharDB karakterbeállítás. Megfigyelés, UNKNOWN és igazolt MISSED elkülönül.",
+      "absence_and_takeover": "Hiányzó vagy inkompatibilis raid packnál nincs érvényes detektálás; látható hiba, nem üres siker. MRC hiányában saját boss-szabályok működhetnek, cooldown-incidens nincs. GuildDKP hiánya nem akadályozhat bizonyítékrögzítést; pénzügyi settlement nincs."
+    },
+    "Mortoizes_RaidCooldowns": {
+      "repository": "mortoize/RaidCooldowns-WOTLK",
+      "main_toc": "Mortoizes_RaidCooldowns/Mortoizes_RaidCooldowns.toc",
+      "roots": {
+        "Mortoizes_RaidCooldowns": {
+          "dependencies": [
+            "DBM-Core",
+            "ElvUI"
+          ],
+          "optional_dependencies": [
+            "ElvUI_GRM",
+            "ElvUI_InspectData",
+            "Mortoizes_RaidFails",
+            "PallyPower"
+          ],
+          "account_saved_variables": [
+            "MortoizesRaidCooldownsAccountDB"
+          ],
+          "character_saved_variables": [
+            "MortoizeLocale_Mortoizes_RaidCooldowns",
+            "MortoizesRaidCooldownsDB"
+          ]
+        },
+        "Mortoizes_RaidCooldowns_AQ20": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_AQ40": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_AhnKahet": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_AzjolNerub": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_BWL": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_BlackTemple": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_DrakTharon": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_EOE": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_ForgeofSouls": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_Gruul": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_Gundrak": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_HallsOfLightning": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_HallsOfReflection": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_HallsOfStone": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_Hyjal": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_ICC": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_Karazhan": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_MC": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_Magtheridon": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_NAXX": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_ONY": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_OS": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_OldStratholme": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_PitofSaron": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_RS": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_Serpentshrine": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_Sunwell": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_TOC": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_TheEye": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_TheNexus": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_TheOculus": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_TrialoftheChampion": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_ULDUAR": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_UtgardeKeep": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_UtgardePinnacle": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_VOA": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_VioletHold": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_Visual": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [
+            "MortoizesRaidCooldownsVisualDB",
+            "VMRT_VICC",
+            "VMTR_WotLK_Visual_Plan"
+          ],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_ZG": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_ZulAman": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        },
+        "Mortoizes_RaidCooldowns_Documentation": {
+          "dependencies": [
+            "Mortoizes_RaidCooldowns"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Raid/Party cooldown-feladatok, koordinátor, Premade, Ready Check válaszablak, native pull/break és Visual Plan.",
+      "module_responsibilities": "Runtime/AssignmentSync/Comm: aktív feladat és revision/epoch; encounter adatmodulok: boss-szabályok; ReadyBuffs/RaidTools: Ready Check és DBM timer; FailsBridge: bizonyíték-export; PaladinProtocol: natív vagy privát PLPWR adapter; Visual: régi visual-adatok gazdája.",
+      "storage_semantics": "MortoizesRaidCooldownsAccountDB account Premade; MortoizesRaidCooldownsDB karakterbeállítás/policy/history; Visual modul saját TOC-SV táblái. Aktív koordináció és visszajelzések RAM-ban is élnek.",
+      "absence_and_takeover": "ElvUI vagy DBM-Core hiányában hard dependency miatt nem töltődik be. RaidFails hiányában saját encounter/feladat marad, nincs incidensexport. PallyPower hiányában meglévő privát PLPWR adapter; visszatérő natív PallyPower elsőbbséget kap, globálját nem gyártjuk. GRM nélkül nincs kitalált main-kapcsolat."
+    },
+    "Mortoizes_Auctions": {
+      "repository": "mortoize/Auctions-WOTLK",
+      "main_toc": "Mortoizes_Auctions/Mortoizes_Auctions.toc",
+      "roots": {
+        "Mortoizes_Auctions": {
+          "dependencies": [
+            "ElvUI"
+          ],
+          "optional_dependencies": [
+            "Bagnon_Forever",
+            "ElvUI_CarboniteRevisited",
+            "Skillet"
+          ],
+          "account_saved_variables": [
+            "MortoizeLocale_Mortoizes_Auctions",
+            "MortoizesAuctionsDB"
+          ],
+          "character_saved_variables": []
+        },
+        "Mortoizes_Auctions_Documentation": {
+          "dependencies": [
+            "Mortoizes_Auctions"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Natív AH, shopping/posting, piaci megfigyelés és korlátos saját ledger.",
+      "module_responsibilities": "Natív AH query/scan/posting; shopping és piaci history; mail/ledger és saját UI; opcionális bag/craft/Carbonite adapterek.",
+      "storage_semantics": "MortoizesAuctionsDB account piaci rekordok/ledger/settings. A személyes AH-ledger nem DKP, nem más addon bankkönyve.",
+      "absence_and_takeover": "Hiányzó opcionális tároló/craft provider mezője ismeretlen, nincs kitalált készlet. Natív AH-hozzáférés feltétel; hiányában nincs háttérből aukciózás. Más addon nem veszi át a kereskedést."
+    },
+    "Mortoizes_RaidHelper": {
+      "repository": "mortoize/RaidHelper-WOTLK",
+      "main_toc": "Mortoizes_RaidHelper/Mortoizes_RaidHelper.toc",
+      "roots": {
+        "Mortoizes_RaidHelper": {
+          "dependencies": [
+            "ElvUI"
+          ],
+          "optional_dependencies": [
+            "ElvUI_CarboniteRevisited",
+            "ElvUI_GRM",
+            "ElvUI_GearLens",
+            "ElvUI_InspectData",
+            "Mortoizes_RaidCooldowns"
+          ],
+          "account_saved_variables": [
+            "MortoizesRaidHelperDB"
+          ],
+          "character_saved_variables": [
+            "MortoizeLocale_Mortoizes_RaidHelper",
+            "MortoizesRaidHelperCharDB"
+          ]
+        },
+        "Mortoizes_RaidHelper_Documentation": {
+          "dependencies": [
+            "Mortoizes_RaidHelper"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Guild Calendar, raidjelentkezések, main-first tervezés és explicit comp publikálás.",
+      "module_responsibilities": "Calendar/event/signup/planner: saját workflow; Protocol/Transport: MRH2; GRM/score/Quest olvasók; MRC bridge: jóváhagyott összetétel átadása.",
+      "storage_semantics": "MortoizesRaidHelperDB account guildesemény/terv/állapot; MortoizesRaidHelperCharDB karakterhelyi beállítás. Natív Calendar szerveradat és helyi draft elkülönül.",
+      "absence_and_takeover": "GRM hiányában tényleges karakterrel tervez, nem feltételezett mainnel. MRC hiányában nincs comp-átadás, a saját terv megmarad. Publikálás vagy későbbi rosterzaj nem indíthat önkényes invite/rearrange hurkot."
+    },
+    "Mortoizes_AutoFlood": {
+      "repository": "mortoize/AutoFlood-WOTLK",
+      "main_toc": "Mortoizes_AutoFlood/Mortoizes_AutoFlood.toc",
+      "roots": {
+        "Mortoizes_AutoFlood": {
+          "dependencies": [
+            "ElvUI"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [
+            "MortoizeLocale_Mortoizes_AutoFlood",
+            "MortoizesAutoFloodDB"
+          ],
+          "character_saved_variables": [
+            "MortoizesAutoFloodCharDB"
+          ]
+        },
+        "Mortoizes_AutoFlood_Documentation": {
+          "dependencies": [
+            "Mortoizes_AutoFlood"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Egy kiválasztott chatüzenet/cél explicit, ütemezett küldése.",
+      "module_responsibilities": "Core/Runtime: aktív snapshot és dispatch; Templates: mentett szöveg; ControlPanel: állapot; Options: draft és Apply. Nem közös addon-message transport és nem whisper router.",
+      "storage_semantics": "MortoizesAutoFloodDB account; MortoizesAutoFloodCharDB karakterhelyi sablon/beállítás. Aktív futás csak RAM, reloadkor Stop.",
+      "absence_and_takeover": "Hiányzó célcsatornánál várakozás; nincs Say-fallback, auto-join vagy pótló burst. Más addon whisper/invite/finance feladatát nem veszi át."
+    },
+    "Mortoizes_WhisperHelper": {
+      "repository": "mortoize/WhisperHelper-WOTLK",
+      "main_toc": "Mortoizes_WhisperHelper/Mortoizes_WhisperHelper.toc",
+      "roots": {
+        "Mortoizes_WhisperHelper": {
+          "dependencies": [
+            "ElvUI"
+          ],
+          "optional_dependencies": [
+            "Cell",
+            "DBM-Core"
+          ],
+          "account_saved_variables": [],
+          "character_saved_variables": [
+            "MortoizeLocale_Mortoizes_WhisperHelper",
+            "MortoizesWhisperHelperDB"
+          ]
+        },
+        "Mortoizes_WhisperHelper_Documentation": {
+          "dependencies": [
+            "Mortoizes_WhisperHelper"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Közös whisperparancs-katalógus, súgó, előnézet és saját helyi konfiguráció.",
+      "module_responsibilities": "LibMortoizeWhisper: egy közös registry/parser/throttle/router; Core/External/Options: állapot és ElvUI felület. dkp/grm/invite provider a saját üzleti addonban regisztrál.",
+      "storage_semantics": "MortoizesWhisperHelperDB és locale karakterhelyi; registry/queue RAM. Kérelem nem itt, hanem az üzleti provider saját tárában keletkezik.",
+      "absence_and_takeover": "Önálló Helper hiányában a GuildDKP/GRM/MRC embedded példányai ugyanazt a könyvtárat működtetik. Hiányzó GRM providerhez nincs DKP-fallback. Korlátozott jog/roster readiness nem azonos a hiányzó addonnal; ezt az UI-nak is el kell különítenie."
+    },
+    "MortoizeStabilityMonitor": {
+      "repository": "mortoize/StabilityMonitor-WOTLK",
+      "main_toc": "MortoizeStabilityMonitor/MortoizeStabilityMonitor.toc",
+      "roots": {
+        "MortoizeStabilityMonitor": {
+          "dependencies": [],
+          "optional_dependencies": [],
+          "account_saved_variables": [
+            "MortoizeLocale_MortoizeStabilityMonitor",
+            "MortoizeStabilityMonitorDB"
+          ],
+          "character_saved_variables": []
+        },
+        "MortoizeStabilityMonitor_Documentation": {
+          "dependencies": [
+            "MortoizeStabilityMonitor"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Opt-in diagnosztika: frame gap, fázis és ténylegesen kiválasztott könyvtárváltozat megfigyelése.",
+      "module_responsibilities": "Runtime sampling és Libraries capability probe; saját bounded log/counter és export. Nem scheduler, nem feladatgazda.",
+      "storage_semantics": "MortoizeStabilityMonitorDB account, korlátos saját diagnosztika. Nem nyers korlátlan raidlog és nem idegen adatbázis.",
+      "absence_and_takeover": "Hiányában az összes üzleti addon működik; diagnosztika egyszerűen nincs. Opcionális library-probe hiánya nem módosíthatja a vizsgált könyvtár workerét."
+    },
+    "DataStore-WOTLK": {
+      "repository": "mortoize/DataStore-WOTLK",
+      "main_toc": "DataStore/DataStore.toc",
+      "roots": {
+        "DataStore": {
+          "dependencies": [],
+          "optional_dependencies": [
+            "Ace3",
+            "LibAboutPanel"
+          ],
+          "account_saved_variables": [
+            "DataStoreDB",
+            "MortoizeLocale_DataStore_WOTLK"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Achievements": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_AchievementsDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Auctions": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_AuctionsDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Characters": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_CharactersDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Containers": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_ContainersDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Crafts": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_CraftsDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Currencies": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_CurrenciesDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Inventory": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_InventoryDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Mails": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_MailsDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Pets": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_PetsDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Quests": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_QuestsDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Reputations": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_ReputationsDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Skills": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_SkillsDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Spells": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_SpellsDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Stats": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_StatsDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore_Talents": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [
+            "Ace3"
+          ],
+          "account_saved_variables": [
+            "DataStore_TalentsDB",
+            "DataStore_TalentsRefDB"
+          ],
+          "character_saved_variables": []
+        },
+        "DataStore-WOTLK_Documentation": {
+          "dependencies": [
+            "DataStore"
+          ],
+          "optional_dependencies": [],
+          "account_saved_variables": [],
+          "character_saved_variables": []
+        }
+      },
+      "responsibility": "Saját karbantartású, upstream eredetű original-WotLK karakteradat-provider csomag, Altoholic nélkül.",
+      "module_responsibilities": "DataStore core: modulregistry/API/guild comm; 15 DataStore_* modul: achievements/auctions/characters/containers/crafts/currencies/inventory/mails/pets/quests/reputations/skills/spells/stats/talents.",
+      "storage_semantics": "DataStoreDB + modulonként saját account DB (pontos név a root-táblában); account/realm/character kulcsok. A GRM személyes nézete csak publikált API-n keresztül olvas.",
+      "absence_and_takeover": "Egy hiányzó modul csak a saját adatterületét teszi elérhetetlenné. GRM nem indít helyette offline karakter-szkennelést, nem ír DS-táblába. Altoholic nem aktív és nem telepítendő vissza."
+    }
+  },
+  "acceptance": {
+    "actual_installer_payloads": true,
+    "missing_or_failed_tests_block": true,
+    "no_implicit_owner_takeover": true,
+    "cached_metric_intake_must_not_request_another_inspect": true,
+    "live_native_acceptance_separate": true,
+    "architecture_update_required_for_storage_api_protocol_dependency_or_ownership_change": true,
+    "optional_partner_absence_and_return_must_be_exercised_for_changed_routes": true,
+    "one_writer_per_domain_with_explicit_adapters": true,
+    "external_full_addon_audit_is_not_the_scope": true,
+    "release_selection": "candidate affected contracts only; complete audit is separate",
+    "compatibility": "API/capability/data schemas, never equal addon release labels",
+    "artifact_hashes": "reproducible test provenance only; not runtime version requirements"
+  },
+  "scope": "16 own maintained products, their addon roots/modules and embedded shared libraries. External addons are boundaries only.",
+  "observed_at": "2026-12-09",
+  "communication_edges": [
+    {
+      "from": "ElvUI_GearLens",
+      "to": "ElvUI_InspectData",
+      "transport": "helyi API/callback",
+      "contract": "Request/WatchUnit/Read, RegisterMetricProvider és SetMetric; snapshot/signature/formulaVersion alapján külön GS és GLS"
+    },
+    {
+      "from": "ElvUI_GRM",
+      "to": "ElvUI_InspectData",
+      "transport": "helyi callback/olvasás",
+      "contract": "UPDATE/METRIC/PROFESSIONS/REPORTED; releváns guild/GUID és friss, teljes snapshot; kész adatnál nincs új inspect"
+    },
+    {
+      "from": "ElvUI_GRM",
+      "to": "ElvUI_GearLens",
+      "transport": "helyi értékelő API",
+      "contract": "ProfileScores/upgrade/score olvasás, nem saját képlet"
+    },
+    {
+      "from": "ElvUI_GRM",
+      "to": "DataStore-WOTLK",
+      "transport": "helyi readonly API",
+      "contract": "személyes karakter-adatnézet és célzott invalidálás, nincs providerírás"
+    },
+    {
+      "from": "ElvUI_GRM",
+      "to": "ElvUI_CarboniteRevisited",
+      "transport": "CharacterBridge API1/callback",
+      "contract": "kész DB-generáció, karakter/Quest olvasás és explicit current-player navigáció"
+    },
+    {
+      "from": "ElvUI_PlayerAlias",
+      "to": "ElvUI_GRM",
+      "transport": "readonly identitás",
+      "contract": "main/alt megjelenítés; GUID/natív név nem cserélhető üzleti műveletben"
+    },
+    {
+      "from": "ElvUI_GuildDKP",
+      "to": "ElvUI_GRM",
+      "transport": "readonly/ellenőrzött note adapter",
+      "contract": "main/note context megfigyelés; pénzügyi döntés és native Officer Note ACK továbbra DKP-feladat"
+    },
+    {
+      "from": "ElvUI_GuildDKP",
+      "to": "ElvUI_GearLens",
+      "transport": "readonly értékelő",
+      "contract": "score/loot UI, nem pénzügyi bankazonosító"
+    },
+    {
+      "from": "Mortoizes_RaidCooldowns",
+      "to": "ElvUI_InspectData",
+      "transport": "opcionális readonly API",
+      "contract": "group snapshot/képesség, nincs második inspect-sor"
+    },
+    {
+      "from": "Mortoizes_RaidCooldowns",
+      "to": "ElvUI_GRM",
+      "transport": "opcionális readonly identitás",
+      "contract": "Premade/roster main-alt kontextus"
+    },
+    {
+      "from": "Mortoizes_RaidCooldowns",
+      "to": "Mortoizes_RaidFails",
+      "transport": "externalIncidents API2",
+      "contract": "GetCapabilities/GetEncounterSnapshot/RegisterIncidentSource/PublishExternalIncident; azonos pullId/GUID/epoch, monoton revision és korrekció"
+    },
+    {
+      "from": "Mortoizes_RaidHelper",
+      "to": "Mortoizes_RaidCooldowns",
+      "transport": "explicit helyi comp bridge",
+      "contract": "jóváhagyott terv átadása; saját terv és futó csoport elkülönítve"
+    },
+    {
+      "from": "Mortoizes_RaidHelper",
+      "to": "ElvUI_GRM",
+      "transport": "readonly identitás/profil",
+      "contract": "main-first jelentkezés és terv, nincs GRM-adatírás"
+    },
+    {
+      "from": "Mortoizes_RaidHelper",
+      "to": "ElvUI_GearLens",
+      "transport": "readonly score",
+      "contract": "tervezési nézet; ismeretlen adat nem nulla"
+    },
+    {
+      "from": "Mortoizes_RaidHelper",
+      "to": "ElvUI_InspectData",
+      "transport": "opcionális readonly snapshot",
+      "contract": "a tervezéshez elérhető tényleges adat"
+    },
+    {
+      "from": "Mortoizes_RaidHelper",
+      "to": "ElvUI_CarboniteRevisited",
+      "transport": "opcionális olvasó bridge",
+      "contract": "kész adatok megjelenítése"
+    },
+    {
+      "from": "Mortoizes_Auctions",
+      "to": "ElvUI_CarboniteRevisited",
+      "transport": "opcionális adapter",
+      "contract": "saját AH-folyamat kiegészítő adatai; nincs map/Quest-feladatátvétel"
+    },
+    {
+      "from": "RoleUISync",
+      "to": "saját támogatott addonadapterek",
+      "transport": "explicit capture/apply",
+      "contract": "csak adapter által engedélyezett display/preferences/layout; nincs bank/journal/request/policy/premade-live állapotátvétel"
+    },
+    {
+      "from": "Mortoizes_WhisperHelper",
+      "to": "GuildDKP/GRM/MRC embedded providerek",
+      "transport": "LibStub registry/CHAT_MSG_WHISPER",
+      "contract": "egy parser és válaszút, dkp/grm/invite névtér; request a provider saját store-jába kerül"
+    },
+    {
+      "from": "MortoizeStabilityMonitor",
+      "to": "saját addonok/könyvtárak",
+      "transport": "opcionális megfigyelés",
+      "contract": "bounded diagnosztika, nincs üzleti tulajdon"
+    }
+  ],
+  "external_boundaries": {
+    "ElvUI": "Natív fork UI/profil/font/skin; hard dependencyt tiszteletben tartjuk. A plugin mező az ElvDB-ben is lakhat, TOC-SV hiánya nem jelent RAM-only működést.",
+    "DBM-Core/Cell/Merfin": "DBM encounter/pull/break; Cell frame/ready UI; Merfin lootkatalógus/media/WA API. Saját MRC és külső Cell ablak külön felület; az egyik nem bizonyítja a másikat.",
+    "WeakAuras/LibGetFrame": "WA trigger/aura a WA-é; RUIS csak engedélyezett geometria. Védett embedded LGF fájlt/worker-t nem cserélünk vakon; kiválasztott LibStub minor és életciklus számít.",
+    "PallyPower": "Jelenleg nincs külön telepített mappája; MRC privát PLPWR adapter megengedett. Ha elérhető, natív PallyPower elsőbbséget kap.",
+    "Skada/native server": "Skada harci teljesítmény provider; a szerver roster/jog/note/loot/Calendar/AH tényforrás. Lokális cache és timeout nem szerver ACK."
+  },
+  "runtime_contracts": {
+    "InspectData": {
+      "api": 3,
+      "metricPipeline": 1
+    },
+    "WhisperProvider": {
+      "api": 1
+    },
+    "RaidFailsPack": {
+      "api": 1,
+      "legacy_without_api": 1,
+      "catalog_validation": true
+    },
+    "GRMSharedObservation": {
+      "api": 1,
+      "maximum_snapshot_age_seconds": 30,
+      "active_build_only": true,
+      "native_inspect_talents_read": false
+    }
+  }
+}

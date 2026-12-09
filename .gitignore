@@ -195,3 +195,19 @@
 !/Source/DeathRollMate_Documentation/
 !/Source/DeathRollMate_Documentation/DeathRollMate_Documentation.toc
 !/Source/DeathRollMate_Documentation/GuideData.lua
+!/Development/test_terminology_layout.py
+# Required own-addon interoperability inputs.
+!/Development/
+!/Development/IntegrationFixtures/
+!/Development/integration_contracts.py
+!/Development/release_integration.py
+!/Development/test_release_integration_gate.py
+!/Development/integration-lock.json
+!/Development/integration-architecture.json
+!/Development/regression.py
+!/Development/publication.py
+!/Development/publish_release.py
+!/Development/IntegrationFixtures/integration_libstub.lua
+!/Development/IntegrationFixtures/integration_mrc335.lua
+!/Development/IntegrationFixtures/integration_profiles335.lua
+!/Development/IntegrationFixtures/integration_whisper335.lua

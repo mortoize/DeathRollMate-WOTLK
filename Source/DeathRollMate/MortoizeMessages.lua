@@ -1,5 +1,6 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local L=_G["DeathRollMate_DocumentationLocale"]
+L.reviewedHungarian={["A_TARGET_PARTY_S_RAID_A_MEGH_V_C_MZETTJEIT_V_LASZTJA_F73F00CA"]=true}
 local factories={}
 setmetatable(L.catalogs,{__index=function(t,code)
  local build=factories[code];if not build then return end
@@ -246,7 +247,7 @@ factories["huHU"]=function()return {
  ["APPEARANCE_AND_MOVERS_48A361E6"]="Megjelenés és mozgatás",
  ["AUTOMATIC_D461A493"]="Automatikus",
  ["A_DR_CONFIG_PARANCCSAL_LL_TSD_BE_A_J_T_KM_DOT_A_DOB_CA750D4B"]="Új játék után az első érvényes dobásig nincs időkorlát. A Meghívás gomb elküldi a feltételeket. A játékos elfogadja, és szükség esetén megvárja a host jóváhagyását.",
- ["A_TARGET_PARTY_S_RAID_A_MEGH_V_C_MZETTJEIT_V_LASZTJA_F73F00CA"]="Elfogadás előtt a meghívó nem írja át a helyi szabályokat. A kérelemhez host-jóváhagyás kellhet. A belépés soha nem indítja újra a köridőt.",
+ ["A_TARGET_PARTY_S_RAID_A_MEGH_V_C_MZETTJEIT_V_LASZTJA_F73F00CA"]="A Target, Party és Raid a meghívottakat választja ki. A kézi rollok megfigyelési köre külön beállítás. A látható roll rendszerüzenet; az eredeti Say-csatornát nem igazolja. Távolságellenőrzéshez ismert unit token szükséges.",
  ["A_T_TET_J_T_K_EL_TT_LL_TSD_BE_AZ_SSZES_TETT_LIMIT_10_1D5AC800"]="Reverse/Pot esetén minden másik játékos egy tétet fizet a nyertesnek. Classic/Loser pays esetén a vesztes minden túlélőnek egy tétet fizet. A Pot és a Winner takes azonos átutalási listát is adhat; a kijelzett képlet az irányadó.",
  ["BETS_AND_SETTLEMENT_F2950D88"]="Tétek és elszámolás",
  ["BET_OFF_A909E33B"]="Tét nélkül",
@@ -2495,6 +2496,7 @@ L.sourceIndex={
  ["/dr vagy /deathroll: játékablak megjelenítése/elrejtése. /dr config: ElvUI beállítások. /dr help: ez az olvasó. Minimap: bal játék, jobb beállítások, középső elszámolás; húzás helyez, ha nem dokkolt."]="DR_VAGY_DEATHROLL_J_T_KABLAK_MEGJELEN_T_SE_ELREJT_SE_880100CA",
  ["/dr, /dr config, /dr help, /dr new 1000, /dr roll, /dr invite, /dr join, /dr settlement, /dr restore"]="DR_DR_CONFIG_DR_HELP_DR_NEW_1000_DR_ROLL_DR_INVITE_D_4C567A88",
  ["A /dr config paranccsal állítsd be a játékmódot, a dobástartományt, a köridőt és a tétet a játék előtt."]="A_DR_CONFIG_PARANCCSAL_LL_TSD_BE_A_J_T_KM_DOT_A_DOB_CA750D4B",
+ ["A Target, Party és Raid a meghívottakat választja ki. A kézi rollok megfigyelési köre külön beállítás. A látható roll rendszerüzenet; az eredeti Say-csatornát nem igazolja. Távolságellenőrzéshez ismert unit token szükséges."]="A_TARGET_PARTY_S_RAID_A_MEGH_V_C_MZETTJEIT_V_LASZTJA_F73F00CA",
  ["A Target, Party és Raid a meghívó címzettjeit választja ki. A kézi dobások figyelési köre külön beállítás. A látható dobás rendszerüzenet; nem bizonyítja az eredeti Say csatornát. A közelség ellenőrzéséhez ismert unit token kell."]="A_TARGET_PARTY_S_RAID_A_MEGH_V_C_MZETTJEIT_V_LASZTJA_F73F00CA",
  ["A belépés nem indítja el és nem indítja újra a visszaszámlálást."]="JOINING_DOES_NOT_START_OR_RESTART_THE_COUNTDOWN_73CB4634",
  ["A bent maradt játékosok a kezdő maximumról folytatják."]="SURVIVORS_RESTART_AT_THE_INITIAL_MAXIMUM_9B281E9A",

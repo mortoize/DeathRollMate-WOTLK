@@ -6,7 +6,7 @@ if not A then return end
 L.legacySelection=function()return DeathRollMateDB and DeathRollMateDB.language end
 L.rootKey="deathRollMate";L.helpKey="help"
 L.standalone=false
-L.title=A.title or A.DisplayName or A.Name or ADDON
+L.title="|cff76b8e7Mortoize's|r |cffd7b56dDeathRoll Mate|r"
 A.DocumentationLocale=L
 local function text(en,hu,language)return L:Text(en,hu,language)end
 local function branch()return L:Language()=="huHU"and"hu"or"en"end

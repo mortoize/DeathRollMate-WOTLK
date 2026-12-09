@@ -9,3 +9,5 @@ Source/** -text
 *.ttf binary
 *.ogg binary
 *.wav binary
+# Exact publication input bytes: no platform newline conversion.
+* -text

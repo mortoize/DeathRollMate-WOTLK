@@ -2,7 +2,7 @@
 
 # Mortoize's DeathRoll Mate
 
-[![CI](https://github.com/mortoize/DeathRollMate-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/DeathRollMate-WOTLK/actions/workflows/ci.yml) [![RC release](https://img.shields.io/github/v/release/mortoize/DeathRollMate-WOTLK?include_prereleases&sort=semver&label=release&style=flat)](https://github.com/mortoize/DeathRollMate-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)
+[![CI](https://github.com/mortoize/DeathRollMate-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/DeathRollMate-WOTLK/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/mortoize/DeathRollMate-WOTLK?label=release&style=flat)](https://github.com/mortoize/DeathRollMate-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)
 
 [![GitHub issues](https://img.shields.io/github/issues/mortoize/DeathRollMate-WOTLK?style=flat)](https://github.com/mortoize/DeathRollMate-WOTLK/issues) [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-support-ffdd00?style=flat&logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/mortoize)
 
@@ -14,7 +14,7 @@
 
 **Organize Death Roll games, invitations and recovery through an ElvUI-integrated game panel.**
 
-[Download RC](https://github.com/mortoize/DeathRollMate-WOTLK/releases/download/v2.2.0-RC5/DeathRollMate-WOTLK-2.2.0-RC5.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/DeathRollMate-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
+[Download](https://github.com/mortoize/DeathRollMate-WOTLK/releases/download/v2.2.1/DeathRollMate-WOTLK-2.2.1.zip) · [Documentation](docs/README.md) · [Report an issue](https://github.com/mortoize/DeathRollMate-WOTLK/issues) · [Support development](https://buymeacoffee.com/mortoize)
 
 [Features](#features) · [Quick start](#quick-start) · [Install](#install-and-update) · [Languages](#documentation-and-languages) · [Help](#help-and-support)
 
@@ -39,9 +39,9 @@
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
 
 <!-- installer-download:start -->
-**Download the installable ZIP:** [DeathRollMate-WOTLK-2.2.0-RC5.zip](https://github.com/mortoize/DeathRollMate-WOTLK/releases/download/v2.2.0-RC5/DeathRollMate-WOTLK-2.2.0-RC5.zip)
+**Download the installable ZIP:** [DeathRollMate-WOTLK-2.2.1.zip](https://github.com/mortoize/DeathRollMate-WOTLK/releases/download/v2.2.1/DeathRollMate-WOTLK-2.2.1.zip)
 
-Current version: **2.2.0-RC5** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/DeathRollMate-WOTLK/releases/tag/v2.2.0-RC5). Use this installer; GitHub's automatic **Source code (zip)** archive is the development checkout.
+Current version: **2.2.1** — stable release. [Release notes and SHA256 checksums](https://github.com/mortoize/DeathRollMate-WOTLK/releases/tag/v2.2.1). Use this installer; GitHub's automatic **Source code (zip)** archive is the development checkout.
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.
@@ -52,6 +52,7 @@ Required dependencies: **ElvUI**. Install their matching original-WotLK versions
 <summary>Included addon folders</summary>
 
 - `DeathRollMate`
+- `DeathRollMate_Documentation`
 
 </details>
 
@@ -85,7 +86,3 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-### Local performance RC 2.2.0-RC6
-
-This local candidate is not published to GitHub. Install every folder from the installer ZIP, including the optional `DeathRollMate_Documentation` folder. Help content loads on first reading; chapter names remain available in the ElvUI tree. All ten languages and saved choices are preserved. Keep existing WTF/SavedVariables. A full client restart discovers the added data folders. Offline checks do not replace native client acceptance.

@@ -7,6 +7,7 @@ Fermez complètement WoW. Extrayez tous les dossiers ci-dessous directement dans
 Dossiers des addons:
 
 - `DeathRollMate`
+- `DeathRollMate_Documentation`
 
 Sauvegardez SavedVariables avec le client fermé avant une mise à jour.  Principales variables stockées : DeathRollMateDB. Préserver les dossiers des modules et les anciens paramètres; ne pas écraser WTF avec les fichiers de quelqu'un d'autre.
 

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "purpose": "Apply the reviewed WotLK fractional DBM pull fix while preserving the original Cell timer validation.",
+  "replacements": [
+    {
+      "old": "local function Start(sec, sendToChat)\n    isPullTickerRunning = true",
+      "new": "local function Start(sec, sendToChat)\n    -- DBM may send fractional remaining seconds; the display and finite ticker share one integer.\n    sec = math.ceil(sec)\n    isPullTickerRunning = true"
+    }
+  ],
+  "line_endings": "crlf"
+}

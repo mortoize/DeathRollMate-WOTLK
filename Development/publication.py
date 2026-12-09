@@ -113,9 +113,10 @@ def validate_publication(repo=REPO):
 
 def ci(repo=REPO):
     validate_publication(repo);config=load_config(repo)
-    for command in config.get('tests',[]):
-        subprocess.run([sys.executable,'-X','utf8','-B',*command],cwd=repo,check=True)
-    result=build(repo);print(json.dumps({'version':result['version'],'files':len(result['files']),'sha256':result['sha256']},indent=2))
+    from release_integration import attach_evidence
+    from regression import run
+    run(repo,config)
+    result=build(repo);attach_evidence(result,repo/'dist');print(json.dumps({'version':result['version'],'files':len(result['files']),'sha256':result['sha256']},indent=2))
 
 def dependencies(repo=REPO):
     config=load_config(repo)

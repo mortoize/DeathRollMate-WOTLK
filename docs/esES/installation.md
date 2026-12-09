@@ -7,6 +7,7 @@ Cierra WoW por completo. Extrae todas las carpetas indicadas abajo directamente 
 Carpetas de los addons:
 
 - `DeathRollMate`
+- `DeathRollMate_Documentation`
 
 Retrocede GuardarVariables con el cliente cerrado antes de una actualización. Principales variables almacenadas: DeathRollMateDB. Preserve carpetas de módulos y configuraciones antiguas; no sobreescribir WTF con los archivos de otra persona.
 

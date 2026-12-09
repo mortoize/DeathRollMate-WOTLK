@@ -24,7 +24,8 @@ jobs:
           python-version: '3.13'
       - run: python -m pip install -r Development/DeathRollMate/requirements-ci.txt
       - run: python Development/DeathRollMate/Development/publication.py dependencies
-      - run: python Development/DeathRollMate/Development/publication.py ci
+      - name: Required interoperability and release checks
+        run: python Development/DeathRollMate/Development/publication.py ci
       - run: git -C Development/DeathRollMate diff --exit-code
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

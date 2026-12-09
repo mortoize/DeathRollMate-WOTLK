@@ -1,8 +1,8 @@
 {
   "addon": "DeathRollMate",
   "repository": "mortoize/DeathRollMate-WOTLK",
-  "version": "2.2.0-RC6",
-  "previous_version": "2.2.0-RC5",
+  "version": "2.2.1",
+  "previous_version": "2.2.0-RC7",
   "roots": [
     "DeathRollMate",
     "DeathRollMate_Documentation"
@@ -145,6 +145,15 @@
   },
   "tests": [
     [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_release_integration_gate.py"
+    ],
+    [
       "Development/localization.py",
       "--check"
     ],
@@ -195,10 +204,36 @@
       "Development",
       "-p",
       "test_reconnect_budget.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_terminology_layout.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_design_identity.py"
     ]
   ],
   "ci_dependencies": [],
   "dependency_addons": [],
-  "release_notes": "Local performance RC, 2026-12-07. Not published to GitHub.\n\nBounded, deduplicated reconnect roster/history streams; target/session/epoch/revision checks, packet and byte windows without catch-up; deadlines encoded at actual send time. Existing control-message protocol remains compatible.\n\nCold startup retains help chapter metadata; complete help bodies load on first read from an optional addon. All ten languages, saved choices, search and EC help remain supported. Message tables instantiate only on first access per locale. Keep all installer folders together.\n\nOriginal WoW3.3.5a/build12340/Lua5.1. Offline regression proof is separate from native FPS/disconnect acceptance. SavedVariables schemas and financial/alias/role ownership remain unchanged.",
-  "previous_local_candidate": "2.2.0-RC2"
+  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "previous_local_candidate": "2.2.0-RC2",
+  "integration": {
+    "required": true,
+    "suite": "Development/release_integration.py",
+    "lock": "Development/integration-lock.json",
+    "architecture": "Development/integration-architecture.json",
+    "selection": "candidate_contracts",
+    "schema": 2
+  }
 }

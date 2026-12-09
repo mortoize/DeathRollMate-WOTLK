@@ -51,6 +51,7 @@ function M:Button(parent,text,width,fn,primary)
     local font=b:CreateFontString(nil,"OVERLAY");font:SetPoint("CENTER");font:SetJustifyH("CENTER");b:SetFontString(font)
     local skin=E:GetModule("Skins");skin:HandleButton(b)
     self:StyleFont(font,-1,primary and "blue" or "body");b:SetText(text or "")
+    local L=_G["DeathRollMate_DocumentationLocale"];if L then L:FitButton(b,font)end
     b:SetScript("OnClick",function(self,button) if fn then fn(self,button) end end)
     return b
 end

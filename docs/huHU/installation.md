@@ -7,6 +7,7 @@ Zárd be teljesen a WoW-ot. Az alábbi összes mappát közvetlenül az `Interfa
 Addonmappák:
 
 - `DeathRollMate`
+- `DeathRollMate_Documentation`
 
 Frissítés előtt bezárt kliens mellett mentsd a SavedVariables-fájlokat. A fő mentett változók: DeathRollMateDB. A modulmappák és beállítások megőrzendők; más játékos WTF-fájljaival ne írd felül őket.
 

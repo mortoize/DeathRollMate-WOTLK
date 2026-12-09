@@ -33,12 +33,14 @@ def publish(tag,dist,client=None,repo=None,expected_commit=None):
     m=json.loads((dist/'build-manifest.json').read_text('utf-8'))
     if tag!='v'+m['version']or not re.fullmatch(r'v[0-9A-Za-z._-]+',tag):raise ValueError('Tag does not match built version')
     if expected_commit is not None and m.get('source_commit')!=expected_commit:raise ValueError('Built source commit differs from release checkout')
+    from release_integration import require_evidence
+    require_evidence(m,dist)
     name=m['asset']
     if not re.fullmatch(r'[A-Za-z0-9._-]+\.zip',name):raise ValueError('Invalid installer asset name')
     installer=dist/name
     if hashlib.sha256(installer.read_bytes()).hexdigest()!=m['sha256']:raise ValueError('Installer checksum differs')
     if(dist/'SHA256SUMS.txt').read_text('utf-8')!=m['sha256']+'  '+name+'\n':raise ValueError('Checksum manifest differs')
-    assets=[installer,dist/'SHA256SUMS.txt',dist/'build-manifest.json']
+    assets=[installer,dist/'SHA256SUMS.txt',dist/'build-manifest.json',dist/'integration-results.json']
     expected={p.name:p.read_bytes()for p in assets}
     client=client or GitHub(repo or m['repository']);current=client.view(tag)
     prerelease=bool(re.search(r'(?:rc|beta|alpha|preview)',m['version'],re.I))

@@ -7,6 +7,7 @@ Close WoW completely. Extract all folders below directly into `Interface/AddOns`
 Addon folders:
 
 - `DeathRollMate`
+- `DeathRollMate_Documentation`
 
 Back up SavedVariables with the client closed before an update. Primary stored variables: DeathRollMateDB. Preserve module folders and old settings; do not overwrite WTF with someone else's files.
 

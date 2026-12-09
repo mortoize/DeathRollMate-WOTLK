@@ -68,6 +68,9 @@ end
 -- and all translations live in the generated catalog; user text is never scanned.
 function L:Text(english,hungarian,language)
  if self:IsAddonTitle(english)then return english end
+ if self:Resolve(language or self:Selection())=="huHU"and self.hungarianGameTerms and self.hungarianGameTerms[english]then return english end
+ local reviewedKey=self.englishIndex[english]or self.sourceIndex and self.sourceIndex[english]
+ if self.reviewedHungarian and self.reviewedHungarian[reviewedKey]and self:Resolve(language or self:Selection())=="huHU"then return self:TextID(reviewedKey,language)end
  if self:Resolve(language or self:Selection())=="huHU"and type(hungarian)=="string"then
   return self.hungarianGameTerms[english]and english or hungarian
  end
@@ -348,6 +351,7 @@ function L:InstallOptions()
   E.Options.args[self.rootKey]=root
  end
  self:ConfigureOptions(root)
+ root.name=self.title or root.name -- Stable product identity across locale/rebuild.
  root.args=root.args or{}
  if not self.installedHelp or root.args[self.helpKey]~=self.installedHelp then
   self.installedHelp=self:HelpOptions();root.args[self.helpKey]=self.installedHelp
@@ -414,3 +418,35 @@ end
 L.savedEvents=CreateFrame("Frame")
 L.savedEvents:RegisterEvent("ADDON_LOADED")
 L.savedEvents:SetScript("OnEvent",function(_,_,name)if name==L.addon then L:SavedVariablesLoaded()end end)
+
+-- Bound only addon-owned text buttons; never replace the profile font or text.
+function L:FitButton(button,label)
+ if not button or button.IsProtected and button:IsProtected() then return end
+ label=label or button.GetFontString and button:GetFontString()
+ if not(label and label.ClearAllPoints and label.SetPoint)then return end
+ label:ClearAllPoints()
+ label:SetPoint("LEFT",button,"LEFT",4,0)
+ label:SetPoint("RIGHT",button,"RIGHT",-4,0)
+ if label.SetWordWrap then label:SetWordWrap(false)end
+ if label.SetNonSpaceWrap then label:SetNonSpaceWrap(false)end
+ if label.SetJustifyV then label:SetJustifyV("MIDDLE")end
+ button.mortoizeFittedLabel=label
+ -- Existing help/selection handlers retain ownership of their tooltip.
+ if not(button.GetScript and button.SetScript)then return end
+ if button:GetScript("OnEnter")or button:GetScript("OnLeave")then return end
+ button:SetScript("OnEnter",function(self)
+  local text=self.mortoizeFittedLabel
+  if not(GameTooltip and text and text.GetStringWidth and text.GetWidth and text.GetText)then return end
+  if text:GetStringWidth()<=text:GetWidth()then return end
+  GameTooltip:SetOwner(self,"ANCHOR_RIGHT")
+  GameTooltip:SetText(text:GetText()or"",1,1,1,true)
+  GameTooltip:Show()
+ end)
+ button:SetScript("OnLeave",function(self)
+  if GameTooltip and GameTooltip.GetOwner and GameTooltip:GetOwner()==self then GameTooltip:Hide()end
+ end)
+end
+
+-- Exact game terms are static UI vocabulary, never a user-text filter.
+L.hungarianGameTerms=L.hungarianGameTerms or{}
+for _,term in ipairs({"Agility","Alt","Armor Penetration","Armor penetration","Attack power","Block","Block rating","Block value","Buff","Build","Class","Cooldown","Critical strike rating","DPS","Debuff","Defense","Defense rating","Dodge","Dodge rating","Dungeon","Enchant","Expertise","Expertise rating","Glyph","Guild","Guild Note","Haste","Haste rating","Healer","Hit","Hit rating","Intellect","Loot","Main","Mana / 5 sec","Melee","Officer","Officer Note","Parry","Parry rating","Party","Premade","Quest","Raid","Ranged","Resilience","Spec","Spell","Spell power","Spellbook","Spirit","Stamina","Strength","Talent","Tank","agility","alt","armor penetration","attack power","block","block rating","block value","buff","build","class","cooldown","critical strike rating","debuff","defense","defense rating","dodge","dodge rating","dps","dungeon","enchant","expertise","expertise rating","glyph","guild","guild note","haste","haste rating","healer","hit","hit rating","intellect","loot","main","mana / 5 sec","melee","officer","officer note","parry","parry rating","party","premade","quest","raid","ranged","resilience","spec","spell","spell power","spellbook","spirit","stamina","strength","talent","tank"})do L.hungarianGameTerms[term]=true end

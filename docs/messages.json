@@ -183,7 +183,7 @@
     },
     "A_TARGET_PARTY_S_RAID_A_MEGH_V_C_MZETTJEIT_V_LASZTJA_F73F00CA": {
       "enUS": "Target, Party and Raid choose invitation recipients. The audience for observing manual rolls is separate. A visible roll is a system message and does not prove its original Say channel. Proximity checks require a known unit token.",
-      "huHU": "Elfogadás előtt a meghívó nem írja át a helyi szabályokat. A kérelemhez host-jóváhagyás kellhet. A belépés soha nem indítja újra a köridőt.",
+      "huHU": "A Target, Party és Raid a meghívottakat választja ki. A kézi rollok megfigyelési köre külön beállítás. A látható roll rendszerüzenet; az eredeti Say-csatornát nem igazolja. Távolságellenőrzéshez ismert unit token szükséges.",
       "deDE": "Target, Party und Raid wählen Einladungsempfänger. Das Publikum für die Beobachtung manueller Rollen ist getrennt. Eine sichtbare Rolle ist eine Systemnachricht und beweist nicht ihren ursprünglichen Say-Kanal. Näherungsprüfungen erfordern einen bekannten Einheiten-Token.",
       "frFR": "Cible, Parti et Raid choisissent les destinataires d'invitation. Le public pour observer les rouleaux manuels est séparé. Un rouleau visible est un message système et ne prouve pas son canal Say original. Les contrôles de proximité nécessitent un jeton d'unité connu.",
       "esES": "Target, Party y Raid eligen a los receptores de invitación. El público para observar rollos manuales es separado. Un rollo visible es un mensaje del sistema y no prueba su canal original Say. Las comprobaciones de proximidad requieren un token de unidad conocido.",
@@ -3116,7 +3116,11 @@
     "The language is saved. Reload the interface to refresh already open windows.": "RELOAD",
     "A nyelv mentve. A már megnyitott ablakok frissítéséhez töltsd újra a felületet.": "RELOAD",
     "Use a supported language code outside combat and finish any active operation before changing language.": "LANGUAGE_BUSY",
-    "Támogatott nyelvkódot adj meg, és nyelvváltás előtt fejezd be a harcot vagy az aktív műveletet.": "LANGUAGE_BUSY"
+    "Támogatott nyelvkódot adj meg, és nyelvváltás előtt fejezd be a harcot vagy az aktív műveletet.": "LANGUAGE_BUSY",
+    "A Target, Party és Raid a meghívottakat választja ki. A kézi rollok megfigyelési köre külön beállítás. A látható roll rendszerüzenet; az eredeti Say-csatornát nem igazolja. Távolságellenőrzéshez ismert unit token szükséges.": "A_TARGET_PARTY_S_RAID_A_MEGH_V_C_MZETTJEIT_V_LASZTJA_F73F00CA"
   },
-  "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency."
+  "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency.",
+  "reviewed_hungarian": [
+    "A_TARGET_PARTY_S_RAID_A_MEGH_V_C_MZETTJEIT_V_LASZTJA_F73F00CA"
+  ]
 }
