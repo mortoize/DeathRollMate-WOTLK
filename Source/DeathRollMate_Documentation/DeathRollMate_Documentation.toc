@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dDeathRoll Mate|r - Documentation
-## Version: 2.2.1
+## Version: 2.2.2-RC1
 ## Dependencies: DeathRollMate
 ## LoadOnDemand: 1
 GuideData.lua

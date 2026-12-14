@@ -1,6 +1,6 @@
 # DeathRollMate — Русский
 
-> Документация версии `2.2.1` (стабильный выпуск).
+> Documentation for version `2.2.2-RC1` (RC prerelease).
 
 - [Установка и обновления](installation.md)
 - [Быстрый старт](quick.md)

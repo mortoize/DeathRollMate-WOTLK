@@ -1,6 +1,6 @@
 # DeathRollMate — Magyar
 
-> A `2.2.1` verzió dokumentációja (stabil kiadás).
+> Documentation for version `2.2.2-RC1` (RC prerelease).
 
 - [Telepítés és frissítés](installation.md)
 - [Gyorskezdés](quick.md)

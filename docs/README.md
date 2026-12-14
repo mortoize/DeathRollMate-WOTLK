@@ -1,6 +1,6 @@
 # DeathRollMate
 
-> Documentation for version `2.2.1` (stable release).
+> Documentation for version `2.2.2-RC1` (RC prerelease).
 
 ## Support development
 
