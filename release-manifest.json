@@ -222,6 +222,15 @@
       "Development",
       "-p",
       "test_design_identity.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_lua_compat.py"
     ]
   ],
   "ci_dependencies": [],

@@ -51,12 +51,8 @@ def payloads(repo=REPO,config=None,parse_lua=True):
             if actual.endswith(('.xml','.toc')):pending.append(actual)
     if config['license_payload']not in files or not files[config['license_payload']].strip():raise ValueError('Missing release license')
     if parse_lua:
-        from lupa.lua51 import LuaRuntime
-        vm=LuaRuntime(encoding=None);parse=vm.eval('function(s,n)local f,e=loadstring(s,n);return f~=nil,e end')
-        for name,data in files.items():
-            if name.endswith('.lua'):
-                ok,error=parse(data.removeprefix(b'\xef\xbb\xbf'),name.encode())
-                if not ok:raise ValueError((name,error))
+        from lua_compat import validate_lua
+        validate_lua(files)
     return files
 
 def archive_bytes(files):
