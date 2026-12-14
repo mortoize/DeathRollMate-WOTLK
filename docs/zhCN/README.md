@@ -1,6 +1,6 @@
 # DeathRollMate — 简体中文
 
-> Documentation for version `2.2.2-RC1` (RC prerelease).
+> 版本 `2.2.2-RC1` 文档（RC 预发布版本）。
 
 - [安装和更新](installation.md)
 - [快速启动](quick.md)

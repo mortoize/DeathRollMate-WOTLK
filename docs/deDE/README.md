@@ -1,6 +1,6 @@
 # DeathRollMate — Deutsch
 
-> Documentation for version `2.2.2-RC1` (RC prerelease).
+> Dokumentation für Version `2.2.2-RC1` (RC-Vorabversion).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Schnellstart](quick.md)

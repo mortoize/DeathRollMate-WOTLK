@@ -1,6 +1,6 @@
 # DeathRollMate — 한국어
 
-> Documentation for version `2.2.2-RC1` (RC prerelease).
+> 버전 `2.2.2-RC1` 문서 (RC 사전 릴리스).
 
 - [설치 및 업데이트](installation.md)
 - [빠른 시작](quick.md)
