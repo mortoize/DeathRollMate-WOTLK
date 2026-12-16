@@ -81,7 +81,7 @@ function M:OpenOptions()
     if InCombatLockdown and InCombatLockdown() then
         E:Print(L("Leave combat before opening ElvUI options.","Az ElvUI-beállításokat harcon kívül nyisd meg."));return
     end
-    if E.ToggleOptionsUI then E:ToggleOptionsUI("deathRollMate") end
+    if E.MortoizeOpenOptions then E:MortoizeOpenOptions("deathRollMate") end
     self:InsertOptions()
     local dialog=E.Libs and E.Libs.AceConfigDialog or (LibStub and LibStub("AceConfigDialog-3.0-ElvUI",true))
     if dialog and dialog.SelectGroup then dialog:SelectGroup("ElvUI","deathRollMate") end
@@ -175,6 +175,6 @@ local plugin=LibStub and LibStub("LibElvUIPlugin-1.0",true)
 if plugin then plugin:RegisterPlugin("DeathRollMate",function() M:InsertOptions() end) end
 local loader=CreateFrame("Frame")
 loader:RegisterEvent("ADDON_LOADED")
-loader:SetScript("OnEvent",function(_,_,addon) if addon=="ElvUI_OptionsUI" then M:InsertOptions() end end)
-if IsAddOnLoaded and IsAddOnLoaded("ElvUI_OptionsUI") then M:InsertOptions() end
+loader:SetScript("OnEvent",function(_,_,addon) if addon=="ElvUI_Options" then M:InsertOptions() end end)
+if IsAddOnLoaded and IsAddOnLoaded("ElvUI_Options") then M:InsertOptions() end
 E:RegisterModule("DeathRollMate",function() M:Initialize() end)

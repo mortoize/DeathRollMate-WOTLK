@@ -79,7 +79,7 @@ E={Options={args={}},media={normFont="font",normTex="tex"},Libs={AceConfigRegist
 function E:NewModule(n) local m={};self.modules[n]=m;return m end
 function E:GetModule(n) if n=="Skins" then return skins end;return self.modules[n] end
 function E:RegisterModule(n,fn) self.moduleInit=fn end
-function E:ToggleOptionsUI(key) self.optionKey=key end
+function E:MortoizeOpenOptions(key) self.optionKey=key end
 function E:Print(s) table.insert(MESSAGES,s) end
 ElvUI={E}
 LibStub=function(n) if n=="LibElvUIPlugin-1.0" then return {RegisterPlugin=function(_,n,fn) PLUGIN=n;PLUGIN_CALLBACK=fn end} end end

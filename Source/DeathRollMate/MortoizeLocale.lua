@@ -367,7 +367,7 @@ function L:OpenHelp(topic)
   return false
  end
  local dialog=E.Libs and E.Libs.AceConfigDialog
- if not(dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI)and E.ToggleOptionsUI then E:ToggleOptionsUI()end
+ if not(dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI)and E.MortoizeOpenOptions then E:MortoizeOpenOptions()end
  self:InstallOptions();dialog=E.Libs and E.Libs.AceConfigDialog
  if dialog and dialog.SelectGroup then
   topic=self:ResolveTopic(topic,true)
@@ -379,7 +379,7 @@ function L:OpenHelp(topic)
 end
 function L:Start()
  local E=ElvUI and ElvUI[1]
- if E and E.ToggleOptionsUI and hooksecurefunc then hooksecurefunc(E,"ToggleOptionsUI",function()self:InstallOptions();self:Notify()end)end
+ if E and E.MortoizeOpenOptions and hooksecurefunc then hooksecurefunc(E,"MortoizeOpenOptions",function()self:InstallOptions();self:Notify()end)end
  local plugin=LibStub and LibStub("LibElvUIPlugin-1.0",true)
  if plugin and plugin.RegisterPlugin then plugin:RegisterPlugin(self.addon.."Documentation",function()self:InstallOptions()end)end
  local f=CreateFrame("Frame");self.events=f

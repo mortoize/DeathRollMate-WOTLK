@@ -105,4 +105,4 @@ STANDARD_TEXT_FONT="Fonts\\FRIZQT__.TTF"
 ElvUI={{Options={args={}},InspectData={GetCharacter=function(_,guid) return {guid=guid,pointsText="0/54/17",stamp=epoch,activeGroup=1},"U" end}}}
 ElvUI[1].GetModule=function() return nil end
 
-ElvUI[1].ToggleOptionsUI=function(_,path) openedOptions=path end
+ElvUI[1].MortoizeOpenOptions=function(_,path) openedOptions=path end

@@ -1,3 +1,8 @@
+-- Select only at the native constructor boundary; base retains its semantic kind.
+local function MortoizeNativeWidget(gui,kind)
+ if gui and gui.GetWidgetVersion and gui:GetWidgetVersion(kind..'-ElvUI')then return kind..'-ElvUI'end
+ return kind
+end
 -- Adapted from Mortoize GearLens input lifecycle; no runtime dependency.
 local M=ElvUI[1].DeathRollMate
 local E=ElvUI[1]
@@ -101,7 +106,7 @@ function M:InputControl(which)
     local base=which=="range" and "Slider" or "EditBox"
     if not gui:GetWidgetVersion(kind) then
         gui:RegisterWidgetType(kind,function()
-            local w=gui:Create(base);w.type=kind
+            local w=gui:Create(MortoizeNativeWidget(gui,base));w.type=kind
             local edit=w.editbox;local acquire,release,disable,parent=w.OnAcquire,w.OnRelease,w.SetDisabled,w.SetParent
             local owner=function() return w.deathRollMateLease and not w.deathRollMateDisabled end
             w.OnAcquire=function(self)

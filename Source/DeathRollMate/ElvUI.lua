@@ -131,7 +131,7 @@ end
 function M:OpenOptions(page,chapter)
     if InCombatLockdown() then self.pendingOptions={page,chapter};return end
     local dialog=E.Libs and E.Libs.AceConfigDialog
-    if not dialog or not dialog.OpenFrames or not dialog.OpenFrames.ElvUI then E:ToggleOptionsUI("deathRollMate") end
+    if not dialog or not dialog.OpenFrames or not dialog.OpenFrames.ElvUI then E:MortoizeOpenOptions("deathRollMate") end
     self:InsertOptions();dialog=E.Libs and E.Libs.AceConfigDialog or LibStub("AceConfigDialog-3.0-ElvUI",true)
     if dialog then if chapter then dialog:SelectGroup("ElvUI","deathRollMate",page or "rules",chapter) else dialog:SelectGroup("ElvUI","deathRollMate",page or "rules") end end
 end
@@ -143,6 +143,6 @@ end
 local plugin=LibStub("LibElvUIPlugin-1.0",true)
 if plugin then plugin:RegisterPlugin("DeathRollMate",function() M:InsertOptions() end) end
 local loader=CreateFrame("Frame");loader:RegisterEvent("ADDON_LOADED")
-loader:SetScript("OnEvent",function(_,_,addon) if addon=="ElvUI_OptionsUI" then M:InsertOptions() end end)
-if IsAddOnLoaded("ElvUI_OptionsUI") then M:InsertOptions() end
+loader:SetScript("OnEvent",function(_,_,addon) if addon=="ElvUI_Options" then M:InsertOptions() end end)
+if IsAddOnLoaded("ElvUI_Options") then M:InsertOptions() end
 E:RegisterModule("DeathRollMate",function() M:Initialize() end)

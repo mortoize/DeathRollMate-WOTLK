@@ -2,7 +2,7 @@ from runtime import native,ROOT
 from pathlib import Path
 import hashlib
 
-LIB=Path(r'E:\world of warcraft 3.3.5a hd\Interface\AddOns\ElvUI_OptionsUI\Libraries\Ace3')
+LIB=Path(r'E:\world of warcraft 3.3.5a hd\Interface\AddOns\ElvUI_Options\Libraries\Ace3')
 def run():
     vm,m=native()
     fixture=ROOT.parent/'Mortoizes_Auctions/Development/tests/help_dialog_fixture.lua'

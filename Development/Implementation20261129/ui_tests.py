@@ -4,7 +4,7 @@ import json
 def run():
     vm,m=native()
     from pathlib import Path
-    widgets=Path(r'E:\world of warcraft 3.3.5a hd\Interface\AddOns\ElvUI_OptionsUI\Libraries\Ace3\AceGUI-3.0\widgets')
+    widgets=Path(r'E:\world of warcraft 3.3.5a hd\Interface\AddOns\ElvUI_Options\Libraries\Ace3\AceGUI-3.0\widgets')
     for name in ('AceGUIWidget-Label.lua','AceGUIContainer-InlineGroup.lua'):
         vm.execute((widgets/name).read_text('utf-8-sig'),name='@ElvUI/'+name)
     checks=vm.execute(r'''

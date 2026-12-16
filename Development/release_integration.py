@@ -257,7 +257,7 @@ def main():
     lock = json.loads((args.repo / POLICY['lock']).read_text('utf-8'))
     candidate = publication.archive_bytes(publication.payloads(args.repo, config))
     cohort = json.loads(args.cohort.read_text('utf-8')) if args.cohort else None
-    subject=None if args.all_contracts or cohort else config['addon']
+    subject=None if args.all_contracts else config['addon']
     files, external, identities = load_inputs(lock, args.cache, (config['addon'], candidate), cohort, args.offline, subject)
     execute(files, external, identities, args.report or args.repo / 'dist/integration-results.json', sha(candidate) if subject else None, subject)
 

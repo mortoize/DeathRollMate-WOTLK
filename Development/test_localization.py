@@ -22,7 +22,7 @@ def runtime(client='enUS',selection=None,legacy=None):
  local E=ElvUI[1];E.data={}
  E.Libs.AceConfigRegistry={NotifyChange=function()end}
  E.Libs.AceConfigDialog={OpenFrames={},SelectGroup=function(_,...)selected={...}end}
- function E:ToggleOptionsUI()self.toggles=(self.toggles or 0)+1;self.Libs.AceConfigDialog.OpenFrames.ElvUI={}end
+ function E:MortoizeOpenOptions()self.toggles=(self.toggles or 0)+1;self.Libs.AceConfigDialog.OpenFrames.ElvUI={}end
  function LibStub()return nil end
  function GetLocale()return client end
  nativeGetLocale=GetLocale
