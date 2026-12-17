@@ -1,8 +1,8 @@
 {
   "addon": "DeathRollMate",
   "repository": "mortoize/DeathRollMate-WOTLK",
-  "version": "2.2.3-RC1",
-  "previous_version": "2.2.2-RC1",
+  "version": "2.2.4-RC1",
+  "previous_version": "2.2.3-RC1",
   "roots": [
     "DeathRollMate",
     "DeathRollMate_Documentation"
@@ -235,17 +235,26 @@
     ],
     [
       "Development/elvui7_gate.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_ec_navigation.py"
     ]
   ],
   "ci_dependencies": [
     {
       "repository": "mortoize/ElvUI",
-      "commit": "52afcbcd0429596157ebaeb90d04e7b1916e48c0",
+      "commit": "690863b950af8e8dbc40f799b5273ffed6795882",
       "directory": "_ElvUI7"
     }
   ],
   "dependency_addons": [],
-  "release_notes": "ElvUI7 cohort compatibility: idempotent native options entry and native widget adapters; reviewed owner boundaries retained. See COMPATIBILITY.md. Native acceptance pending.",
+  "release_notes": "ElvUI7 EC presentation: native product navigation, bounded topic pages and preserved operational callbacks. Optional optionsNavigation API1; reviewed core 2026.12.17-Mortoize-RC4 / 690863b950af8e8dbc40f799b5273ffed6795882. Native acceptance pending. See COMPATIBILITY.md.",
   "previous_local_candidate": "2.2.0-RC2",
   "integration": {
     "required": true,
@@ -256,9 +265,12 @@
     "schema": 2
   },
   "compatibility": {
-    "cohort": "2026.12.16-Mortoize-ElvUI7-RC1",
+    "cohort": "2026.12.17-Mortoize-EC-RC1",
     "elvui_api": 1,
     "elvui_native_version": "7.01",
-    "source_commit": "4f7e28a5a26c5f462e64d339c493cc5fa8229e87"
+    "source_commit": "690863b950af8e8dbc40f799b5273ffed6795882",
+    "preferred_capabilities": {
+      "optionsNavigation": 1
+    }
   }
 }

@@ -1,3 +1,12 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 local function __m(value) local L=_G["DeathRollMate_DocumentationLocale"];return L and L:Source(value)or value end
 local E=ElvUI[1]
 local M=E.DeathRollMate
@@ -133,7 +142,7 @@ function M:OpenOptions(page,chapter)
     local dialog=E.Libs and E.Libs.AceConfigDialog
     if not dialog or not dialog.OpenFrames or not dialog.OpenFrames.ElvUI then E:MortoizeOpenOptions("deathRollMate") end
     self:InsertOptions();dialog=E.Libs and E.Libs.AceConfigDialog or LibStub("AceConfigDialog-3.0-ElvUI",true)
-    if dialog then if chapter then dialog:SelectGroup("ElvUI","deathRollMate",page or "rules",chapter) else dialog:SelectGroup("ElvUI","deathRollMate",page or "rules") end end
+    if dialog then if chapter then MortoizeSelectGroup(dialog, "ElvUI","deathRollMate",page or "rules",chapter) else MortoizeSelectGroup(dialog, "ElvUI","deathRollMate",page or "rules") end end
 end
 function M:ReportMemory()
     if UpdateAddOnMemoryUsage then UpdateAddOnMemoryUsage() end

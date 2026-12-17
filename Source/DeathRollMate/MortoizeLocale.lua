@@ -1,3 +1,12 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 -- Addon-local localization; original WoW 3.3.5a / Lua 5.1. MIT.
 -- No shared locale globals, network access, timers or SavedVariables ownership.
 local L={catalogs={},englishIndex={},missing={},supported={
@@ -371,8 +380,8 @@ function L:OpenHelp(topic)
  self:InstallOptions();dialog=E.Libs and E.Libs.AceConfigDialog
  if dialog and dialog.SelectGroup then
   topic=self:ResolveTopic(topic,true)
-  if type(topic)=="string"and self.guide.locales.enUS[topic]then dialog:SelectGroup("ElvUI",self.rootKey,self.helpKey,topic)
-  else dialog:SelectGroup("ElvUI",self.rootKey,self.helpKey)end
+  if type(topic)=="string"and self.guide.locales.enUS[topic]then MortoizeSelectGroup(dialog, "ElvUI",self.rootKey,self.helpKey,topic)
+  else MortoizeSelectGroup(dialog, "ElvUI",self.rootKey,self.helpKey)end
   return true
  end
  return false

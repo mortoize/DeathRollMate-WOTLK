@@ -1,3 +1,5 @@
+> Current development candidate: `2.2.4-RC1`, reviewed with ElvUI `2026.12.17-Mortoize-RC4`. See [compatibility](COMPATIBILITY.md). Native acceptance is pending.
+
 <div align="center">
 
 # Mortoize's DeathRoll Mate

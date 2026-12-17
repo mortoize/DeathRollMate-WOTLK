@@ -32,6 +32,7 @@
     "Development/IntegrationFixtures/integration_profiles335.lua",
     "Development/IntegrationFixtures/integration_whisper335.lua",
     "Development/IntegrationPatches/CellPullInteger.json",
+    "Development/elvui7_gate.py",
     "Development/integration-architecture.json",
     "Development/integration-lock.json",
     "Development/integration_contracts.py",
@@ -45,6 +46,7 @@
     "Development/test_deathroll.py",
     "Development/test_design_identity.py",
     "Development/test_display_labels.py",
+    "Development/test_ec_navigation.py",
     "Development/test_lazy_documentation.py",
     "Development/test_localization.py",
     "Development/test_lua_compat.py",
@@ -186,7 +188,6 @@
     "docs/zhTW/recovery.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt",
-    "Development/elvui7_gate.py"
+    "requirements-ci.txt"
   ]
 }

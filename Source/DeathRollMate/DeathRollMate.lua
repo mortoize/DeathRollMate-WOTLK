@@ -3,7 +3,7 @@ local E = ElvUI and ElvUI[1]
 if not E then return end
 local M = E:NewModule("DeathRollMate")
 E.DeathRollMate = M
-M.version = "2.2.3-RC1"
+M.version = "2.2.4-RC1"
 M.displayName = "|cff76b8e7Mortoize's|r |cffd7b56dDeathRoll Mate|r"
 M.frame = CreateFrame("Frame")
 _G.DeathRollMate = M.frame

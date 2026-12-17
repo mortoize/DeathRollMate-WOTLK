@@ -27,3 +27,10 @@ addon package and its pre-upgrade WTF backup while the game is closed.
 
 Offline source/installer verification and ingame acceptance are separate.
 This is a feature-branch test candidate, not an accepted stable release.
+
+
+## EC presentation candidate 2.2.4-RC1
+
+Reviewed with Mortoize ElvUI 7.01, `2026.12.17-Mortoize-RC4`, source `690863b950af8e8dbc40f799b5273ffed6795882`. Install all three ElvUI roots from the same package. `optionsNavigation=1` is optional: deep routes retain the product tree; absent/partial core uses the original native route. Release labels are not runtime compatibility gates.
+
+SavedVariables owners, GUID/snapshot freshness, inspect/score/Note guards, protocols and native operational panels are unchanged. Missing optional partners do not authorize a replacement data owner. Offline Lua5.1/LuaJIT and installer checks are separate from pending native font/scale/combat acceptance.
