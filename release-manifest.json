@@ -1,8 +1,8 @@
 {
   "addon": "DeathRollMate",
   "repository": "mortoize/DeathRollMate-WOTLK",
-  "version": "2.2.4-RC1",
-  "previous_version": "2.2.3-RC1",
+  "version": "2.2.5-RC1",
+  "previous_version": "2.2.4-RC1",
   "roots": [
     "DeathRollMate",
     "DeathRollMate_Documentation"
@@ -244,6 +244,15 @@
       "Development",
       "-p",
       "test_ec_navigation.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_hungarian_review.py"
     ]
   ],
   "ci_dependencies": [
@@ -254,7 +263,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "ElvUI7 EC presentation: native product navigation, bounded topic pages and preserved operational callbacks. Optional optionsNavigation API1; reviewed core 2026.12.17-Mortoize-RC4 / 690863b950af8e8dbc40f799b5273ffed6795882. Native acceptance pending. See COMPATIBILITY.md.",
+  "release_notes": "Hungarian localization repair: reviewed authored labels, original English game names, accurate operations and permissions. Adds regression checks for actual Lua 5.1/LuaJIT locale routes and, where applicable, rejected stale translation/extraction inputs. Native client rendering and live raid/server acceptance remain separate.",
   "previous_local_candidate": "2.2.0-RC2",
   "integration": {
     "required": true,

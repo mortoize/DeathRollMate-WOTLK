@@ -147,7 +147,7 @@
     },
     "DR_VAGY_DEATHROLL_J_T_KABLAK_MEGJELEN_T_SE_ELREJT_SE_880100CA": {
       "enUS": "/dr or /deathroll: show or hide the game window. /dr config: ElvUI settings. /dr help: this guide. Minimap: left click opens the game, right click opens settings, middle click opens settlement. Drag to move when undocked.",
-      "huHU": "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. A reset megerősített megszakítást/kilépést jelent, és megőrzi a fizetési jelöléseket.",
+      "huHU": "/dr vagy /deathroll: játékablak megjelenítése/elrejtése. /dr config: ElvUI beállítások. /dr help: ez az olvasó. Minimap: bal kattintás: játék, jobb: beállítások, középső: elszámolás. Húzással mozgatható, ha nincs dokkolva.",
       "deDE": "/dr oder /deathroll: das Spielfenster anzeigen oder ausblenden. /dr config: ElvUI Einstellungen. /dr help: dieses Handbuch. Minimap: Linksklick öffnet das Spiel, Rechtsklick öffnet Einstellungen, Mittelklick öffnet Abwicklung. Ziehen Sie, um sich zu bewegen, wenn Sie nicht angedockt sind.",
       "frFR": "/dr ou /deathroll: afficher ou masquer la fenêtre de jeu. /dr config: Paramètres ElvUI. /dr help: ce guide. Minimap: clic gauche ouvre le jeu, clic droit ouvre les paramètres, clic milieu ouvre le règlement.  Faites glisser pour bouger quand vous débarquez.",
       "esES": "/dr o /deathroll: mostrar o ocultar la ventana del juego. /dr config: Ajustes ElvUI. /dr help: esta guía. Minimap: el clic izquierdo abre el juego, el clic derecho abre la configuración, el clic medio abre el acuerdo. Arrastre para moverse cuando se deshacen.",
@@ -927,7 +927,7 @@
     },
     "HOST_4A823118": {
       "enUS": "Host",
-      "huHU": "Háztartások",
+      "huHU": "Házigazda",
       "deDE": "Gastgeber",
       "frFR": "Hôte",
       "esES": "Host",
@@ -1995,7 +1995,7 @@
     },
     "ROLE_14736A2E": {
       "enUS": "Role",
-      "huHU": "Role",
+      "huHU": "Szerep",
       "deDE": "Rolle",
       "frFR": "Rôle",
       "esES": "Función",
@@ -2535,7 +2535,7 @@
     },
     "ROLLED_FFCCF707": {
       "enUS": "rolled",
-      "huHU": "Hengerelve",
+      "huHU": "dobott",
       "deDE": "gewalzt",
       "frFR": "laminés",
       "esES": "enrollado",
@@ -2676,6 +2676,18 @@
       "koKR": "지원되는 언어 코드를 외부 전투에서 사용 하 여 언어 변경 하기 전에 어떤 활성 작업 완료.",
       "zhCN": "在战斗之外使用一个支持的语言代码,并在改变语言之前完成任何主动操作.",
       "zhTW": "在戰鬥之外使用一個支援的語言程式碼,並在改變語言之前完成任何主動操作."
+    },
+    "COMMANDS_GAME_ACTIONS_20261226": {
+      "enUS": "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. Reset means confirmed cancel/leave and preserves payment marks.",
+      "huHU": "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. A reset megerősített megszakítást/kilépést jelent, és megőrzi a fizetési jelöléseket.",
+      "deDE": "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. Reset means confirmed cancel/leave and preserves payment marks.",
+      "frFR": "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. Reset means confirmed cancel/leave and preserves payment marks.",
+      "esES": "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. Reset means confirmed cancel/leave and preserves payment marks.",
+      "esMX": "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. Reset means confirmed cancel/leave and preserves payment marks.",
+      "ruRU": "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. Reset means confirmed cancel/leave and preserves payment marks.",
+      "koKR": "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. Reset means confirmed cancel/leave and preserves payment marks.",
+      "zhCN": "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. Reset means confirmed cancel/leave and preserves payment marks.",
+      "zhTW": "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. Reset means confirmed cancel/leave and preserves payment marks."
     }
   },
   "sourceIndex": {
@@ -2699,7 +2711,7 @@
     "%s wins.": "S_WINS_3A36587F",
     "%s wins. %s is out.": "S_WINS_S_IS_OUT_9E75269E",
     "/dr vagy /deathroll: játékablak megjelenítése/elrejtése. /dr config: ElvUI beállítások. /dr help: ez az olvasó. Minimap: bal játék, jobb beállítások, középső elszámolás; húzás helyez, ha nem dokkolt.": "DR_VAGY_DEATHROLL_J_T_KABLAK_MEGJELEN_T_SE_ELREJT_SE_880100CA",
-    "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. A reset megerősített megszakítást/kilépést jelent, és megőrzi a fizetési jelöléseket.": "DR_VAGY_DEATHROLL_J_T_KABLAK_MEGJELEN_T_SE_ELREJT_SE_880100CA",
+    "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. A reset megerősített megszakítást/kilépést jelent, és megőrzi a fizetési jelöléseket.": "COMMANDS_GAME_ACTIONS_20261226",
     "/dr or /deathroll: display of the game window with /elrejt. /dr config: ElvUI settings. /dr help: this reader. Minimap: left game, right settings, middle settlement; move position if not docked.": "DR_VAGY_DEATHROLL_J_T_KABLAK_MEGJELEN_T_SE_ELREJT_SE_880100CA",
     "/dr or /deathroll: show or hide the game window. /dr config: ElvUI settings. /dr help: this guide. Minimap: left click opens the game, right click opens settings, middle click opens settlement. Drag to move when undocked.": "DR_VAGY_DEATHROLL_J_T_KABLAK_MEGJELEN_T_SE_ELREJT_SE_880100CA",
     "/dr, /dr config, /dr help, /dr new 1000, /dr roll, /dr invite, /dr join, /dr settlement, /dr restore": "DR_DR_CONFIG_DR_HELP_DR_NEW_1000_DR_ROLL_DR_INVITE_D_4C567A88",
@@ -3117,10 +3129,20 @@
     "A nyelv mentve. A már megnyitott ablakok frissítéséhez töltsd újra a felületet.": "RELOAD",
     "Use a supported language code outside combat and finish any active operation before changing language.": "LANGUAGE_BUSY",
     "Támogatott nyelvkódot adj meg, és nyelvváltás előtt fejezd be a harcot vagy az aktív műveletet.": "LANGUAGE_BUSY",
-    "A Target, Party és Raid a meghívottakat választja ki. A kézi rollok megfigyelési köre külön beállítás. A látható roll rendszerüzenet; az eredeti Say-csatornát nem igazolja. Távolságellenőrzéshez ismert unit token szükséges.": "A_TARGET_PARTY_S_RAID_A_MEGH_V_C_MZETTJEIT_V_LASZTJA_F73F00CA"
+    "A Target, Party és Raid a meghívottakat választja ki. A kézi rollok megfigyelési köre külön beállítás. A látható roll rendszerüzenet; az eredeti Say-csatornát nem igazolja. Távolságellenőrzéshez ismert unit token szükséges.": "A_TARGET_PARTY_S_RAID_A_MEGH_V_C_MZETTJEIT_V_LASZTJA_F73F00CA",
+    "Házigazda": "HOST_4A823118",
+    "dobott": "ROLLED_FFCCF707",
+    "/dr vagy /deathroll: játékablak megjelenítése/elrejtése. /dr config: ElvUI beállítások. /dr help: ez az olvasó. Minimap: bal kattintás: játék, jobb: beállítások, középső: elszámolás. Húzással mozgatható, ha nincs dokkolva.": "DR_VAGY_DEATHROLL_J_T_KABLAK_MEGJELEN_T_SE_ELREJT_SE_880100CA",
+    "Szerep": "ROLE_14736A2E",
+    "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. Reset means confirmed cancel/leave and preserves payment marks.": "COMMANDS_GAME_ACTIONS_20261226"
   },
   "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency.",
   "reviewed_hungarian": [
-    "A_TARGET_PARTY_S_RAID_A_MEGH_V_C_MZETTJEIT_V_LASZTJA_F73F00CA"
+    "A_TARGET_PARTY_S_RAID_A_MEGH_V_C_MZETTJEIT_V_LASZTJA_F73F00CA",
+    "COMMANDS_GAME_ACTIONS_20261226",
+    "DR_VAGY_DEATHROLL_J_T_KABLAK_MEGJELEN_T_SE_ELREJT_SE_880100CA",
+    "HOST_4A823118",
+    "ROLE_14736A2E",
+    "ROLLED_FFCCF707"
   ]
 }

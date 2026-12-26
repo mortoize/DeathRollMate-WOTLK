@@ -59,6 +59,7 @@ function L:TextID(key,language,...)
  local english=self.catalogs.enUS or {}
  local value=catalog[key]
  if self:IsAddonTitle(english[key])then value=english[key]end
+  if language=="huHU"and self.hungarianGameTerms and self.hungarianGameTerms[english[key]]then value=english[key]end
  if type(value)~="string" or value=="" then
   value=english[key]
   if language~="enUS" then self.missing[language]=self.missing[language] or {};self.missing[language][key]=true end
@@ -145,6 +146,7 @@ L.classNames={
 function L:ClassName(token)local names=self.classNames[token];return names and(names[self:Language()]or names.enUS)or token end
 -- Exact source strings are build inputs, never a global text interception hook.
 function L:Source(value,language)
+ if self:Resolve(language or self:Selection())=="huHU"and self.hungarianGameTerms and self.hungarianGameTerms[value]then return value end
  if self:IsAddonTitle(value)then return value end
  if type(value)~="string" then return value end
  local key=self.sourceIndex and self.sourceIndex[value]
@@ -459,3 +461,6 @@ end
 -- Exact game terms are static UI vocabulary, never a user-text filter.
 L.hungarianGameTerms=L.hungarianGameTerms or{}
 for _,term in ipairs({"Agility","Alt","Armor Penetration","Armor penetration","Attack power","Block","Block rating","Block value","Buff","Build","Class","Cooldown","Critical strike rating","DPS","Debuff","Defense","Defense rating","Dodge","Dodge rating","Dungeon","Enchant","Expertise","Expertise rating","Glyph","Guild","Guild Note","Haste","Haste rating","Healer","Hit","Hit rating","Intellect","Loot","Main","Mana / 5 sec","Melee","Officer","Officer Note","Parry","Parry rating","Party","Premade","Quest","Raid","Ranged","Resilience","Spec","Spell","Spell power","Spellbook","Spirit","Stamina","Strength","Talent","Tank","agility","alt","armor penetration","attack power","block","block rating","block value","buff","build","class","cooldown","critical strike rating","debuff","defense","defense rating","dodge","dodge rating","dps","dungeon","enchant","expertise","expertise rating","glyph","guild","guild note","haste","haste rating","healer","hit","hit rating","intellect","loot","main","mana / 5 sec","melee","officer","officer note","parry","parry rating","party","premade","quest","raid","ranged","resilience","spec","spell","spell power","spellbook","spirit","stamina","strength","talent","tank"})do L.hungarianGameTerms[term]=true end
+
+-- Additional identifying vocabulary; authored labels only, never a user-text filter.
+for _,term in ipairs({"Item","item","Defense skill","Engineering","Alchemy","Blacksmithing","Enchanting","Tailoring","Leatherworking","Inscription","Jewelcrafting","First Aid","Fishing","Cooking","Skinning","Herbalism","Mining"})do L.hungarianGameTerms[term]=true end

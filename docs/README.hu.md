@@ -7,7 +7,7 @@ ElvUI-integrated Death Roll games, invitations and persistent game state.
 Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 2.1.2-RC3.
 
 <!-- installer-download:start -->
-**Telepíthető ZIP letöltése:** [DeathRollMate-WOTLK-2.1.2-RC3.zip](https://github.com/mortoize/DeathRollMate-WOTLK/releases/download/v2.1.2-RC3/DeathRollMate-WOTLK-2.1.2-RC3.zip)
+**Telepíthető ZIP letöltése:** [DeathRollMate-WOTLK-2.1.2-RC3.zip](https://github.com/mortoize/DeathRollMate-WOTLK/releases/download/v2.2.5-RC1/DeathRollMate-WOTLK-2.2.5-RC1.zip)
 
 [Kiadási leírás és SHA256 ellenőrzőösszeg](https://github.com/mortoize/DeathRollMate-WOTLK/releases/tag/v2.1.2-RC3). Ez RC/beta prerelease; a ZIP tartós kiadási melléklet, bejelentkezés nélkül letölthető. A GitHub `releases/latest` rövidítése nem listáz prerelease-t. Az automatikus **Source code (zip)** fejlesztői forrás, nem a telepítő.
 <!-- installer-download:end -->

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "policy": "wotlk-hungarian-localization/2026-12-26",
+  "reviewed_messages": {
+    "HOST_4A823118": {
+      "enUS": "Host",
+      "huHU": "Házigazda",
+      "audit_id": "HU-215",
+      "category": "meaning_or_operation"
+    },
+    "ROLLED_FFCCF707": {
+      "enUS": "rolled",
+      "huHU": "dobott",
+      "audit_id": "HU-216",
+      "category": "meaning_or_operation"
+    },
+    "DR_VAGY_DEATHROLL_J_T_KABLAK_MEGJELEN_T_SE_ELREJT_SE_880100CA": {
+      "enUS": "/dr or /deathroll: show or hide the game window. /dr config: ElvUI settings. /dr help: this guide. Minimap: left click opens the game, right click opens settings, middle click opens settlement. Drag to move when undocked.",
+      "huHU": "/dr vagy /deathroll: játékablak megjelenítése/elrejtése. /dr config: ElvUI beállítások. /dr help: ez az olvasó. Minimap: bal kattintás: játék, jobb: beállítások, középső: elszámolás. Húzással mozgatható, ha nincs dokkolva.",
+      "audit_id": "HU-282",
+      "category": "source_pair_corruption"
+    },
+    "ROLE_14736A2E": {
+      "enUS": "Role",
+      "huHU": "Szerep",
+      "audit_id": "HU-288",
+      "category": "untranslated_operation"
+    },
+    "COMMANDS_GAME_ACTIONS_20261226": {
+      "enUS": "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. Reset means confirmed cancel/leave and preserves payment marks.",
+      "huHU": "/dr new 1000, /dr roll, /dr invite, /dr join, /dr lock, /dr reset. A reset megerősített megszakítást/kilépést jelent, és megőrzi a fizetési jelöléseket.",
+      "audit_id": "HU-282",
+      "category": "source_pair_recovery"
+    }
+  },
+  "excluded_source_literals": {},
+  "native_aliases": []
+}

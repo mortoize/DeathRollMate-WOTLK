@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse,json,re
 from lazy_localization import split_runtime
+from hungarian_review import validate_catalog
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 LOCALES=['enUS','huHU','deDE','frFR','esES','esMX','ruRU','koKR','zhCN','zhTW']
@@ -18,6 +19,7 @@ def read_chapter(path):
 def compile_files(root=ROOT):
  catalog=json.loads((root/'docs/messages.json').read_text('utf-8'));index=json.loads((root/'docs/guide-index.json').read_text('utf-8'))
  if catalog['locales']!=LOCALES or index['locales']!=LOCALES:raise ValueError('Unsupported locale inventory')
+ validate_catalog(catalog,root)
  addon=catalog['addon'];prefix='local L=_G['+quote(addon+'_DocumentationLocale')+']'
  lines=['-- Generated from docs/messages.json; run Development/localization.py.',prefix]
  lines.append('L.reviewedHungarian={'+','.join('['+quote(key)+']=true' for key in catalog.get('reviewed_hungarian',[]))+'}')

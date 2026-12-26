@@ -1,5 +1,11 @@
 ## 2.2.4-RC1 - 2026-12-17
 
+## 2.2.5-RC1 — 2026-12-26
+
+- Repair audited Hungarian authoring text; preserve original English game names, technical tokens and user/native data.
+- Verify actual locale routes in Lua 5.1 and LuaJIT; reject stale reviewed translations and invalid extraction bindings where a catalog is used.
+- Native rendering and live raid/server acceptance remain separate.
+
 - Adapt EC navigation and topic pages to ElvUI 7; retain setting owners and operational controls.
 - Reviewed core: 2026.12.17-Mortoize-RC4; capability-based fallback. Native acceptance pending.
 
