@@ -1,8 +1,8 @@
 {
   "addon": "DeathRollMate",
   "repository": "mortoize/DeathRollMate-WOTLK",
-  "version": "2.2.5-RC1",
-  "previous_version": "2.2.4-RC1",
+  "version": "2.2.5",
+  "previous_version": "2.2.5-RC1",
   "roots": [
     "DeathRollMate",
     "DeathRollMate_Documentation"
@@ -263,7 +263,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Hungarian localization repair: reviewed authored labels, original English game names, accurate operations and permissions. Adds regression checks for actual Lua 5.1/LuaJIT locale routes and, where applicable, rejected stale translation/extraction inputs. Native client rendering and live raid/server acceptance remain separate.",
+  "release_notes": "Stable release based on 2.2.5-RC1. Includes the tested addon behavior with updated version metadata and installation links.",
   "previous_local_candidate": "2.2.0-RC2",
   "integration": {
     "required": true,
